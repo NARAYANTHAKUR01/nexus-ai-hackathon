@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Trophy, Lightbulb, Clock } from "lucide-react";
 
@@ -7,9 +8,63 @@ const stats = [
   { icon: Clock, label: "Duration", value: "3 Days" },
 ];
 
+const formatIndianAmount = (amount: number) => `₹${amount.toLocaleString("en-IN")}+`;
+
 const AboutSection = () => {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [startPrizeAnimation, setStartPrizeAnimation] = useState(false);
+  const [prizeAmount, setPrizeAmount] = useState(10000);
+
+  useEffect(() => {
+    if (!sectionRef.current) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setStartPrizeAnimation(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.35 }
+    );
+
+    observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!startPrizeAnimation) return;
+
+    let amount = 10000;
+    setPrizeAmount(amount);
+
+    const firstPhase = window.setInterval(() => {
+      if (amount < 99000) {
+        amount += 1000;
+        setPrizeAmount(amount);
+        return;
+      }
+
+      window.clearInterval(firstPhase);
+      amount = 99980;
+      setPrizeAmount(amount);
+
+      const secondPhase = window.setInterval(() => {
+        if (amount < 100000) {
+          amount += 1;
+          setPrizeAmount(amount);
+          return;
+        }
+
+        window.clearInterval(secondPhase);
+      }, 12);
+    }, 45);
+
+    return () => window.clearInterval(firstPhase);
+  }, [startPrizeAnimation]);
+
   return (
-    <section id="about" className="relative py-24 px-4 overflow-hidden bg-[#050505] text-white">
+    <section ref={sectionRef} id="about" className="relative py-24 px-4 overflow-hidden bg-[#050505] text-white">
       <div
         aria-hidden
         className="absolute inset-0 opacity-35 pointer-events-none"
@@ -67,7 +122,9 @@ const AboutSection = () => {
                     </div>
                     <p className="text-lg md:text-2xl text-white/65 font-medium">{stat.label}</p>
                   </div>
-                  <p className="text-2xl md:text-4xl font-display font-bold text-primary whitespace-nowrap">{stat.value}</p>
+                  <p className="text-2xl md:text-4xl font-display font-bold text-primary whitespace-nowrap">
+                    {stat.label === "Total Prize Pool" ? formatIndianAmount(prizeAmount) : stat.value}
+                  </p>
                 </div>
               </motion.div>
             ))}
