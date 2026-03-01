@@ -1,87 +1,188 @@
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import nexusLogo from "@/assets/nexus-logo.png";
 import dicLogo from "@/assets/dic-logo.png";
 import juetLogo from "@/assets/juet-logo.png";
 import { Calendar, MapPin } from "lucide-react";
+import { GridScan } from "@/components/GridScan";
+
+const typeLines = [
+  "National Hackathon on AI for Bharat",
+  "Build the Future with AI",
+];
 
 const HeroSection = () => {
+  const [isLightMode, setIsLightMode] = useState(false);
+  const [lineIndex, setLineIndex] = useState(0);
+  const [typedText, setTypedText] = useState("");
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const updateTheme = () => setIsLightMode(root.classList.contains("light"));
+    updateTheme();
+
+    const observer = new MutationObserver(updateTheme);
+    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const currentLine = typeLines[lineIndex];
+    let index = 0;
+
+    const timer = window.setInterval(() => {
+      index += 1;
+      setTypedText(currentLine.slice(0, index));
+      if (index >= currentLine.length) {
+        window.clearInterval(timer);
+        window.setTimeout(() => {
+          setLineIndex((prev) => (prev + 1) % typeLines.length);
+          setTypedText("");
+        }, 1300);
+      }
+    }, 45);
+
+    return () => window.clearInterval(timer);
+  }, [lineIndex]);
+
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center px-4 overflow-hidden">
-      {/* Background glow effects */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[120px]" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/10 rounded-full blur-[120px]" />
+    <section
+      className="mt-[-50px] relative min-h-screen flex items-center justify-center overflow-hidden px-4"
+      style={{ backgroundColor: isLightMode ? "#ffffff" : "#050505" }}
+    >
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <GridScan
+          className="w-full h-full"
+          sensitivity={0.55}
+          lineThickness={1}
+          linesColor="#C46A2A"
+          gridScale={0.1}
+          scanColor="#D97733"
+          scanOpacity={0.32}
+          enablePost
+          bloomIntensity={0.45}
+          chromaticAberration={0.002}
+          noiseIntensity={0.01}
+        />
+      </div>
 
-      {/* Logos */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,hsl(var(--primary)/0.12)_0%,transparent_60%)]" />
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        className="flex items-center gap-6 md:gap-10 mb-8"
-      >
-        <img src={juetLogo} alt="JUET" className="h-16 md:h-24 w-auto" />
-        <img src={nexusLogo} alt="NEXUS" className="h-20 md:h-32 w-auto" />
-        <img src={dicLogo} alt="DIC" className="h-16 md:h-24 w-auto" />
-      </motion.div>
+        animate={{ opacity: [0.22, 0.42, 0.22], scale: [1, 1.1, 1] }}
+        transition={{ duration: 6.4, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute top-1/2 left-1/2 h-[30rem] w-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/30 blur-[140px]"
+      />
+      <motion.div
+        animate={{ opacity: [0.14, 0.3, 0.14], scale: [1.03, 1, 1.03] }}
+        transition={{ duration: 7.8, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute top-[58%] left-[52%] h-[23rem] w-[23rem] rounded-full bg-accent/22 blur-[128px]"
+      />
 
-      {/* Title */}
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.2 }}
-        className="text-center mb-8"
-      >
-        <h1 className="text-4xl md:text-7xl font-display font-bold tracking-tight mb-3">
-          <span className="text-gradient">NEXUS</span>
-        </h1>
-        <p className="text-lg md:text-2xl font-display text-muted-foreground tracking-widest uppercase">
-          National Hackathon on AI for Bharat
-        </p>
-      </motion.div>
+        animate={{ opacity: [0.12, 0.2, 0.12] }}
+        transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute inset-[7%] rounded-[2rem] shadow-[0_0_90px_hsl(var(--primary)/0.16)]"
+      />
 
-      {/* Buttons */}
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.4 }}
-        className="flex flex-col sm:flex-row gap-4 mb-10"
-      >
-        <a
-          href="#"
-          className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-primary text-primary-foreground font-semibold text-base hover:scale-105 transition-transform glow-orange"
+      <motion.img
+        src={juetLogo}
+        alt="JUET"
+        className="absolute top-8 left-6 md:left-10 h-14 md:h-20 w-auto z-20"
+        animate={{ y: [0, -5, 0] }}
+        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.img
+        src={dicLogo}
+        alt="DIC"
+        className="absolute top-8 right-6 md:right-10 h-14 md:h-20 w-auto z-20"
+        animate={{ y: [0, -5, 0] }}
+        transition={{ duration: 7.4, repeat: Infinity, ease: "easeInOut" }}
+      />
+
+      <div className="relative z-10 flex max-w-5xl flex-col items-center text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="mb-9 flex items-center justify-center"
         >
-          <svg width="20" height="20" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M15 0L28.66 7.5V22.5L15 30L1.34 22.5V7.5L15 0Z" fill="currentColor"/>
-          </svg>
-          Apply with Devfolio
-        </a>
-        <a
-          href="#"
-          className="inline-flex items-center gap-3 px-8 py-4 rounded-full border border-border bg-secondary text-secondary-foreground font-semibold text-base hover:scale-105 transition-transform hover:border-primary/50"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286z"/>
-          </svg>
-          Join Discord
-        </a>
-      </motion.div>
+          <motion.div className="w-28 md:w-36 flex justify-center" animate={{ y: [0, -8, 0] }} transition={{ duration: 8.2, repeat: Infinity, ease: "easeInOut" }}>
+            <img src={nexusLogo} alt="NEXUS" className="h-20 w-auto md:h-32" />
+          </motion.div>
+        </motion.div>
 
-      {/* Date & Venue */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.6 }}
-        className="flex items-center gap-6 text-muted-foreground font-display text-sm md:text-base tracking-wider"
-      >
-        <span className="flex items-center gap-2">
-          <Calendar size={16} className="text-primary" />
-          17–19 April 2026
-        </span>
-        <span className="w-1 h-1 rounded-full bg-primary" />
-        <span className="flex items-center gap-2">
-          <MapPin size={16} className="text-primary" />
-          JUET Guna
-        </span>
-      </motion.div>
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.15 }}
+          className="relative mb-8"
+        >
+          <h1 className="relative text-5xl md:text-8xl font-display font-extrabold tracking-[0.06em] mb-4">
+            <span className="bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">
+              NEXUS
+            </span>
+          </h1>
+
+          <p className="text-base md:text-xl font-body text-muted-foreground tracking-wide min-h-[2rem] md:min-h-[2.2rem]">
+            {typedText}
+            <motion.span
+              animate={{ opacity: [1, 0, 1] }}
+              transition={{ duration: 0.9, repeat: Infinity, ease: "easeInOut" }}
+              className="inline-block ml-1 text-primary"
+            >
+              |
+            </motion.span>
+          </p>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.3 }}
+          className="mb-10 flex items-center gap-6 text-sm md:text-base tracking-wider text-muted-foreground"
+        >
+          <span className="flex items-center gap-2">
+            <Calendar size={16} className="text-primary" />
+            17–19 April 2026
+          </span>
+          <span className="h-1 w-1 rounded-full bg-primary" />
+          <span className="flex items-center gap-2">
+            <MapPin size={16} className="text-primary" />
+            JUET Guna
+          </span>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="flex flex-col gap-4 sm:flex-row"
+        >
+          <motion.a
+            href="#"
+            whileHover={{ scale: 1.05 }}
+            className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-primary/70 bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-[0_0_55px_hsl(var(--primary)/0.45)]"
+          >
+            <span className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-white/35 to-transparent -translate-x-[130%] transition-transform duration-500 group-hover:translate-x-[130%]" />
+            <svg width="20" height="20" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M15 0L28.66 7.5V22.5L15 30L1.34 22.5V7.5L15 0Z" fill="currentColor" />
+            </svg>
+            Apply with Devfolio
+          </motion.a>
+
+          <motion.a
+            href="#"
+            whileHover={{ scale: 1.05 }}
+            className="inline-flex items-center gap-3 rounded-full border border-primary/30 bg-background/30 px-8 py-4 text-base font-semibold text-foreground backdrop-blur-xl"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286z" />
+            </svg>
+            Join Discord
+          </motion.a>
+        </motion.div>
+      </div>
     </section>
   );
 };

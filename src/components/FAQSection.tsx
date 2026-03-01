@@ -8,59 +8,73 @@ import {
 
 const faqs = [
   {
-    q: "What could be the size of the team?",
-    a: "Teams can consist of 2-4 members. Solo participation is also welcome but we encourage teamwork for a better hackathon experience.",
+    q: "What is the allowed team size?",
+    a: "Teams can have 2 to 4 members. Solo participation is allowed, but we strongly recommend building as a team for the best hackathon experience.",
   },
   {
-    q: "What is the participation fee?",
-    a: "Only a creative mind, enthusiasm, and interest are required to participate in the hackathon. In short, the hackathon is entirely free and without monetary charges.",
+    q: "Is there any registration or participation fee?",
+    a: "No. NEXUS is completely free to participate in—there are no registration or participation charges.",
   },
   {
-    q: "Will my travel expenses be reimbursed?",
-    a: "Since this is a student-run hackathon, we will not be able to cover your travel expenses.",
+    q: "Will travel or accommodation expenses be reimbursed?",
+    a: "As this is a student-run event, we are currently unable to reimburse travel or accommodation costs.",
   },
   {
-    q: "Who can participate?",
-    a: "Any student with a zeal to innovate and have some fun with creativity can apply. But the status of your application can be changed anytime by the organizing team. The final decision is vested with the organizing team.",
+    q: "Who is eligible to participate?",
+    a: "Any student passionate about solving problems, building innovative projects, and learning through collaboration is welcome to apply. Application review and final selection are at the discretion of the organizing team.",
   },
   {
-    q: "Can I participate online?",
-    a: "No, since NEXUS is a completely offline hackathon, online participation is not encouraged.",
+    q: "Is online participation available?",
+    a: "No. NEXUS is an offline hackathon, so participants must be physically present at the venue.",
   },
   {
-    q: "What all things do you need to bring while attending the hackathon?",
-    a: "You should bring your laptop, chargers, extension cords, and any other hardware you might need. Furthermore it is mandatory to bring a physical copy of your undertaking form signed by your college authority and a valid govt. ID.",
+    q: "What should I bring to the hackathon venue?",
+    a: "Please carry your laptop, chargers, extension board, and any hardware required for your project. You must also bring a valid government ID and a physical copy of the undertaking form signed by your college authority.",
   },
 ];
 
 const FAQSection = () => {
   return (
-    <section id="faq" className="py-24 px-4">
+    <section id="faq" className="relative py-24 px-4 overflow-hidden">
+      <div
+        aria-hidden
+        className="absolute inset-0 opacity-14"
+        style={{
+          backgroundImage: "radial-gradient(hsl(var(--foreground) / 0.1) 1px, transparent 1px)",
+          backgroundSize: "9px 9px",
+        }}
+      />
+
       <motion.h2
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="text-3xl md:text-5xl font-display font-bold text-center mb-16"
+        className="relative z-10 text-3xl md:text-5xl font-display font-bold text-center mb-16"
       >
-        <span className="text-gradient">FAQ</span>
+        <span className="text-gradient">Frequently Asked Questions</span>
       </motion.h2>
 
-      <div className="max-w-3xl mx-auto">
-        <Accordion type="single" collapsible className="space-y-3">
+      <div className="max-w-5xl mx-auto relative z-10">
+        <Accordion type="single" collapsible className="space-y-4">
           {faqs.map((faq, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.05 }}
             >
-              <AccordionItem value={`faq-${i}`} className="glass rounded-xl px-6 border-border/50">
-                <AccordionTrigger className="text-foreground text-left font-medium hover:text-primary transition-colors">
+              <AccordionItem
+                value={`faq-${i}`}
+                className="rounded-3xl border border-primary/35 bg-[linear-gradient(180deg,hsl(var(--secondary)/0.92),hsl(var(--background)/0.94))] px-2 py-2 shadow-lg"
+              >
+                <AccordionTrigger className="rounded-2xl px-5 py-5 text-left text-xl md:text-2xl font-display font-bold text-foreground hover:no-underline">
                   {faq.q}
                 </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">
-                  {faq.a}
+                <AccordionContent className="pt-0 pb-2">
+                  <div className="mx-2 rounded-2xl border border-primary/30 bg-background/65 px-6 py-5 text-base leading-relaxed text-foreground/85 backdrop-blur-sm">
+                    {faq.a}
+                  </div>
                 </AccordionContent>
               </AccordionItem>
             </motion.div>

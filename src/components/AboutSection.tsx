@@ -9,8 +9,18 @@ const stats = [
 
 const AboutSection = () => {
   return (
-    <section id="about" className="py-24 px-4">
-      <div className="max-w-6xl mx-auto">
+    <section id="about" className="relative py-24 px-4 overflow-hidden bg-[#050505] text-white">
+      <div
+        aria-hidden
+        className="absolute inset-0 opacity-35 pointer-events-none"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, hsl(var(--primary) / 0.25) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--primary) / 0.22) 1px, transparent 1px)",
+          backgroundSize: "80px 80px",
+        }}
+      />
+
+      <div className="max-w-6xl mx-auto relative z-10">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -27,9 +37,9 @@ const AboutSection = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              <span className="text-foreground font-semibold">NEXUS — National Hackathon on AI for Bharat</span>, a 3-day long hackathon conducted by the{" "}
-              <span className="text-primary font-semibold">DIC Club</span> at Jaypee University of Engineering & Technology, Guna.
+            <p className="text-lg text-white/75 leading-relaxed">
+              <span className="text-white font-semibold">NEXUS - National Hackathon on AI for Bharat</span>, a 3-day long hackathon conducted by the{" "}
+              <span className="text-primary font-semibold">Development & Innovation Center</span> at Jaypee University of Engineering & Technology, Guna.
               Bring your innovative ideas, collaborate with brilliant minds, and build solutions that can transform India.
             </p>
           </motion.div>
@@ -48,14 +58,14 @@ const AboutSection = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.15 }}
-                className="glass rounded-xl p-5 flex items-center gap-4 hover:border-primary/30 transition-colors"
+                className="rounded-xl p-5 flex items-center gap-4 border border-white/15 bg-white/5 backdrop-blur-xl hover:border-primary/40 transition-colors"
               >
                 <div className={`p-3 rounded-lg bg-primary/10 ${stat.color}`}>
                   <stat.icon size={24} />
                 </div>
                 <div>
-                  <p className="text-2xl font-display font-bold text-foreground">{stat.value}</p>
-                  <p className="text-sm text-muted-foreground">{stat.label}</p>
+                  <p className="text-2xl font-display font-bold text-white">{stat.value}</p>
+                  <p className="text-sm text-white/60">{stat.label}</p>
                 </div>
               </motion.div>
             ))}
