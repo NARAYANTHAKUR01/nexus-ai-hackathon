@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
+import { motion, useMotionValue, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
 
 const timelineItems = [
   {
@@ -23,7 +23,7 @@ const timelineItems = [
     title: "Acceptance Mail Rollout",
     duration: "APRIL 02, 2026 | 12:30 AM",
     description: "The golden ticket arrives — keep an eye on your inbox.",
-    top: "47%",
+    top: "46%",
     align: "right",
   },
   {
@@ -44,26 +44,33 @@ const timelineItems = [
   },
 ] as const;
 
-const markerStops = [0.1, 0.28, 0.47, 0.66, 0.84];
+const markerStops = [0.1, 0.28, 0.48, 0.68, 0.84];
+const timelinePathD = "M 92 54 C 38 230, 44 420, 148 560 S 274 910, 142 1120 S 72 1408, 165 1500";
+
+const getClosestIndex = (value: number, points: number[]) => {
+  let closestIndex = 0;
+  let closestDistance = Number.POSITIVE_INFINITY;
+
+  points.forEach((point, index) => {
+    const distance = Math.abs(point - value);
+    if (distance < closestDistance) {
+      closestDistance = distance;
+      closestIndex = index;
+    }
+  });
+
+  return closestIndex;
+};
 
 const TimelineSection = () => {
-  const [isLightMode, setIsLightMode] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
   const pathRef = useRef<SVGPathElement | null>(null);
+  const activeIndexRef = useRef(0);
   const [pathLength, setPathLength] = useState(0);
-  const [markerPoint, setMarkerPoint] = useState({ x: 180, y: 90 });
+  const [markerPoints, setMarkerPoints] = useState<{ x: number; y: number }[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    const updateTheme = () => setIsLightMode(root.classList.contains("light"));
-    updateTheme();
-
-    const observer = new MutationObserver(updateTheme);
-    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
-
-    return () => observer.disconnect();
-  }, []);
+  const markerX = useMotionValue(68);
+  const markerY = useMotionValue(30);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -71,15 +78,26 @@ const TimelineSection = () => {
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 95,
-    damping: 24,
-    mass: 0.35,
+    stiffness: 78,
+    damping: 28,
+    mass: 0.42,
   });
 
   useEffect(() => {
     const updatePathLength = () => {
       if (!pathRef.current) return;
-      setPathLength(pathRef.current.getTotalLength());
+
+      const totalLength = pathRef.current.getTotalLength();
+      setPathLength(totalLength);
+
+      const points = markerStops.map((stop) => pathRef.current!.getPointAtLength(totalLength * stop));
+      setMarkerPoints(points);
+
+      const initialPoint = pathRef.current.getPointAtLength(totalLength * markerStops[0]);
+      markerX.set(initialPoint.x - 24);
+      markerY.set(initialPoint.y - 24);
+      activeIndexRef.current = 0;
+      setActiveIndex(0);
     };
 
     updatePathLength();
@@ -92,20 +110,16 @@ const TimelineSection = () => {
 
     const clamped = Math.min(Math.max(latest, 0), 1);
     const point = pathRef.current.getPointAtLength(pathLength * clamped);
-    setMarkerPoint({ x: point.x, y: point.y });
+    markerX.set(point.x - 24);
+    markerY.set(point.y - 24);
 
-    let closestIndex = 0;
-    let closestDistance = Number.POSITIVE_INFINITY;
+    if (markerPoints.length === 0) return;
 
-    markerStops.forEach((stop, index) => {
-      const distance = Math.abs(stop - clamped);
-      if (distance < closestDistance) {
-        closestDistance = distance;
-        closestIndex = index;
-      }
-    });
-
-    setActiveIndex(closestIndex);
+    const closestIndex = getClosestIndex(clamped, markerStops);
+    if (closestIndex !== activeIndexRef.current) {
+      activeIndexRef.current = closestIndex;
+      setActiveIndex(closestIndex);
+    }
   });
 
   return (
@@ -113,18 +127,13 @@ const TimelineSection = () => {
       id="timeline"
       ref={sectionRef}
       className="relative py-24 px-4 overflow-hidden"
-      style={{
-        backgroundColor: isLightMode ? "#ffffff" : "#050505",
-        color: isLightMode ? "#111111" : "#f5f5f5",
-      }}
+      style={{ backgroundColor: "#050505", color: "#f5f5f5" }}
     >
       <div
         aria-hidden
         className="absolute inset-0 opacity-20"
         style={{
-          backgroundImage: isLightMode
-            ? "radial-gradient(rgba(17, 17, 17, 0.1) 1px, transparent 1px)"
-            : "radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px)",
+          backgroundImage: "radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px)",
           backgroundSize: "8px 8px",
         }}
       />
@@ -147,15 +156,15 @@ const TimelineSection = () => {
             aria-hidden
           >
             <path
-              d="M 92 54 C 36 210, 50 360, 154 490 C 268 632, 258 790, 136 930 C 66 1060, 80 1230, 165 1500"
-              stroke={isLightMode ? "rgba(17,17,17,0.34)" : "rgba(255,255,255,0.23)"}
+              d={timelinePathD}
+              stroke="rgba(255,255,255,0.23)"
               strokeWidth="7"
               strokeLinecap="round"
               fill="none"
             />
             <motion.path
               ref={pathRef}
-              d="M 92 54 C 36 210, 50 360, 154 490 C 268 632, 258 790, 136 930 C 66 1060, 80 1230, 165 1500"
+              d={timelinePathD}
               stroke="#FF6A00"
               strokeWidth="8"
               strokeLinecap="round"
@@ -167,9 +176,12 @@ const TimelineSection = () => {
           <motion.div
             className="absolute w-12 h-12 rounded-full bg-[#FF6A00] border-4"
             style={{
-              left: markerPoint.x - 24,
-              top: markerPoint.y - 24,
-              borderColor: isLightMode ? "#ffffff" : "#050505",
+              x: markerX,
+              y: markerY,
+              left: 0,
+              top: 0,
+              borderColor: "#050505",
+              willChange: "transform",
             }}
           />
 
@@ -190,7 +202,7 @@ const TimelineSection = () => {
                 <div className={`relative flex items-start gap-6 ${rightAligned ? "flex-row" : "flex-row-reverse"}`}>
                   <div
                     className={`text-[6.2rem] lg:text-[6.8rem] leading-none font-display select-none ${
-                      isActive ? "text-[#FF6A00]" : isLightMode ? "text-black/30" : "text-white/20"
+                      isActive ? "text-[#FF6A00]" : "text-white/20"
                     }`}
                   >
                     {item.id}
@@ -200,22 +212,20 @@ const TimelineSection = () => {
                     className={`w-[360px] lg:w-[420px] rounded-[18px] px-5 lg:px-6 py-5 lg:py-6 border transition-all duration-300 ${
                       isActive
                         ? "border-[#FF6A00]/65"
-                        : isLightMode ? "border-black/15" : "border-white/10"
+                        : "border-white/10"
                     }`}
                     style={{
                       fontFamily: "Roboto, Inter, sans-serif",
-                      backgroundColor: isLightMode ? "#ffffff" : "rgba(24,24,24,0.95)",
-                      boxShadow: isLightMode
-                        ? "0 16px 45px rgba(0,0,0,0.11)"
-                        : "0 16px 45px rgba(0,0,0,0.35)",
+                      backgroundColor: "rgba(24,24,24,0.95)",
+                      boxShadow: "0 16px 45px rgba(0,0,0,0.35)",
                     }}
                   >
-                    <h3 className={`text-[1.05rem] lg:text-[1.25rem] font-semibold tracking-tight leading-tight ${isActive ? "text-[#FF6A00]" : isLightMode ? "text-[#111111]" : "text-foreground"}`}>
+                    <h3 className={`text-[1.05rem] lg:text-[1.25rem] font-semibold tracking-tight leading-tight ${isActive ? "text-[#FF6A00]" : "text-foreground"}`}>
                       {item.title}
                     </h3>
-                    <div className={`mt-3 mb-3 border-t border-dashed ${isLightMode ? "border-black/20" : "border-white/20"}`} />
-                    <p className={`text-[1rem] lg:text-[1.1rem] font-semibold ${isLightMode ? "text-[#111111]" : "text-foreground"}`}> {item.duration}</p>
-                    <p className={`mt-2 text-sm lg:text-base leading-relaxed ${isLightMode ? "text-[#111111]/70" : "text-foreground/70"}`}>{item.description}</p>
+                    <div className="mt-3 mb-3 border-t border-dashed border-white/20" />
+                    <p className="text-[1rem] lg:text-[1.1rem] font-semibold text-foreground"> {item.duration}</p>
+                    <p className="mt-2 text-sm lg:text-base leading-relaxed text-foreground/70">{item.description}</p>
                   </div>
                 </div>
               </motion.article>
@@ -233,16 +243,16 @@ const TimelineSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: index * 0.08 }}
-              className={`rounded-2xl p-5 ${isLightMode ? "bg-white border border-black/15 shadow-[0_12px_30px_rgba(0,0,0,0.12)]" : "bg-secondary border border-white/10 shadow-[0_12px_30px_rgba(0,0,0,0.35)]"}`}
+              className="rounded-2xl p-5 bg-secondary border border-white/10 shadow-[0_12px_30px_rgba(0,0,0,0.35)]"
               style={{ fontFamily: "Roboto, Inter, sans-serif" }}
             >
               <div className="flex items-center gap-3">
                 <span className="text-4xl font-display text-[#FF6A00] leading-none">{item.id}</span>
-                <h3 className={`text-xl font-semibold ${isLightMode ? "text-[#111111]" : "text-foreground"}`}>{item.title}</h3>
+                <h3 className="text-xl font-semibold text-foreground">{item.title}</h3>
               </div>
-              <div className={`mt-3 mb-2 border-t border-dashed ${isLightMode ? "border-black/20" : "border-white/20"}`} />
-              <p className={`text-base font-semibold ${isLightMode ? "text-[#111111]" : "text-foreground"}`}>Duration - {item.duration}</p>
-              <p className={`mt-2 ${isLightMode ? "text-[#111111]/70" : "text-foreground/70"}`}>{item.description}</p>
+              <div className="mt-3 mb-2 border-t border-dashed border-white/20" />
+              <p className="text-base font-semibold text-foreground">{item.duration}</p>
+              <p className="mt-2 text-foreground/70">{item.description}</p>
             </motion.div>
           ))}
         </div>

@@ -1,17 +1,75 @@
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Sparkles, Target, Trophy } from "lucide-react";
 import { tracks } from "@/data/tracks";
 import Navbar from "@/components/Navbar";
+
+const trackPlaybooks: Record<
+  string,
+  {
+    focus: string[];
+    stack: string[];
+    deliverables: string[];
+  }
+> = {
+  "ai-ml": {
+    focus: ["Domain-specific copilots", "Multilingual AI workflows", "Recommendation or ranking systems"],
+    stack: ["Python / Node.js", "Vector DB + RAG", "FastAPI / Express APIs"],
+    deliverables: ["Functional prototype", "Inference + prompt strategy", "Impact and scalability narrative"],
+  },
+  "robotics-automation": {
+    focus: ["Autonomous task pipelines", "Safety-first automation", "Sensor-assisted control loops"],
+    stack: ["ROS / microcontrollers", "Computer vision", "Telemetry dashboards"],
+    deliverables: ["Execution demo", "Control and fail-safe design", "Measured productivity gain"],
+  },
+  iot: {
+    focus: ["Edge-to-cloud telemetry", "Predictive alerts", "Reliable device orchestration"],
+    stack: ["MQTT / WebSockets", "Cloud data pipeline", "Realtime dashboard UI"],
+    deliverables: ["Connected hardware/software demo", "Live monitoring view", "Alerting logic with thresholds"],
+  },
+  "cybersecurity-blockchain": {
+    focus: ["Identity and trust", "Tamper-resistant records", "Fraud-resistant transaction flows"],
+    stack: ["Secure auth patterns", "Smart contracts", "Audit and logging pipelines"],
+    deliverables: ["Threat model", "Security-first architecture", "Verified transaction/use-case demo"],
+  },
+  "agri-health": {
+    focus: ["Early diagnosis intelligence", "Field/clinic decision support", "Accessible user experiences"],
+    stack: ["On-device inference", "Data annotation strategy", "Mobile-first interfaces"],
+    deliverables: ["Practical prototype", "Real-user journey mapping", "Impact metrics for communities"],
+  },
+  "smart-cities": {
+    focus: ["Urban efficiency systems", "Resource optimization", "Citizen-centric services"],
+    stack: ["GIS/data integrations", "Optimization models", "Public dashboard experiences"],
+    deliverables: ["City-scale solution blueprint", "Policy-aware assumptions", "Outcome simulation"],
+  },
+  "fintech-edtech": {
+    focus: ["Inclusive finance/learning", "Adaptive experiences", "Secure digital operations"],
+    stack: ["Personalization models", "Payments/auth APIs", "Analytics for progression"],
+    deliverables: ["MVP with user flows", "Trust & compliance mindset", "Proof of measurable adoption"],
+  },
+  "open-tech": {
+    focus: ["Bold problem selection", "Fast experimentation", "Clear user value"],
+    stack: ["Any modern stack", "Rapid prototyping tooling", "Scalable architecture basics"],
+    deliverables: ["End-to-end prototype", "Defined validation plan", "Strong product story"],
+  },
+};
 
 const TrackDetails = () => {
   const { trackId } = useParams();
   const track = tracks.find((item) => item.id === trackId);
+  const playbook =
+    track && trackPlaybooks[track.id]
+      ? trackPlaybooks[track.id]
+      : {
+          focus: ["Solve a real-world pain point", "Create clear user outcomes", "Build for feasibility and scale"],
+          stack: ["Reliable frontend + backend", "Data and API integrations", "Deployment-ready architecture"],
+          deliverables: ["Clickable/working demo", "Technical architecture", "Problem-solution validation"],
+        };
 
   if (!track) {
     return (
-      <div className="min-h-screen bg-background text-foreground">
+      <div className="h-screen bg-background text-foreground">
         <Navbar />
-        <main className="max-w-5xl mx-auto px-4 py-28 text-center">
+        <main className="max-w-5xl mx-auto px-4 text-center">
           <h1 className="text-3xl font-display font-bold mb-4">Track not found</h1>
           <Link to="/" className="text-primary font-semibold hover:underline">
             Back to homepage
@@ -24,23 +82,82 @@ const TrackDetails = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
-      <main className="max-w-5xl mx-auto px-4 py-28">
+      <main className="max-w-6xl mx-auto px-4">
         <Link to="/#tracks" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mb-8">
           <ArrowLeft size={16} />
           Back to tracks
         </Link>
 
-        <div className="glass rounded-2xl p-6 md:p-10 border-primary/30">
-          <img src={track.image} alt={track.name} className="h-44 w-full object-contain rounded-xl bg-secondary/60 p-4 mb-8" />
+        <section className="glass rounded-3xl border-primary/25 p-6 md:p-10">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-8 items-center">
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs uppercase tracking-[0.18em] text-primary mb-5">
+                <Sparkles size={14} />
+                Track Deep Dive
+              </div>
 
-          <div className="flex items-center gap-3 mb-4">
-            <track.icon size={24} className="text-primary" />
-            <h1 className="text-2xl md:text-4xl font-display font-bold">{track.name}</h1>
+              <div className="flex items-start gap-3 mb-4">
+                <track.icon size={26} className="text-primary mt-1" />
+                <h1 className="text-2xl md:text-4xl font-display font-bold leading-tight">{track.name}</h1>
+              </div>
+
+              <p className="text-lg text-muted-foreground mb-4">{track.desc}</p>
+              <p className="text-base text-muted-foreground leading-relaxed">{track.longDesc}</p>
+
+              <div className="mt-7 flex flex-wrap gap-3">
+                <span className="inline-flex items-center gap-2 rounded-full bg-secondary border border-border px-4 py-2 text-sm text-foreground/85">
+                  <Target size={15} className="text-primary" />
+                  Problem-first innovation
+                </span>
+                <span className="inline-flex items-center gap-2 rounded-full bg-secondary border border-border px-4 py-2 text-sm text-foreground/85">
+                  <Trophy size={15} className="text-primary" />
+                  Build + impact focus
+                </span>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-white/10 bg-secondary/50 p-6">
+              <img src={track.image} alt={track.name} className="h-44 w-full object-contain rounded-xl bg-background/70 p-4" />
+
+              <Link
+                to="/"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-95 transition-opacity"
+              >
+                Continue to homepage
+                <ArrowUpRight size={15} />
+              </Link>
+            </div>
           </div>
+        </section>
 
-          <p className="text-lg text-muted-foreground mb-4">{track.desc}</p>
-          <p className="text-base text-muted-foreground leading-relaxed">{track.longDesc}</p>
-        </div>
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-8">
+          <article className="rounded-2xl border border-white/10 bg-secondary/45 p-5">
+            <h2 className="text-lg font-display font-semibold text-primary mb-3">Problem Lens</h2>
+            <ul className="space-y-2 text-sm text-foreground/80">
+              {playbook.focus.map((item) => (
+                <li key={item}>• {item}</li>
+              ))}
+            </ul>
+          </article>
+
+          <article className="rounded-2xl border border-white/10 bg-secondary/45 p-5">
+            <h2 className="text-lg font-display font-semibold text-primary mb-3">Suggested Stack</h2>
+            <ul className="space-y-2 text-sm text-foreground/80">
+              {playbook.stack.map((item) => (
+                <li key={item}>• {item}</li>
+              ))}
+            </ul>
+          </article>
+
+          <article className="rounded-2xl border border-white/10 bg-secondary/45 p-5">
+            <h2 className="text-lg font-display font-semibold text-primary mb-3">Expected Deliverables</h2>
+            <ul className="space-y-2 text-sm text-foreground/80">
+              {playbook.deliverables.map((item) => (
+                <li key={item}>• {item}</li>
+              ))}
+            </ul>
+          </article>
+        </section>
       </main>
     </div>
   );

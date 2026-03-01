@@ -2,9 +2,9 @@ import { motion } from "framer-motion";
 import { Trophy, Lightbulb, Clock } from "lucide-react";
 
 const stats = [
-  { icon: Trophy, label: "Total Prize Pool", value: "₹1,00,000+", color: "text-primary" },
-  { icon: Lightbulb, label: "Total Themes", value: "5+", color: "text-accent" },
-  { icon: Clock, label: "Duration", value: "3 Days", color: "text-primary" },
+  { icon: Trophy, label: "Total Prize Pool", value: "₹1,00,000+" },
+  { icon: Lightbulb, label: "Total Themes", value: "5+" },
+  { icon: Clock, label: "Duration", value: "3 Days" },
 ];
 
 const AboutSection = () => {
@@ -58,14 +58,16 @@ const AboutSection = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.15 }}
-                className="rounded-xl p-5 flex items-center gap-4 border border-white/15 bg-white/5 backdrop-blur-xl hover:border-primary/40 transition-colors"
+                className="rounded-2xl px-7 py-8 border border-white/15 bg-white/5 backdrop-blur-xl hover:border-primary/40 transition-colors"
               >
-                <div className={`p-3 rounded-lg bg-primary/10 ${stat.color}`}>
-                  <stat.icon size={24} />
-                </div>
-                <div>
-                  <p className="text-2xl font-display font-bold text-white">{stat.value}</p>
-                  <p className="text-sm text-white/60">{stat.label}</p>
+                <div className="flex items-center justify-between gap-6 w-full">
+                  <div className="flex items-center gap-3 md:gap-4 min-w-0">
+                    <div className="h-10 w-10 md:h-12 md:w-12 shrink-0 rounded-xl border border-white/15 bg-white/5 flex items-center justify-center text-primary">
+                      <stat.icon size={20} className="md:h-6 md:w-6" />
+                    </div>
+                    <p className="text-lg md:text-2xl text-white/65 font-medium">{stat.label}</p>
+                  </div>
+                  <p className="text-2xl md:text-4xl font-display font-bold text-primary whitespace-nowrap">{stat.value}</p>
                 </div>
               </motion.div>
             ))}

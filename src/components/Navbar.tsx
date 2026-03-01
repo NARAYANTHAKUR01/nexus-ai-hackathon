@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Sun, Moon } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import nexusLogo from "@/assets/nexus-logo.png";
 import { cn } from "@/lib/utils";
 
@@ -17,14 +17,7 @@ const navItems = [
 const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
-  const [isLightMode, setIsLightMode] = useState(false);
 
-  useEffect(() => {
-    const saved = window.localStorage.getItem("theme-mode");
-    const useLight = saved === "light";
-    setIsLightMode(useLight);
-    document.documentElement.classList.toggle("light", useLight);
-  }, []);
 
   useEffect(() => {
     const updateActiveSection = () => {
@@ -74,14 +67,6 @@ const Navbar = () => {
     setMobileMenuOpen(false);
   };
 
-  const toggleTheme = () => {
-    setIsLightMode((prev) => {
-      const next = !prev;
-      document.documentElement.classList.toggle("light", next);
-      window.localStorage.setItem("theme-mode", next ? "light" : "dark");
-      return next;
-    });
-  };
 
   return (
     <div className="sticky top-4 z-50 px-4">
@@ -133,15 +118,6 @@ const Navbar = () => {
         </div>
 
         <button
-          onClick={toggleTheme}
-          className="hidden md:inline-flex p-2 rounded-full hover:bg-secondary transition-colors"
-          aria-label="Toggle theme"
-          title="Toggle light mode"
-        >
-          {isLightMode ? <Moon className="w-4 h-4 text-foreground" /> : <Sun className="w-4 h-4 text-foreground" />}
-        </button>
-
-        <button
           onClick={() => setMobileMenuOpen((open) => !open)}
           className="md:hidden p-2 rounded-full hover:bg-secondary transition-colors"
           aria-label="Toggle menu"
@@ -164,12 +140,6 @@ const Navbar = () => {
             className="absolute top-full mt-3 inset-x-4 md:hidden glass rounded-xl shadow-lg py-3 px-4"
           >
             <div className="flex flex-col space-y-1">
-              <button
-                onClick={toggleTheme}
-                className="relative flex items-center justify-between px-4 py-3 rounded-lg transition-colors text-left text-muted-foreground hover:bg-secondary hover:text-foreground"
-              >
-                <span>{isLightMode ? "Switch to Dark" : "Switch to Light"}</span>
-              </button>
               {navItems.map((item) => (
                 <button
                   key={`mobile-${item.target}`}

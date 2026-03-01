@@ -12,20 +12,8 @@ const typeLines = [
 ];
 
 const HeroSection = () => {
-  const [isLightMode, setIsLightMode] = useState(false);
   const [lineIndex, setLineIndex] = useState(0);
   const [typedText, setTypedText] = useState("");
-
-  useEffect(() => {
-    const root = document.documentElement;
-    const updateTheme = () => setIsLightMode(root.classList.contains("light"));
-    updateTheme();
-
-    const observer = new MutationObserver(updateTheme);
-    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
-
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     const currentLine = typeLines[lineIndex];
@@ -48,8 +36,8 @@ const HeroSection = () => {
 
   return (
     <section
-      className="mt-[-50px] relative min-h-screen flex items-center justify-center overflow-hidden px-4"
-      style={{ backgroundColor: isLightMode ? "#ffffff" : "#050505" }}
+      className="mt-[-50px] relative min-h-screen flex items-center justify-center overflow-hidden px-4 pt-20 md:pt-0"
+      style={{ backgroundColor: "#050505" }}
     >
       <div className="absolute inset-0 z-0 pointer-events-none">
         <GridScan
@@ -88,14 +76,14 @@ const HeroSection = () => {
       <motion.img
         src={juetLogo}
         alt="JUET"
-        className="absolute top-8 left-6 md:left-10 h-14 md:h-20 w-auto z-20"
+        className="absolute top-24 left-6 md:top-8 md:left-10 h-14 md:h-20 w-auto z-30"
         animate={{ y: [0, -5, 0] }}
         transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
       />
       <motion.img
         src={dicLogo}
         alt="DIC"
-        className="absolute top-8 right-6 md:right-10 h-14 md:h-20 w-auto z-20"
+        className="absolute top-24 right-6 md:top-8 md:right-10 h-14 md:h-20 w-auto z-30"
         animate={{ y: [0, -5, 0] }}
         transition={{ duration: 7.4, repeat: Infinity, ease: "easeInOut" }}
       />
