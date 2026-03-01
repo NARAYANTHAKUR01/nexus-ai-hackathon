@@ -1,0 +1,69 @@
+import { motion } from "framer-motion";
+import { Trophy, Lightbulb, Clock } from "lucide-react";
+
+const stats = [
+  { icon: Trophy, label: "Total Prize Pool", value: "₹1,00,000+", color: "text-primary" },
+  { icon: Lightbulb, label: "Total Themes", value: "5+", color: "text-accent" },
+  { icon: Clock, label: "Duration", value: "3 Days", color: "text-primary" },
+];
+
+const AboutSection = () => {
+  return (
+    <section id="about" className="py-24 px-4">
+      <div className="max-w-6xl mx-auto">
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-3xl md:text-5xl font-display font-bold text-center mb-16"
+        >
+          About <span className="text-gradient">Nexus</span>
+        </motion.h2>
+
+        <div className="grid md:grid-cols-2 gap-12 items-center">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              <span className="text-foreground font-semibold">NEXUS — National Hackathon on AI for Bharat</span>, a 3-day long hackathon conducted by the{" "}
+              <span className="text-primary font-semibold">DIC Club</span> at Jaypee University of Engineering & Technology, Guna.
+              Bring your innovative ideas, collaborate with brilliant minds, and build solutions that can transform India.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="grid gap-4"
+          >
+            {stats.map((stat, i) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.15 }}
+                className="glass rounded-xl p-5 flex items-center gap-4 hover:border-primary/30 transition-colors"
+              >
+                <div className={`p-3 rounded-lg bg-primary/10 ${stat.color}`}>
+                  <stat.icon size={24} />
+                </div>
+                <div>
+                  <p className="text-2xl font-display font-bold text-foreground">{stat.value}</p>
+                  <p className="text-sm text-muted-foreground">{stat.label}</p>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default AboutSection;
