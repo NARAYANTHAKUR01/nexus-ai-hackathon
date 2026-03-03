@@ -113,8 +113,9 @@ const AboutSection = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.15 }}
-                className="rounded-2xl px-7 py-8 border border-white/15 bg-white/5 backdrop-blur-xl hover:border-primary/40 transition-colors"
+                className="relative overflow-hidden rounded-2xl px-7 py-8 border border-white/15 bg-white/5 backdrop-blur-xl hover:border-primary/40 transition-colors"
               >
+                
                 <div className="flex items-center justify-between gap-6 w-full">
                   <div className="flex items-center gap-3 md:gap-4 min-w-0">
                     <div className="h-10 w-10 md:h-12 md:w-12 shrink-0 rounded-xl border border-white/15 bg-white/5 flex items-center justify-center text-primary">
@@ -126,6 +127,20 @@ const AboutSection = () => {
                     {stat.label === "Total Prize Pool" ? formatIndianAmount(prizeAmount) : stat.value}
                   </p>
                 </div>
+                {stat.label === "Duration" && (
+                  <>
+                    <div className="hex-glow-cluster hex-static hex-about-boost" aria-hidden>
+                      <span className="hex-cell hex-1 glow" />
+                      <span className="hex-cell hex-2 glow" />
+                      <span className="hex-cell hex-3 glow" />
+                      <span className="hex-cell hex-4" />
+                      <span className="hex-cell hex-5" />
+                      <span className="hex-cell hex-6 glow" />
+                    </div>
+                    <span className="neon-bottom-glow" />
+                    <span className="neon-sparks-bottom" />
+                  </>
+                )}
               </motion.div>
             ))}
           </motion.div>

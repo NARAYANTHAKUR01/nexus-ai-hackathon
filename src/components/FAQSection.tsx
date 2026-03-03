@@ -35,7 +35,14 @@ const faqs = [
 
 const FAQSection = () => {
   return (
-    <section id="faq" className="relative py-24 px-4 overflow-hidden">
+    <section id="faq" className="relative py-24 px-4 overflow-hidden bg-[#0a0612]">
+      <div
+        aria-hidden
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background: "radial-gradient(ellipse 70% 40% at 30% 80%, hsl(0 85% 55% / 0.05), transparent 60%)",
+        }}
+      />
       <div
         aria-hidden
         className="absolute inset-0 opacity-14"
@@ -66,7 +73,7 @@ const FAQSection = () => {
             >
               <AccordionItem
                 value={`faq-${i}`}
-                className="rounded-3xl border border-primary/35 bg-[linear-gradient(180deg,hsl(var(--secondary)/0.92),hsl(var(--background)/0.94))] px-2 py-2 shadow-lg"
+                className="rounded-3xl border border-primary/25 bg-gradient-to-b from-[hsl(260_15%_12%/0.92)] to-[hsl(260_20%_6%/0.94)] px-2 py-2 shadow-lg hover:border-primary/40 transition-colors"
               >
                 <AccordionTrigger className="rounded-2xl px-5 py-5 text-left text-xl md:text-2xl font-display font-bold text-foreground hover:no-underline">
                   {faq.q}

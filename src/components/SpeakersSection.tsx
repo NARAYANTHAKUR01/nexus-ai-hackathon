@@ -12,7 +12,14 @@ const people = [
 
 const SpeakersSection = () => {
   return (
-    <section id="speakers" className="relative py-24 px-4 overflow-hidden bg-gradient-to-b from-[#121217] to-[#09090c]">
+    <section id="speakers" className="relative py-24 px-4 overflow-hidden bg-gradient-to-b from-[#100e1a] to-[#0a0612]">
+      <div
+        aria-hidden
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background: "radial-gradient(ellipse 60% 40% at 70% 20%, hsl(24 100% 50% / 0.06), transparent 60%)",
+        }}
+      />
       <div
         aria-hidden
         className="absolute inset-0 opacity-[0.08]"
@@ -45,11 +52,26 @@ const SpeakersSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.06 }}
-              className="group rounded-2xl border border-primary/25 bg-[#0f0f12] px-6 py-7 shadow-[0_14px_34px_rgba(0,0,0,0.28)] transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-[0_20px_44px_rgba(0,0,0,0.4)]"
+              className="group relative overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-[#13101e] to-[#0c0a14] px-6 py-7 shadow-[0_14px_34px_rgba(0,0,0,0.28)] transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-[0_20px_44px_rgba(139,92,246,0.12)]"
             >
-              <div className="flex flex-col items-center text-center">
+              <div className="hex-glow-cluster" aria-hidden>
+                <span className="hex-cell hex-1" />
+                <span className="hex-cell hex-2 glow" />
+                <span className="hex-cell hex-3" />
+                <span className="hex-cell hex-4" />
+                <span className="hex-cell hex-5 glow" />
+                <span className="hex-cell hex-6" />
+                <span className="hex-cell hex-7" />
+                <span className="hex-cell hex-8" />
+                <span className="hex-cell hex-9 glow" />
+              </div>
+              <span className="neon-top-glow" />
+              <span className="neon-sparks" />
+              <span className="neon-bottom-glow" />
+              <span className="neon-sparks-bottom" />
+              <div className="relative z-10 flex flex-col items-center text-center">
                 <div className="relative h-24 w-24">
-                  <div className="absolute inset-0 rounded-full border border-primary/60 shadow-[0_0_16px_rgba(255,106,0,0.28)] transition-all duration-300 group-hover:shadow-[0_0_24px_rgba(255,106,0,0.45)]" />
+                  <div className="absolute inset-0 rounded-full border border-primary/60 shadow-[0_0_16px_rgba(139,92,246,0.28)] transition-all duration-300 group-hover:shadow-[0_0_24px_rgba(139,92,246,0.45)]" />
                   <img
                     src={person.img}
                     alt={person.name}

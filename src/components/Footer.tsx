@@ -27,7 +27,13 @@ const socials = [
 
 const Footer = () => {
   return (
-    <footer className="border-t border-border py-14 px-4">
+    <footer className="relative overflow-hidden border-t border-primary/15 py-14 px-4 bg-[#0a0612]">
+      <span aria-hidden className="neon-bottom-glow" />
+      <span aria-hidden className="neon-sparks-bottom" />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 bottom-0 h-44 w-[30rem] -translate-x-1/2 bg-[radial-gradient(ellipse_at_bottom,hsl(24_100%_50%/0.24)_0%,transparent_70%)]"
+      />
       <div className="max-w-6xl mx-auto flex flex-col items-center gap-8">
         <div className="w-full grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-8">
           <div className="flex justify-center md:justify-end">

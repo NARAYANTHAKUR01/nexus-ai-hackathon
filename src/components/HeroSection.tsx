@@ -36,8 +36,8 @@ const HeroSection = () => {
 
   return (
     <section
-      className="mt-[-50px] relative min-h-screen flex items-center justify-center overflow-hidden px-4 pt-20 md:pt-0"
-      style={{ backgroundColor: "#050505" }}
+      className="mt-[10px] relative min-h-screen flex items-center justify-center overflow-hidden px-4 pt-20 md:pt-0"
+      style={{ backgroundColor: "#0a0612" }}
     >
       <div className="absolute inset-0 z-0 pointer-events-none">
         <GridScan
@@ -55,7 +55,8 @@ const HeroSection = () => {
         />
       </div>
 
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,hsl(var(--primary)/0.12)_0%,transparent_60%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,hsl(var(--primary)/0.14)_0%,transparent_60%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,hsl(280_85%_60%/0.08)_0%,transparent_50%)]" />
       <motion.div
         animate={{ opacity: [0.22, 0.42, 0.22], scale: [1, 1.1, 1] }}
         transition={{ duration: 6.4, repeat: Infinity, ease: "easeInOut" }}
@@ -65,6 +66,11 @@ const HeroSection = () => {
         animate={{ opacity: [0.14, 0.3, 0.14], scale: [1.03, 1, 1.03] }}
         transition={{ duration: 7.8, repeat: Infinity, ease: "easeInOut" }}
         className="absolute top-[58%] left-[52%] h-[23rem] w-[23rem] rounded-full bg-accent/22 blur-[128px]"
+      />
+      <motion.div
+        animate={{ opacity: [0.06, 0.15, 0.06], scale: [1, 1.05, 1] }}
+        transition={{ duration: 9.2, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute top-[30%] left-[25%] h-[18rem] w-[18rem] rounded-full bg-[hsl(220_80%_55%/0.2)] blur-[120px]"
       />
 
       <motion.div
@@ -112,12 +118,12 @@ const HeroSection = () => {
             </span>
           </h1>
 
-          <p className="text-base md:text-xl font-body text-muted-foreground tracking-wide min-h-[2rem] md:min-h-[2.2rem]">
+          <p className="text-base md:text-xl font-body text-white/85 tracking-wide min-h-[2rem] md:min-h-[2.2rem] [text-shadow:0_0_24px_hsl(263_90%_63%/0.25)]">
             {typedText}
             <motion.span
               animate={{ opacity: [1, 0, 1] }}
               transition={{ duration: 0.9, repeat: Infinity, ease: "easeInOut" }}
-              className="inline-block ml-1 text-primary"
+              className="inline-block ml-1 text-accent"
             >
               |
             </motion.span>
@@ -128,15 +134,15 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.3 }}
-          className="mb-10 flex items-center gap-6 text-sm md:text-base tracking-wider text-muted-foreground"
+          className="mb-10 flex items-center gap-4 md:gap-6 text-sm md:text-base tracking-wider text-white/90 rounded-full border border-primary/25 bg-black/30 px-5 md:px-7 py-3 backdrop-blur-lg shadow-[0_0_35px_hsl(263_90%_63%/0.16)]"
         >
           <span className="flex items-center gap-2">
-            <Calendar size={16} className="text-primary" />
+            <Calendar size={16} className="text-primary drop-shadow-[0_0_10px_hsl(263_90%_63%/0.4)]" />
             17–19 April 2026
           </span>
-          <span className="h-1 w-1 rounded-full bg-primary" />
+          <span className="h-1.5 w-1.5 rounded-full bg-primary" />
           <span className="flex items-center gap-2">
-            <MapPin size={16} className="text-primary" />
+            <MapPin size={16} className="text-primary drop-shadow-[0_0_10px_hsl(263_90%_63%/0.4)]" />
             JUET Guna
           </span>
         </motion.div>
@@ -150,7 +156,7 @@ const HeroSection = () => {
           <motion.a
             href="#"
             whileHover={{ scale: 1.05 }}
-            className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-primary/70 bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-[0_0_55px_hsl(var(--primary)/0.45)]"
+            className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-primary/70 bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-[0_0_55px_hsl(263_90%_63%/0.45)]"
           >
             <span className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-white/35 to-transparent -translate-x-[130%] transition-transform duration-500 group-hover:translate-x-[130%]" />
             <svg width="20" height="20" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">

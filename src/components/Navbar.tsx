@@ -17,6 +17,7 @@ const navItems = [
 const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const [scrollProgress, setScrollProgress] = useState(0);
 
 
   useEffect(() => {
@@ -48,6 +49,28 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", updateActiveSection);
   }, []);
 
+  useEffect(() => {
+    const updateScrollProgress = () => {
+      const scrollTop = window.scrollY;
+      const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollHeight <= 0) {
+        setScrollProgress(0);
+        return;
+      }
+
+      setScrollProgress(Math.min(100, Math.max(0, (scrollTop / scrollHeight) * 100)));
+    };
+
+    updateScrollProgress();
+    window.addEventListener("scroll", updateScrollProgress, { passive: true });
+    window.addEventListener("resize", updateScrollProgress);
+
+    return () => {
+      window.removeEventListener("scroll", updateScrollProgress);
+      window.removeEventListener("resize", updateScrollProgress);
+    };
+  }, []);
+
   const scrollToSection = (target: string) => {
     if (target === "home") {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -69,7 +92,7 @@ const Navbar = () => {
 
 
   return (
-    <div className="sticky top-4 z-50 px-4">
+    <div className="fixed inset-x-0 top-0 z-50 px-4 pt-2">
       <motion.nav
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -77,9 +100,14 @@ const Navbar = () => {
         className={cn(
           "relative mx-auto mt-2 w-full md:w-auto md:max-w-fit",
           "flex items-center justify-between md:justify-center gap-2 md:gap-4",
-          "rounded-full px-4 sm:px-6 py-3 bg-background/85 border border-border/70 backdrop-blur-xl shadow-2xl"
+          "rounded-full px-4 sm:px-6 py-3 bg-background/85 border border-border/70 backdrop-blur-xl shadow-2xl overflow-hidden"
         )}
       >
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-primary via-accent to-primary"
+          style={{ width: `${scrollProgress}%` }}
+        />
         <button
           onClick={() => scrollToSection("home")}
           className="flex items-center gap-2 mr-1 sm:mr-2"

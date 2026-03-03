@@ -7,7 +7,7 @@ const timelineItems = [
     title: "Registrations Open",
     duration: "MARCH 01, 2026 | 12:30 PM",
     description: "All Aboard! Save your spot at India's largest student-run hackathon.",
-    top: "9%",
+    top: "8%",
     align: "right",
   },
   {
@@ -15,7 +15,7 @@ const timelineItems = [
     title: "Registrations Closed",
     duration: "MARCH 31, 2026 | 12:30 PM",
     description: "All Aboard! Save your spot at India's largest student-run hackathon.",
-    top: "28%",
+    top: "31%",
     align: "left",
   },
   {
@@ -23,7 +23,7 @@ const timelineItems = [
     title: "Acceptance Mail Rollout",
     duration: "APRIL 02, 2026 | 12:30 AM",
     description: "The golden ticket arrives — keep an eye on your inbox.",
-    top: "46%",
+    top: "52%",
     align: "right",
   },
   {
@@ -31,7 +31,7 @@ const timelineItems = [
     title: "Team Arrival ",
     duration: "APRIL 10, 2026 | 09:00 AM - 06:00 PM",
     description: "Selected teams must confirm their arrival at the venue to secure participation in NEXUS.",
-    top: "66%",
+    top: "74%",
     align: "left",
   },
   {
@@ -39,13 +39,13 @@ const timelineItems = [
     title: "On-spot registration at venue",
     duration: "APRIL 17, 2026 | 09:00 AM",
     description: "Final check-in at the venue before kickoff. Carry your required documents and prepare for launch.",
-    top: "84%",
+    top: "93%",
     align: "right",
   },
 ] as const;
 
-const markerStops = [0.1, 0.28, 0.48, 0.68, 0.84];
-const timelinePathD = "M 92 54 C 38 230, 44 420, 148 560 S 274 910, 142 1120 S 72 1408, 165 1500";
+const markerStops = [0.09, 0.31, 0.53, 0.79, 0.94];
+const timelinePathD = "M 92 54 C 38 250, 44 470, 148 640 S 286 1040, 144 1280 S 62 1660, 176 1760";
 
 const getClosestIndex = (value: number, points: number[]) => {
   let closestIndex = 0;
@@ -69,6 +69,8 @@ const TimelineSection = () => {
   const [pathLength, setPathLength] = useState(0);
   const [markerPoints, setMarkerPoints] = useState<{ x: number; y: number }[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [markerPulseKey, setMarkerPulseKey] = useState(0);
+  const [cardPulseKey, setCardPulseKey] = useState(0);
   const markerX = useMotionValue(68);
   const markerY = useMotionValue(30);
 
@@ -119,6 +121,8 @@ const TimelineSection = () => {
     if (closestIndex !== activeIndexRef.current) {
       activeIndexRef.current = closestIndex;
       setActiveIndex(closestIndex);
+      setMarkerPulseKey((prev) => prev + 1);
+      setCardPulseKey((prev) => prev + 1);
     }
   });
 
@@ -126,8 +130,8 @@ const TimelineSection = () => {
     <section
       id="timeline"
       ref={sectionRef}
-      className="relative py-24 px-4 overflow-hidden"
-      style={{ backgroundColor: "#050505", color: "#f5f5f5" }}
+      className="relative pt-24 pb-40 px-4 overflow-hidden"
+      style={{ backgroundColor: "#0a0612", color: "#f5f5f5" }}
     >
       <div
         aria-hidden
@@ -148,10 +152,10 @@ const TimelineSection = () => {
       </motion.h2>
 
       <div className="max-w-5xl mx-auto relative z-10 hidden md:block">
-        <div className="relative h-[1560px]">
+        <div className="relative h-[1840px]">
           <svg
             className="absolute left-0 top-0 h-full w-[360px]"
-            viewBox="0 0 360 1560"
+            viewBox="0 0 360 1840"
             fill="none"
             aria-hidden
           >
@@ -174,14 +178,32 @@ const TimelineSection = () => {
           </svg>
 
           <motion.div
+            key={`marker-${activeIndex}`}
             className="absolute w-12 h-12 rounded-full bg-[#FF6A00] border-4"
+            animate={{ scale: [1, 1.22, 1] }}
+            transition={{ duration: 0.46, ease: "easeOut" }}
             style={{
               x: markerX,
               y: markerY,
               left: 0,
               top: 0,
-              borderColor: "#050505",
+              borderColor: "#0a0612",
               willChange: "transform",
+            }}
+          />
+
+          <motion.div
+            key={`marker-pulse-${markerPulseKey}`}
+            className="absolute w-12 h-12 rounded-full border border-[#FF6A00]/80"
+            initial={{ scale: 1, opacity: 0.75 }}
+            animate={{ scale: 2.2, opacity: 0 }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            style={{
+              x: markerX,
+              y: markerY,
+              left: 0,
+              top: 0,
+              willChange: "transform, opacity",
             }}
           />
 
@@ -208,16 +230,32 @@ const TimelineSection = () => {
                     {item.id}
                   </div>
 
-                  <div
+                  <motion.div
+                    key={isActive ? `card-pulse-${item.id}-${cardPulseKey}` : `card-${item.id}`}
                     className={`w-[360px] lg:w-[420px] rounded-[18px] px-5 lg:px-6 py-5 lg:py-6 border transition-all duration-300 ${
                       isActive
                         ? "border-[#FF6A00]/65"
                         : "border-white/10"
                     }`}
+                    animate={
+                      isActive
+                        ? {
+                            scale: [1, 1.03, 1],
+                            boxShadow: [
+                              "0 16px 45px rgba(0,0,0,0.35)",
+                              "0 0 36px rgba(255,106,0,0.45), 0 16px 45px rgba(0,0,0,0.35)",
+                              "0 16px 45px rgba(0,0,0,0.35)",
+                            ],
+                          }
+                        : {
+                            scale: 1,
+                            boxShadow: "0 16px 45px rgba(0,0,0,0.35)",
+                          }
+                    }
+                    transition={{ duration: 0.48, ease: "easeOut" }}
                     style={{
                       fontFamily: "Roboto, Inter, sans-serif",
-                      backgroundColor: "rgba(24,24,24,0.95)",
-                      boxShadow: "0 16px 45px rgba(0,0,0,0.35)",
+                      backgroundColor: "rgba(20,16,30,0.95)",
                     }}
                   >
                     <h3 className={`text-[1.05rem] lg:text-[1.25rem] font-semibold tracking-tight leading-tight ${isActive ? "text-[#FF6A00]" : "text-foreground"}`}>
@@ -226,7 +264,7 @@ const TimelineSection = () => {
                     <div className="mt-3 mb-3 border-t border-dashed border-white/20" />
                     <p className="text-[1rem] lg:text-[1.1rem] font-semibold text-foreground"> {item.duration}</p>
                     <p className="mt-2 text-sm lg:text-base leading-relaxed text-foreground/70">{item.description}</p>
-                  </div>
+                  </motion.div>
                 </div>
               </motion.article>
             );
@@ -235,7 +273,7 @@ const TimelineSection = () => {
       </div>
 
       <div className="max-w-xl mx-auto relative z-10 md:hidden">
-        <div className="space-y-5">
+        <div className="space-y-7">
           {timelineItems.map((item, index) => (
             <motion.div
               key={`mobile-${item.id}`}
