@@ -7,7 +7,7 @@ const timelineItems = [
     title: "Registrations Open",
     duration: "MARCH 01, 2026 | 12:30 PM",
     description: "All Aboard! Save your spot at India's largest student-run hackathon.",
-    top: "8%",
+    top: "9%",
     align: "right",
   },
   {
@@ -15,7 +15,7 @@ const timelineItems = [
     title: "Registrations Closed",
     duration: "MARCH 31, 2026 | 12:30 PM",
     description: "All Aboard! Save your spot at India's largest student-run hackathon.",
-    top: "31%",
+    top: "29%",
     align: "left",
   },
   {
@@ -23,7 +23,7 @@ const timelineItems = [
     title: "Acceptance Mail Rollout",
     duration: "APRIL 02, 2026 | 12:30 AM",
     description: "The golden ticket arrives — keep an eye on your inbox.",
-    top: "52%",
+    top: "50%",
     align: "right",
   },
   {
@@ -31,7 +31,7 @@ const timelineItems = [
     title: "Team Arrival ",
     duration: "APRIL 10, 2026 | 09:00 AM - 06:00 PM",
     description: "Selected teams must confirm their arrival at the venue to secure participation in NEXUS.",
-    top: "74%",
+    top: "72%",
     align: "left",
   },
   {
@@ -39,12 +39,12 @@ const timelineItems = [
     title: "On-spot registration at venue",
     duration: "APRIL 17, 2026 | 09:00 AM",
     description: "Final check-in at the venue before kickoff. Carry your required documents and prepare for launch.",
-    top: "93%",
+    top: "94%",
     align: "right",
   },
 ] as const;
 
-const markerStops = [0.09, 0.31, 0.53, 0.79, 0.94];
+const markerStops = [0.09, 0.31, 0.53, 0.79, 0.98];
 const timelinePathD = "M 92 54 C 38 250, 44 470, 148 640 S 286 1040, 144 1280 S 62 1660, 176 1760";
 
 const getClosestIndex = (value: number, points: number[]) => {
