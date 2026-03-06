@@ -45,7 +45,14 @@ const timelineItems = [
 ] as const;
 
 const markerStops = [0.08, 0.295, 0.51, 0.735, 0.96];
-const timelinePathD = "M 500 50 C 420 250, 580 470, 500 690 S 420 1130, 500 1360 S 540 1660, 500 1760";
+const timelinePathD = "M 430 50 C 430 240, 570 340, 570 530 C 570 700, 430 760, 430 920 C 430 1080, 570 1160, 570 1325 C 570 1500, 430 1580, 430 1730";
+const timelinePreviewImages = [
+  "https://www.juet.ac.in/images/home-facilities-3.png",
+  "https://www.juet.ac.in/images/home-facilities-4.png",
+  "https://www.juet.ac.in/images/home-facilities-3.png",
+  "https://www.juet.ac.in/images/home-facilities-4.png",
+  "https://www.juet.ac.in/images/home-facilities-3.png",
+];
 
 const getClosestIndex = (value: number, points: number[]) => {
   let closestIndex = 0;
@@ -63,7 +70,7 @@ const getClosestIndex = (value: number, points: number[]) => {
 };
 
 const TimelineSection = () => {
-  const markerSize = 25;
+  const markerSize = 28;
   const markerRadius = markerSize / 2;
   const sectionRef = useRef<HTMLElement | null>(null);
   const pathRef = useRef<SVGPathElement | null>(null);
@@ -78,7 +85,7 @@ const TimelineSection = () => {
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ["start 75%", "end 25%"],
+    offset: ["start 0%", "end 25%"],
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
@@ -212,69 +219,96 @@ const TimelineSection = () => {
           {timelineItems.map((item, index) => {
             const isActive = activeIndex === index;
             const rightAligned = item.align === "right";
+            const showImageOnLeft = rightAligned;
+            const previewImage = timelinePreviewImages[index % timelinePreviewImages.length];
 
             return (
-              <motion.article
-                key={item.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-15%" }}
-                transition={{ duration: 0.45, ease: "easeInOut" }}
-                className="absolute w-[calc(50%-40px)]"
-                style={{ 
-                  top: item.top, 
-                  left: rightAligned ? "50%" : "auto", 
-                  right: rightAligned ? "auto" : "50%",
-                  marginLeft: rightAligned ? "40px" : "0",
-                  marginRight: rightAligned ? "0" : "40px",
-                }}
-              >
-                <div className={`relative flex items-start gap-6 ${rightAligned ? "flex-row" : "flex-row-reverse"}`}>
-                  <div
-                    className={`text-[6.2rem] lg:text-[6.8rem] leading-none font-display select-none ${
-                      isActive ? "text-[#FF6A00]" : "text-white/20"
-                    }`}
-                  >
-                    {item.id}
-                  </div>
+              <>
+                <motion.article
+                  key={`card-${item.id}`}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-15%" }}
+                  transition={{ duration: 0.45, ease: "easeInOut" }}
+                  className="absolute w-[calc(50%-40px)]"
+                  style={{
+                    top: item.top,
+                    left: rightAligned ? "50%" : "auto",
+                    right: rightAligned ? "auto" : "50%",
+                    marginLeft: rightAligned ? "40px" : "0",
+                    marginRight: rightAligned ? "0" : "40px",
+                  }}
+                >
+                  <div className={`relative flex items-start gap-6 ${rightAligned ? "flex-row" : "flex-row-reverse"}`}>
+                    <div
+                      className={`text-[6.2rem] lg:text-[6.8rem] leading-none font-display select-none ${
+                        isActive ? "text-[#FF6A00]" : "text-white/20"
+                      }`}
+                    >
+                      {item.id}
+                    </div>
 
-                  <motion.div
-                    key={isActive ? `card-pulse-${item.id}-${cardPulseKey}` : `card-${item.id}`}
-                    className={`w-[360px] lg:w-[420px] rounded-[18px] px-5 lg:px-6 py-5 lg:py-6 border transition-all duration-300 ${
-                      isActive
-                        ? "border-[#FF6A00]/65"
-                        : "border-white/10"
-                    }`}
-                    animate={
-                      isActive
-                        ? {
-                            scale: [1, 1.03, 1],
-                            boxShadow: [
-                              "0 16px 45px rgba(0,0,0,0.35)",
-                              "0 0 36px rgba(255,106,0,0.45), 0 16px 45px rgba(0,0,0,0.35)",
-                              "0 16px 45px rgba(0,0,0,0.35)",
-                            ],
-                          }
-                        : {
-                            scale: 1,
-                            boxShadow: "0 16px 45px rgba(0,0,0,0.35)",
-                          }
-                    }
-                    transition={{ duration: 0.48, ease: "easeOut" }}
-                    style={{
-                      fontFamily: "Roboto, Inter, sans-serif",
-                      backgroundColor: "rgba(20,16,30,0.95)",
-                    }}
-                  >
-                    <h3 className={`text-[1.05rem] lg:text-[1.25rem] font-semibold tracking-tight leading-tight ${isActive ? "text-[#FF6A00]" : "text-foreground"}`}>
-                      {item.title}
-                    </h3>
-                    <div className="mt-3 mb-3 border-t border-dashed border-white/20" />
-                    <p className="text-[1rem] lg:text-[1.1rem] font-semibold text-foreground"> {item.duration}</p>
-                    <p className="mt-2 text-sm lg:text-base leading-relaxed text-foreground/70">{item.description}</p>
-                  </motion.div>
-                </div>
-              </motion.article>
+                    <motion.div
+                      key={isActive ? `card-pulse-${item.id}-${cardPulseKey}` : `card-static-${item.id}`}
+                      className={`w-[360px] lg:w-[420px] rounded-[18px] px-5 lg:px-6 py-5 lg:py-6 border transition-all duration-300 ${
+                        isActive
+                          ? "border-[#FF6A00]/65"
+                          : "border-white/10"
+                      }`}
+                      animate={
+                        isActive
+                          ? {
+                              scale: [1, 1.03, 1],
+                              boxShadow: [
+                                "0 16px 45px rgba(0,0,0,0.35)",
+                                "0 0 36px rgba(255,106,0,0.45), 0 16px 45px rgba(0,0,0,0.35)",
+                                "0 16px 45px rgba(0,0,0,0.35)",
+                              ],
+                            }
+                          : {
+                              scale: 1,
+                              boxShadow: "0 16px 45px rgba(0,0,0,0.35)",
+                            }
+                      }
+                      transition={{ duration: 0.48, ease: "easeOut" }}
+                      style={{
+                        fontFamily: "Roboto, Inter, sans-serif",
+                        backgroundColor: "rgba(20,16,30,0.95)",
+                      }}
+                    >
+                      <h3 className={`text-[1.05rem] lg:text-[1.25rem] font-semibold tracking-tight leading-tight ${isActive ? "text-[#FF6A00]" : "text-foreground"}`}>
+                        {item.title}
+                      </h3>
+                      <div className="mt-3 mb-3 border-t border-dashed border-white/20" />
+                      <p className="text-[1rem] lg:text-[1.1rem] font-semibold text-foreground"> {item.duration}</p>
+                      <p className="mt-2 text-sm lg:text-base leading-relaxed text-foreground/70">{item.description}</p>
+                    </motion.div>
+                  </div>
+                </motion.article>
+
+                <motion.aside
+                  key={`preview-${item.id}`}
+                  className="pointer-events-none absolute w-[260px] lg:w-[320px]"
+                  style={{
+                    top: `calc(${item.top} - 20px)`,
+                    right: showImageOnLeft ? "50%" : "auto",
+                    left: showImageOnLeft ? "auto" : "50%",
+                    marginRight: showImageOnLeft ? "130px" : "0",
+                    marginLeft: showImageOnLeft ? "0" : "130px",
+                  }}
+                  initial={false}
+                  animate={
+                    isActive
+                      ? { opacity: 1, scale: 1, x: 0 }
+                      : { opacity: 0, scale: 0.88, x: showImageOnLeft ? -28 : 28 }
+                  }
+                  transition={{ duration: 0.38, ease: "easeOut" }}
+                >
+                  <div className="overflow-hidden rounded-2xl border border-[#FF6A00]/55 bg-[#120d1d] shadow-[0_0_28px_rgba(255,106,0,0.25)]">
+                    <img src={previewImage} alt="Timeline preview" className="h-[170px] w-full object-cover" loading="lazy" />
+                  </div>
+                </motion.aside>
+              </>
             );
           })}
         </div>
