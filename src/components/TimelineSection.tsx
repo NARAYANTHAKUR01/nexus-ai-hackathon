@@ -44,8 +44,8 @@ const timelineItems = [
   },
 ] as const;
 
-const markerStops = [0.09, 0.31, 0.53, 0.79, 0.98];
-const timelinePathD = "M 92 54 C 38 250, 44 470, 148 640 S 286 1040, 144 1280 S 62 1660, 176 1760";
+const markerStops = [0.08, 0.295, 0.51, 0.735, 0.96];
+const timelinePathD = "M 500 50 C 420 250, 580 470, 500 690 S 420 1130, 500 1360 S 540 1660, 500 1760";
 
 const getClosestIndex = (value: number, points: number[]) => {
   let closestIndex = 0;
@@ -63,6 +63,8 @@ const getClosestIndex = (value: number, points: number[]) => {
 };
 
 const TimelineSection = () => {
+  const markerSize = 25;
+  const markerRadius = markerSize / 2;
   const sectionRef = useRef<HTMLElement | null>(null);
   const pathRef = useRef<SVGPathElement | null>(null);
   const activeIndexRef = useRef(0);
@@ -71,7 +73,7 @@ const TimelineSection = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [markerPulseKey, setMarkerPulseKey] = useState(0);
   const [cardPulseKey, setCardPulseKey] = useState(0);
-  const markerX = useMotionValue(68);
+  const markerX = useMotionValue(500 - markerRadius);
   const markerY = useMotionValue(30);
 
   const { scrollYProgress } = useScroll({
@@ -96,8 +98,8 @@ const TimelineSection = () => {
       setMarkerPoints(points);
 
       const initialPoint = pathRef.current.getPointAtLength(totalLength * markerStops[0]);
-      markerX.set(initialPoint.x - 24);
-      markerY.set(initialPoint.y - 24);
+      markerX.set(initialPoint.x - markerRadius);
+      markerY.set(initialPoint.y - markerRadius);
       activeIndexRef.current = 0;
       setActiveIndex(0);
     };
@@ -112,8 +114,8 @@ const TimelineSection = () => {
 
     const clamped = Math.min(Math.max(latest, 0), 1);
     const point = pathRef.current.getPointAtLength(pathLength * clamped);
-    markerX.set(point.x - 24);
-    markerY.set(point.y - 24);
+    markerX.set(point.x - markerRadius);
+    markerY.set(point.y - markerRadius);
 
     if (markerPoints.length === 0) return;
 
@@ -154,8 +156,8 @@ const TimelineSection = () => {
       <div className="max-w-5xl mx-auto relative z-10 hidden md:block">
         <div className="relative h-[1840px]">
           <svg
-            className="absolute left-0 top-0 h-full w-[360px]"
-            viewBox="0 0 360 1840"
+            className="absolute left-0 top-0 h-full w-full"
+            viewBox="0 0 1000 1840"
             fill="none"
             aria-hidden
           >
@@ -218,8 +220,14 @@ const TimelineSection = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-15%" }}
                 transition={{ duration: 0.45, ease: "easeInOut" }}
-                className="absolute"
-                style={{ top: item.top, left: "50%", transform: "translateX(-50%)" }}
+                className="absolute w-[calc(50%-40px)]"
+                style={{ 
+                  top: item.top, 
+                  left: rightAligned ? "50%" : "auto", 
+                  right: rightAligned ? "auto" : "50%",
+                  marginLeft: rightAligned ? "40px" : "0",
+                  marginRight: rightAligned ? "0" : "40px",
+                }}
               >
                 <div className={`relative flex items-start gap-6 ${rightAligned ? "flex-row" : "flex-row-reverse"}`}>
                   <div
