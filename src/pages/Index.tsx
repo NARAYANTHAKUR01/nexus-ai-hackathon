@@ -5,6 +5,7 @@ import TracksSection from "@/components/TracksSection";
 import TimelineSection from "@/components/TimelineSection";
 import SponsorsSection from "@/components/SponsorsSection";
 import SpeakersSection from "@/components/SpeakersSection";
+import OrganizingCommitteeSection from "@/components/OrganizingCommitteeSection";
 import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
 
@@ -29,6 +30,8 @@ const Index = () => {
       <div className="h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
       <SpeakersSection />
       <div className="h-px bg-gradient-to-r from-transparent via-accent/15 to-transparent" />
+      <OrganizingCommitteeSection />
+      <div className="h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
       <FAQSection />
       <Footer />
     </div>

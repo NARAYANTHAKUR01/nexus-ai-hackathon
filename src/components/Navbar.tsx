@@ -11,6 +11,7 @@ const navItems = [
   { name: "Timeline", target: "timeline" },
   { name: "Sponsors", target: "sponsors" },
   { name: "Speakers", target: "speakers" },
+  { name: "Team", target: "organizing-committee" },
   { name: "FAQ", target: "faq" },
 ];
 

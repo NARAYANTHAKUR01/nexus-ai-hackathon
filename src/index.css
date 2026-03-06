@@ -510,6 +510,34 @@
   .violet-octopus-drift {
     animation: octopus-drift 9s ease-in-out infinite;
   }
+
+  .team-hex-grid-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.22;
+    background-image:
+      linear-gradient(30deg, hsl(24 100% 58% / 0.14) 12%, transparent 12.5%, transparent 87%, hsl(24 100% 58% / 0.14) 87.5%, hsl(24 100% 58% / 0.14)),
+      linear-gradient(150deg, hsl(24 100% 58% / 0.14) 12%, transparent 12.5%, transparent 87%, hsl(24 100% 58% / 0.14) 87.5%, hsl(24 100% 58% / 0.14)),
+      linear-gradient(90deg, hsl(12 95% 58% / 0.13) 2%, transparent 2.5%, transparent 97%, hsl(12 95% 58% / 0.13) 97.5%, hsl(12 95% 58% / 0.13));
+    background-size: 76px 132px;
+    background-position: 0 0, 0 0, 0 0;
+    animation: team-hex-pan 20s linear infinite;
+    mask-image: radial-gradient(ellipse at center, black 36%, transparent 92%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 36%, transparent 92%);
+  }
+
+  .team-hex-grid-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    background:
+      radial-gradient(ellipse at 20% 10%, hsl(24 100% 56% / 0.2) 0%, transparent 56%),
+      radial-gradient(ellipse at 80% 22%, hsl(8 90% 52% / 0.16) 0%, transparent 54%),
+      radial-gradient(ellipse at 52% 88%, hsl(24 100% 50% / 0.18) 0%, transparent 60%);
+    filter: blur(0.6px);
+  }
 }
 
 /* Infinite scroll animation for tracks */
@@ -563,6 +591,11 @@
 @keyframes hex-cluster-float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-2px); }
+}
+
+@keyframes team-hex-pan {
+  0% { background-position: 0 0, 0 0, 0 0; }
+  100% { background-position: 76px 132px, -76px 132px, 38px 66px; }
 }
 
 @keyframes octopus-drift {

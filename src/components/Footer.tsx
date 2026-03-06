@@ -73,8 +73,8 @@ const Footer = () => {
           </div>
         </div>
 
-        <p className="text-sm md:text-base font-body text-center text-muted-foreground">
-          Crafted with by Team DIC
+        <p className="text-sm md:text-base font-body text-center text-white/70 tracking-wide">
+          Crafted with 🧡 by Team DIC
         </p>
       </div>
     </footer>
