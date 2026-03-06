@@ -133,7 +133,7 @@ const organizers: Profile[] = [
   {
     name: "Mr. Aditya Shrivastava",
     image: AdityaImage,
-    role: "Operations Coordinator",
+    role: "General Secretary of DIC",
   },
 ];
 
