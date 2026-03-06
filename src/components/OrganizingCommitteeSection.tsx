@@ -1,77 +1,144 @@
 import { motion } from "framer-motion";
+import manojGaurImage from "../assets/image.png";
+import JitendraImage from "../assets/jitendra.png";
+import NiteshImage from "../assets/nitesh.jpeg";
+import RajeshImage from "../assets/Rajesh.png";
+import AdityaImage from "../assets/ADITYA.jpeg";
 
 type Profile = {
   name: string;
   image: string;
   role?: string;
+  imageFit?: "cover" | "contain";
 };
 
 const chiefPatrons: Profile[] = [
-  {
+   {
     name: "Shri Jaiprakash Gaur",
     image: "https://www.juet.ac.in/images/Images-1/jaiprakashgaur.jpg",
-  },
+    role: "Chancellor & Chairman Governing Body",
+  }, 
   {
     name: "Mr. Manoj Gaur",
-    image: "https://www.jiit.ac.in/sites/default/files/Shri%20Manoj%20Gaurji.jpg",
+    image: manojGaurImage,
+    role: "Chief Patron",
   },
 ];
 
-const patron: Profile[] = [
+const patrons: Profile[] = [
+  {
+    name: "Prof. S.C. Saxena",
+    image: "https://www.jiit.ac.in/sites/default/files/SCS-NEW.jpg",
+    role: "Pro-Chancellor",
+    imageFit: "contain",
+  },
+  {
+    name: "Shri D.S. Ahuja",
+    image: "https://www.juet.ac.in/jaypee/images/Images-1/COO.png",
+    role: "Chief Executive Officer",
+    imageFit: "contain",
+  },
   {
     name: "Prof. D.K. Rai",
     image: "https://cms.juet.ac.in/uploads/media/image/691a81ee-af85-4db3-98bb-d8a0e395fc8a.png",
+    role: "Patron",
+  },
+];
+
+const coPatrons: Profile[] = [
+  {
+    name: "Prof. Vipin Tyagi",
+    image: "https://cms.juet.ac.in/uploads/media/image/e0bd9a2c-f4bd-484a-8a1a-e3657392c3cf.png",
+    role: "Dean (A&R)",
+  },
+  {
+    name: "Prof. Sanjay Garg",
+    image: "https://cms.juet.ac.in/uploads/media/image/a8db26f4-fece-4333-aca7-33f063d68391.png",
+    role: "Dean (I&R)",
+  },
+  {
+    name: "Col. Rajesh Kumar",
+    image: RajeshImage,
+    role: "Co-Patron",
   },
 ];
 
 const conveners: Profile[] = [
   {
-    name: "Dr. Amit Kumar Srivastava",
-    image: "https://cms.juet.ac.in/uploads/media/image/bbd17ad4-4c93-48e4-858d-4180bc4be8e4.png",
-  },
-  {
     name: "Dr. Dinesh Kumar Verma",
     image: "https://cms.juet.ac.in/uploads/media/image/a5dfe71a-6abb-492d-8f4a-c9803a76f84e.png",
+    imageFit: "contain",
+    role: "Head of DIC",
+  },
+  {
+    name: "Dr. Amit Kumar Srivastava",
+    image: "https://cms.juet.ac.in/uploads/media/image/bbd17ad4-4c93-48e4-858d-4180bc4be8e4.png",
+    role: "Head of CDC",
+  },
+  {
+    name: "Dr. Jitendra Parmar",
+    image: JitendraImage,
+    imageFit: "contain",
+    role: "Assistant Professor (SG)",
+  },
+  {
+    name: "Dr. Rajneesh Atre",
+    image: "https://cms.juet.ac.in/uploads/media/image/b34637fc-e294-44b8-b6b5-5e43ab46e9bd.png",
+    role: "HOD of Physics",
   },
 ];
 
 const coConveners: Profile[] = [
   {
-    name: "Dr. Rajneesh Atre",
-    image: "https://cms.juet.ac.in/uploads/media/image/b34637fc-e294-44b8-b6b5-5e43ab46e9bd.png",
+    name: "Dr. Kunj Bihari Meena",
+    image: "https://cms.juet.ac.in/uploads/media/image/e596ba3f-ecb5-4164-88da-c76e243f0a06.png",
+    role: "Assistant Professor (SG)",
   },
   {
-    name: "Dr. Jitendra Parmar",
-    image: "https://cms.juet.ac.in/uploads/media/image/2267f170-cbb8-44fe-bfc0-ddb6b79ace4a.JPG",
+    name: "Dr. Neha Sharma",
+    image: "https://cms.juet.ac.in/uploads/media/image/d91bdcd7-d07f-4424-ae62-23c75c569347.jpg",
+    role: "Assistant Professor (G-II)",
+  },
+];
+
+const techTeam: Profile[] = [
+  {
+    name: "Dr. Manish Patidar",
+    role: "Assistant Professor",
+    image: "https://cms.juet.ac.in/uploads/media/image/3329f275-e66e-4114-959e-2d80b86c4680.png",
+  },
+  {
+    name: "Dr. Rahul Shrivastava",
+    role: "Assistant Professor",
+    image: "https://cms.juet.ac.in/uploads/media/image/7b3f9515-3281-4fbd-926c-e44ac2aa068a.png",
+  },
+  {
+    name: "DR. Pankaj Gupta",
+    role: "Assistant Professor (SG)",
+    image: "https://cms.juet.ac.in/uploads/media/image/38415c30-bc3a-47d7-9074-cca58ac5f2e0.png",
+  },
+  {
+    name: "Dr. Abhishek Verma",
+    role: "Assistant Professor (SG)",
+    image: "https://cms.juet.ac.in/uploads/media/image/e18422f5-96e5-4332-98a6-4cc4d110164e.png",
   },
 ];
 
 const organizers: Profile[] = [
   {
-    name: "Mr. Aditya Shrivastava",
-    image: "https://i.pravatar.cc/300?img=12",
-    role: "Organizer",
+    name: "Mr. Nitesh Panday",
+    image: NiteshImage,
+    role: "Student Coordinator",
   },
   {
-    name: "Mr. Nitesh Pandey",
-    image: "https://i.pravatar.cc/300?img=15",
-    role: "Organizer",
+    name: "Mr. Aditya Shrivastava",
+    image: AdityaImage,
+    role: "Operations Coordinator",
   },
-];
-
-const committeeProfiles: Profile[] = [
-  { name: "Dr. Neha Sharma", role: "Co-Organizer", image: "https://i.pravatar.cc/300?img=21" },
-  { name: "Prof. Vivek Tiwari", role: "Co-Organizer", image: "https://i.pravatar.cc/300?img=22" },
-  { name: "Mr. Shubham Singh", role: "Organizing Committee", image: "https://i.pravatar.cc/300?img=23" },
-  { name: "Ms. Akanksha Mishra", role: "Organizing Committee", image: "https://i.pravatar.cc/300?img=24" },
-  { name: "Mr. Raghav Patel", role: "Organizing Committee", image: "https://i.pravatar.cc/300?img=25" },
-  { name: "Ms. Priya Sengar", role: "Organizing Committee", image: "https://i.pravatar.cc/300?img=26" },
-  { name: "Dr. Saurabh Jain", role: "Organizing Committee", image: "https://i.pravatar.cc/300?img=27" },
-  { name: "Ms. Kavya Gupta", role: "Organizing Committee", image: "https://i.pravatar.cc/300?img=28" },
 ];
 
 const ProfileCard = ({ profile }: { profile: Profile }) => (
-  <article className="group relative w-full max-w-[320px] overflow-hidden rounded-2xl border border-primary/25 bg-gradient-to-br from-[#13101e] to-[#0c0a14] p-5 text-center shadow-[0_14px_34px_rgba(0,0,0,0.28)]">
+  <article className="group relative h-full w-full overflow-hidden rounded-2xl border border-primary/25 bg-gradient-to-br from-[#13101e] to-[#0c0a14] p-5 text-center shadow-[0_14px_34px_rgba(0,0,0,0.28)]">
     <span aria-hidden className="absolute left-3 top-3 h-16 w-16 rounded-tl-2xl border-l-2 border-t-2 border-primary/70" />
     <span aria-hidden className="absolute bottom-3 right-3 h-16 w-16 rounded-br-2xl border-b-2 border-r-2 border-primary/70" />
 
@@ -88,7 +155,11 @@ const ProfileCard = ({ profile }: { profile: Profile }) => (
     </div>
 
     <div className="relative z-10 mx-auto h-56 w-full overflow-hidden rounded-xl border border-primary/40 bg-black/20">
-      <img src={profile.image} alt={profile.name} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+      <img
+        src={profile.image}
+        alt={profile.name}
+        className={`h-full w-full ${profile.imageFit === "contain" ? "object-contain p-1" : "object-cover"} transition-transform duration-300 group-hover:scale-[1.03]`}
+      />
     </div>
     <h4 className="relative z-10 mt-5 text-lg md:text-xl font-semibold text-white">{profile.name}</h4>
     {profile.role ? <p className="relative z-10 mt-1 text-sm text-primary/90">{profile.role}</p> : null}
@@ -106,7 +177,9 @@ const SectionBlock = ({
     <h3 className="text-xl md:text-2xl font-bold text-white uppercase tracking-wide text-center">{title}</h3>
     <div className="flex flex-wrap items-stretch justify-center gap-6">
       {profiles.map((profile) => (
-        <ProfileCard key={profile.name} profile={profile} />
+        <div key={profile.name} className="w-full max-w-[320px] sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)]">
+          <ProfileCard profile={profile} />
+        </div>
       ))}
     </div>
   </div>
@@ -134,21 +207,12 @@ const OrganizingCommitteeSection = () => {
         </motion.div>
 
         <SectionBlock title="Chief Patrons" profiles={chiefPatrons} />
-        <SectionBlock title="Patron" profiles={patron} />
+        <SectionBlock title="Patron" profiles={patrons} />
+        <SectionBlock title="Co-Patron" profiles={coPatrons} />
         <SectionBlock title="Convener" profiles={conveners} />
         <SectionBlock title="Co-Conveners" profiles={coConveners} />
+        <SectionBlock title="Tech Team" profiles={techTeam} />
         <SectionBlock title="Organizers" profiles={organizers} />
-
-        <div className="space-y-5">
-          <h3 className="text-xl md:text-2xl text-center font-bold text-white uppercase tracking-wide">
-            Co-Organizers & Organizing Committee
-          </h3>
-          <div className="flex flex-wrap items-stretch justify-center gap-6">
-            {committeeProfiles.map((profile) => (
-              <ProfileCard key={profile.name} profile={profile} />
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );

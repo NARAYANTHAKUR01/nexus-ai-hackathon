@@ -4,8 +4,8 @@ import { Trophy, Lightbulb, Clock } from "lucide-react";
 
 const stats = [
   { icon: Trophy, label: "Total Prize Pool", value: "₹1,00,000+" },
-  { icon: Lightbulb, label: "Total Themes", value: "5+" },
-  { icon: Clock, label: "Duration", value: "3 Days" },
+  { icon: Lightbulb, label: "Total Themes", value: "10+" },
+  { icon: Clock, label: "Duration", value: "72 hrs" },
 ];
 
 const formatIndianAmount = (amount: number) => `₹${amount.toLocaleString("en-IN")}+`;
@@ -82,7 +82,7 @@ const AboutSection = () => {
           viewport={{ once: true }}
           className="text-3xl md:text-5xl font-display font-bold text-center mb-16"
         >
-          About <span className="text-gradient">Nexus</span>
+          About <span className="text-gradient">Code Catalyst</span>
         </motion.h2>
 
         <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -93,7 +93,7 @@ const AboutSection = () => {
             transition={{ duration: 0.6 }}
           >
             <p className="text-lg text-white/75 leading-relaxed">
-              <span className="text-white font-semibold">NEXUS - National Hackathon on AI for Bharat</span>, a 3-day long hackathon conducted by the{" "}
+              <span className="text-white font-semibold">Code Catalyst - National Hackathon on AI for Bharat</span>, a 72-hour hackathon conducted by the{" "}
               <span className="text-primary font-semibold">Development & Innovation Center</span> at Jaypee University of Engineering & Technology, Guna.
               Bring your innovative ideas, collaborate with brilliant minds, and build solutions that can transform India.
             </p>
@@ -129,7 +129,7 @@ const AboutSection = () => {
                 </div>
                 {stat.label === "Duration" && (
                   <>
-                    <div className="hex-glow-cluster hex-static hex-about-boost" aria-hidden>
+                    <div className="hex-glow-cluster hex-about-boost" aria-hidden>
                       <span className="hex-cell hex-1 glow" />
                       <span className="hex-cell hex-2 glow" />
                       <span className="hex-cell hex-3 glow" />

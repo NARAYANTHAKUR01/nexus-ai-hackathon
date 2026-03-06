@@ -5,11 +5,13 @@ import dicLogo from "@/assets/dic-logo.png";
 import juetLogo from "@/assets/juet-logo.png";
 import { Calendar, MapPin } from "lucide-react";
 import { GridScan } from "@/components/GridScan";
-
+import rospinotLogo from "../assets/Ros.png";
+import arvrmrLogo from "../assets/Ar.png";
 const typeLines = [
   "National Hackathon on AI for Bharat",
-  "Build the Future with AI",
+  "Build the Future with Code Catalyst",
 ];
+
 
 const HeroSection = () => {
   const [lineIndex, setLineIndex] = useState(0);
@@ -79,20 +81,22 @@ const HeroSection = () => {
         className="absolute inset-[7%] rounded-[2rem] shadow-[0_0_90px_hsl(var(--primary)/0.16)]"
       />
 
-      <motion.img
-        src={juetLogo}
-        alt="JUET"
-        className="absolute top-24 left-6 md:top-8 md:left-10 h-14 md:h-20 w-auto z-30"
+      <motion.div
+        className="absolute top-24 left-3 md:top-8 md:left-6 z-30 flex items-center gap-3 md:gap-4"
         animate={{ y: [0, -5, 0] }}
         transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.img
-        src={dicLogo}
-        alt="DIC"
-        className="absolute top-24 right-6 md:top-8 md:right-10 h-14 md:h-20 w-auto z-30"
+      >
+        <img src={juetLogo} alt="JUET" className="h-16 w-16 md:h-24 md:w-24 object-contain" />
+        <img src={dicLogo} alt="DIC" className="h-16 w-16 md:h-28 md:w-28 object-contain" />
+      </motion.div>
+      <motion.div
+        className="absolute top-24 right-3 md:top-8 md:right-6 z-30 flex items-center gap-3 md:gap-4"
         animate={{ y: [0, -5, 0] }}
         transition={{ duration: 7.4, repeat: Infinity, ease: "easeInOut" }}
-      />
+      >
+        <img src={rospinotLogo} alt="Rospinot" className="h-32 w-32 rounded-md" />
+        <img src={arvrmrLogo} alt="AR VR MR" className="h-16 w-16 md:h-24 md:w-24 rounded-md" />
+      </motion.div>
 
       <div className="relative z-10 flex max-w-5xl flex-col items-center text-center">
         <motion.div
@@ -102,7 +106,7 @@ const HeroSection = () => {
           className="mb-9 flex items-center justify-center"
         >
           <motion.div className="w-28 md:w-36 flex justify-center" animate={{ y: [0, -8, 0] }} transition={{ duration: 8.2, repeat: Infinity, ease: "easeInOut" }}>
-            <img src={nexusLogo} alt="NEXUS" className="h-20 w-auto md:h-32" />
+            <img src={nexusLogo} alt="Code Catalyst" className="h-20 w-auto md:h-32" />
           </motion.div>
         </motion.div>
 
@@ -114,7 +118,7 @@ const HeroSection = () => {
         >
           <h1 className="relative text-5xl md:text-8xl font-display font-extrabold tracking-[0.06em] mb-4">
             <span className="bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">
-              NEXUS
+              CODE CATALYST
             </span>
           </h1>
 

@@ -5,47 +5,47 @@ const timelineItems = [
   {
     id: "01",
     title: "Registrations Open",
-    duration: "MARCH 01, 2026 | 12:30 PM",
-    description: "All Aboard! Save your spot at India's largest student-run hackathon.",
+    duration: "MARCH 15, 2026 | 12:00 AM",
+    description: "Registration starts. Build your team and submit your application.",
     top: "9%",
     align: "right",
   },
   {
     id: "02",
     title: "Registrations Closed",
-    duration: "MARCH 31, 2026 | 12:30 PM",
-    description: "All Aboard! Save your spot at India's largest student-run hackathon.",
+    duration: "APRIL 04, 2026 | 12:00 AM",
+    description: "Applications close at midnight. No entries after the deadline.",
     top: "29%",
     align: "left",
   },
   {
     id: "03",
     title: "Acceptance Mail Rollout",
-    duration: "APRIL 02, 2026 | 12:30 AM",
+    duration: "APRIL 05, 2026",
     description: "The golden ticket arrives — keep an eye on your inbox.",
     top: "50%",
     align: "right",
   },
   {
     id: "04",
-    title: "Team Arrival ",
-    duration: "APRIL 10, 2026 | 09:00 AM - 06:00 PM",
-    description: "Selected teams must confirm their arrival at the venue to secure participation in NEXUS.",
+    title: "Team Arrival",
+    duration: "APRIL 15, 2026",
+    description: "Selected teams arrive at JUET Guna and complete pre-event formalities.",
     top: "72%",
     align: "left",
   },
   {
     id: "05",
     title: "On-spot registration at venue",
-    duration: "APRIL 17, 2026 | 09:00 AM",
-    description: "Final check-in at the venue before kickoff. Carry your required documents and prepare for launch.",
+    duration: "APRIL 16, 2026 | 08:00 AM",
+    description: "Final on-spot check-in at the venue before kickoff.",
     top: "94%",
     align: "right",
   },
 ] as const;
 
 const markerStops = [0.08, 0.295, 0.51, 0.735, 0.96];
-const timelinePathD = "M 430 50 C 430 240, 570 340, 570 530 C 570 700, 430 760, 430 920 C 430 1080, 570 1160, 570 1325 C 570 1500, 430 1580, 430 1730";
+const timelinePathD = "M 430 40 C 430 300, 570 390, 570 700 C 570 980, 430 1070, 430 1370 C 430 1650, 570 1760, 570 2070 C 570 2320, 430 2450, 430 2680";
 const timelinePreviewImages = [
   "https://www.juet.ac.in/images/home-facilities-3.png",
   "https://www.juet.ac.in/images/home-facilities-4.png",
@@ -70,7 +70,7 @@ const getClosestIndex = (value: number, points: number[]) => {
 };
 
 const TimelineSection = () => {
-  const markerSize = 28;
+  const markerSize = 38;
   const markerRadius = markerSize / 2;
   const sectionRef = useRef<HTMLElement | null>(null);
   const pathRef = useRef<SVGPathElement | null>(null);
@@ -161,17 +161,17 @@ const TimelineSection = () => {
       </motion.h2>
 
       <div className="max-w-5xl mx-auto relative z-10 hidden md:block">
-        <div className="relative h-[1840px]">
+        <div className="relative h-[2820px]">
           <svg
             className="absolute left-0 top-0 h-full w-full"
-            viewBox="0 0 1000 1840"
+            viewBox="0 0 1000 2780"
             fill="none"
             aria-hidden
           >
             <path
               d={timelinePathD}
-              stroke="rgba(255,255,255,0.23)"
-              strokeWidth="7"
+              stroke="rgba(255,255,255,0.3)"
+              strokeWidth="10"
               strokeLinecap="round"
               fill="none"
             />
@@ -179,7 +179,7 @@ const TimelineSection = () => {
               ref={pathRef}
               d={timelinePathD}
               stroke="#FF6A00"
-              strokeWidth="8"
+              strokeWidth="12"
               strokeLinecap="round"
               fill="none"
               style={{ pathLength: smoothProgress }}
@@ -188,7 +188,7 @@ const TimelineSection = () => {
 
           <motion.div
             key={`marker-${activeIndex}`}
-            className="absolute w-12 h-12 rounded-full bg-[#FF6A00] border-4"
+            className="absolute w-[68px] h-[68px] rounded-full bg-[#FF6A00] border-[5px]"
             animate={{ scale: [1, 1.22, 1] }}
             transition={{ duration: 0.46, ease: "easeOut" }}
             style={{
@@ -203,7 +203,7 @@ const TimelineSection = () => {
 
           <motion.div
             key={`marker-pulse-${markerPulseKey}`}
-            className="absolute w-12 h-12 rounded-full border border-[#FF6A00]/80"
+            className="absolute w-[68px] h-[68px] rounded-full border-2 border-[#FF6A00]/80"
             initial={{ scale: 1, opacity: 0.75 }}
             animate={{ scale: 2.2, opacity: 0 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
@@ -230,8 +230,9 @@ const TimelineSection = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-15%" }}
                   transition={{ duration: 0.45, ease: "easeInOut" }}
-                  className="absolute w-[calc(50%-40px)]"
+                  className="absolute"
                   style={{
+                    width: "fit-content",
                     top: item.top,
                     left: rightAligned ? "50%" : "auto",
                     right: rightAligned ? "auto" : "50%",
@@ -250,7 +251,7 @@ const TimelineSection = () => {
 
                     <motion.div
                       key={isActive ? `card-pulse-${item.id}-${cardPulseKey}` : `card-static-${item.id}`}
-                      className={`w-[360px] lg:w-[420px] rounded-[18px] px-5 lg:px-6 py-5 lg:py-6 border transition-all duration-300 ${
+                      className={`w-[480px] h-[200px] rounded-[18px] px-5 lg:px-6 py-5 lg:py-6 border transition-all duration-300 ${
                         isActive
                           ? "border-[#FF6A00]/65"
                           : "border-white/10"
@@ -288,13 +289,13 @@ const TimelineSection = () => {
 
                 <motion.aside
                   key={`preview-${item.id}`}
-                  className="pointer-events-none absolute w-[260px] lg:w-[320px]"
+                  className="pointer-events-none absolute w-[360px] h-[220px]"
                   style={{
                     top: `calc(${item.top} - 20px)`,
                     right: showImageOnLeft ? "50%" : "auto",
                     left: showImageOnLeft ? "auto" : "50%",
-                    marginRight: showImageOnLeft ? "130px" : "0",
-                    marginLeft: showImageOnLeft ? "0" : "130px",
+                    marginRight: showImageOnLeft ? "250px" : "0",
+                    marginLeft: showImageOnLeft ? "0" : "280px",
                   }}
                   initial={false}
                   animate={
@@ -304,8 +305,8 @@ const TimelineSection = () => {
                   }
                   transition={{ duration: 0.38, ease: "easeOut" }}
                 >
-                  <div className="overflow-hidden rounded-2xl border border-[#FF6A00]/55 bg-[#120d1d] shadow-[0_0_28px_rgba(255,106,0,0.25)]">
-                    <img src={previewImage} alt="Timeline preview" className="h-[170px] w-full object-cover" loading="lazy" />
+                  <div className="h-full w-full overflow-hidden rounded-2xl border border-[#FF6A00]/55 bg-[#120d1d] shadow-[0_0_28px_rgba(255,106,0,0.25)]">
+                    <img src={previewImage} alt="Timeline preview" className="h-full w-full object-cover" loading="lazy" />
                   </div>
                 </motion.aside>
               </>
@@ -323,7 +324,7 @@ const TimelineSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: index * 0.08 }}
-              className="rounded-2xl p-5 bg-secondary border border-white/10 shadow-[0_12px_30px_rgba(0,0,0,0.35)]"
+              className="rounded-2xl p-5 min-h-[190px] bg-secondary border border-white/10 shadow-[0_12px_30px_rgba(0,0,0,0.35)]"
               style={{ fontFamily: "Roboto, Inter, sans-serif" }}
             >
               <div className="flex items-center gap-3">

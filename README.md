@@ -1,6 +1,6 @@
-# NEXUS AI Hackathon Website
+# Code Catalyst Hackathon Website
 
-Frontend for the NEXUS hackathon landing experience, built with React, TypeScript, Vite, Tailwind CSS, and Framer Motion.
+Frontend for the Code Catalyst hackathon landing experience, built with React, TypeScript, Vite, Tailwind CSS, and Framer Motion.
 
 ## Local development
 

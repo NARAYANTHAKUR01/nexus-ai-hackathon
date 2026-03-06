@@ -327,10 +327,42 @@
     opacity: 0.95;
   }
 
+  .duration-grid-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.34;
+    background-image:
+      linear-gradient(to right, hsl(24 100% 70% / 0.32) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(18 95% 64% / 0.28) 1px, transparent 1px),
+      radial-gradient(circle at 75% 25%, hsl(24 100% 72% / 0.22), transparent 48%);
+    background-size: 24px 24px, 24px 24px, 100% 100%;
+    animation: duration-grid-shift 4.8s ease-in-out infinite;
+  }
+
   .neon-about-boost::before {
     box-shadow: 0 0 18px hsl(18 100% 70% / 0.95), 0 0 46px hsl(24 100% 72% / 0.64);
     height: 3px;
   }
+
+  @keyframes duration-grid-shift {
+    0% {
+      opacity: 0.24;
+      background-position: 0 0, 0 0, 0 0;
+      filter: drop-shadow(0 0 0 hsl(24 100% 60% / 0));
+    }
+    50% {
+      opacity: 0.5;
+      background-position: 10px 0, 0 10px, 0 0;
+      filter: drop-shadow(0 0 12px hsl(24 100% 62% / 0.45));
+    }
+    100% {
+      opacity: 0.24;
+      background-position: 0 0, 0 0, 0 0;
+      filter: drop-shadow(0 0 0 hsl(24 100% 60% / 0));
+    }
+  }
+
   .ocean-rays {
     position: absolute;
     inset: 0;

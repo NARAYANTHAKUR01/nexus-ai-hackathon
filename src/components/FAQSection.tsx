@@ -9,11 +9,11 @@ import {
 const faqs = [
   {
     q: "What is the allowed team size?",
-    a: "Teams can have 2 to 4 members. Solo participation is allowed, but we strongly recommend building as a team for the best hackathon experience.",
+    a: "Each team must have 4 members. You may optionally add 1 mentor, and the mentor should be a faculty member from the same institute/university.",
   },
   {
     q: "Is there any registration or participation fee?",
-    a: "No. NEXUS is completely free to participate in—there are no registration or participation charges.",
+    a: "Yes. The participation fee is INR 500 per team member.",
   },
   {
     q: "Will travel or accommodation expenses be reimbursed?",
@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     q: "Is online participation available?",
-    a: "No. NEXUS is an offline hackathon, so participants must be physically present at the venue.",
+    a: "No. Code Catalyst is an offline hackathon, so participants must be physically present at the venue.",
   },
   {
     q: "What should I bring to the hackathon venue?",
