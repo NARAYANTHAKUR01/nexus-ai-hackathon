@@ -84,7 +84,7 @@ const conveners: Profile[] = [
   {
     name: "Dr. Rajneesh Atre",
     image: "https://cms.juet.ac.in/uploads/media/image/b34637fc-e294-44b8-b6b5-5e43ab46e9bd.png",
-    role: "HOD of Physics",
+    role: "Assistant Professor (SG)",
   },
 ];
 
