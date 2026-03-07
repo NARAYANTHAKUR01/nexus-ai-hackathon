@@ -16,12 +16,13 @@ const chiefPatrons: Profile[] = [
    {
     name: "Shri Jaiprakash Gaur",
     image: "https://www.juet.ac.in/images/Images-1/jaiprakashgaur.jpg",
-    role: "Chancellor & Chairman Governing Body",
+    role: "Chairman, Jaypee Group",
+    imageFit: "contain",
   }, 
   {
-    name: "Mr. Manoj Gaur",
+    name: "Shri Manoj Gaur",
     image: manojGaurImage,
-    role: "Chief Patron",
+    role: "Chancellor, JIIT",
   },
 ];
 
@@ -29,7 +30,7 @@ const patrons: Profile[] = [
   {
     name: "Prof. S.C. Saxena",
     image: "https://www.jiit.ac.in/sites/default/files/SCS-NEW.jpg",
-    role: "Pro-Chancellor",
+    role: "Pro-Chancellor, JIIT",
     imageFit: "contain",
   },
   {
@@ -41,7 +42,7 @@ const patrons: Profile[] = [
   {
     name: "Prof. D.K. Rai",
     image: "https://cms.juet.ac.in/uploads/media/image/691a81ee-af85-4db3-98bb-d8a0e395fc8a.png",
-    role: "Patron",
+    role: "Vice Chancellor, JUET",
   },
 ];
 
@@ -49,17 +50,17 @@ const coPatrons: Profile[] = [
   {
     name: "Prof. Vipin Tyagi",
     image: "https://cms.juet.ac.in/uploads/media/image/e0bd9a2c-f4bd-484a-8a1a-e3657392c3cf.png",
-    role: "Dean (A&R)",
+    role: "Dean (Academics & Research)",
   },
   {
     name: "Prof. Sanjay Garg",
     image: "https://cms.juet.ac.in/uploads/media/image/a8db26f4-fece-4333-aca7-33f063d68391.png",
-    role: "Dean (I&R)",
+    role: "Dean (Innovation & Research)",
   },
   {
-    name: "Col. Rajesh Kumar",
+    name: "Col. Rajeev Kumar",
     image: RajeshImage,
-    role: "Co-Patron",
+    role: "Registrar, JUET",
   },
 ];
 
@@ -68,23 +69,19 @@ const conveners: Profile[] = [
     name: "Dr. Dinesh Kumar Verma",
     image: "https://cms.juet.ac.in/uploads/media/image/a5dfe71a-6abb-492d-8f4a-c9803a76f84e.png",
     imageFit: "contain",
-    role: "Head of DIC",
   },
   {
     name: "Dr. Amit Kumar Srivastava",
     image: "https://cms.juet.ac.in/uploads/media/image/bbd17ad4-4c93-48e4-858d-4180bc4be8e4.png",
-    role: "Head of CDC",
   },
   {
     name: "Dr. Jitendra Parmar",
     image: JitendraImage,
     imageFit: "contain",
-    role: "Assistant Professor (SG)",
   },
   {
     name: "Dr. Rajneesh Atre",
     image: "https://cms.juet.ac.in/uploads/media/image/b34637fc-e294-44b8-b6b5-5e43ab46e9bd.png",
-    role: "Assistant Professor (SG)",
   },
 ];
 
@@ -92,34 +89,32 @@ const coConveners: Profile[] = [
   {
     name: "Dr. Kunj Bihari Meena",
     image: "https://cms.juet.ac.in/uploads/media/image/e596ba3f-ecb5-4164-88da-c76e243f0a06.png",
-    role: "Assistant Professor (SG)",
   },
   {
     name: "Dr. Neha Sharma",
     image: "https://cms.juet.ac.in/uploads/media/image/d91bdcd7-d07f-4424-ae62-23c75c569347.jpg",
-    role: "Assistant Professor (G-II)",
+  },
+  {
+    name: "Dr. Sandeep Srivastava",
+    image: "https://cms.juet.ac.in/uploads/media/image/6a555c2f-3e0f-4c4e-9ecf-6725dd460dc1.png",
   },
 ];
 
 const techTeam: Profile[] = [
   {
     name: "Dr. Manish Patidar",
-    role: "Assistant Professor",
     image: "https://cms.juet.ac.in/uploads/media/image/3329f275-e66e-4114-959e-2d80b86c4680.png",
   },
   {
     name: "Dr. Rahul Shrivastava",
-    role: "Assistant Professor",
     image: "https://cms.juet.ac.in/uploads/media/image/7b3f9515-3281-4fbd-926c-e44ac2aa068a.png",
   },
   {
     name: "DR. Pankaj Gupta",
-    role: "Assistant Professor (SG)",
     image: "https://cms.juet.ac.in/uploads/media/image/38415c30-bc3a-47d7-9074-cca58ac5f2e0.png",
   },
   {
     name: "Dr. Abhishek Verma",
-    role: "Assistant Professor (SG)",
     image: "https://cms.juet.ac.in/uploads/media/image/e18422f5-96e5-4332-98a6-4cc4d110164e.png",
   },
 ];
@@ -128,12 +123,12 @@ const organizers: Profile[] = [
   {
     name: "Mr. Nitesh Panday",
     image: NiteshImage,
-    role: "Student Coordinator",
+    imageFit: "contain",
   },
   {
     name: "Mr. Aditya Shrivastava",
     image: AdityaImage,
-    role: "General Secretary of DIC",
+    imageFit: "contain",
   },
 ];
 

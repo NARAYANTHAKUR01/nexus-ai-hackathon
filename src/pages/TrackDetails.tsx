@@ -67,9 +67,9 @@ const TrackDetails = () => {
 
   if (!track) {
     return (
-      <div className="h-screen bg-background text-foreground">
+      <div className="min-h-screen bg-background text-foreground">
         <Navbar />
-        <main className="max-w-5xl mx-auto px-4 text-center">
+        <main className="max-w-5xl mx-auto px-4 pt-28 text-center">
           <h1 className="text-3xl font-display font-bold mb-4">Track not found</h1>
           <Link to="/" className="text-primary font-semibold hover:underline">
             Back to homepage
@@ -80,15 +80,18 @@ const TrackDetails = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="relative min-h-screen overflow-hidden bg-background text-foreground">
+      <div aria-hidden className="pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-primary/15 blur-[120px]" />
+      <div aria-hidden className="pointer-events-none absolute top-40 -right-16 h-64 w-64 rounded-full bg-accent/10 blur-[130px]" />
       <Navbar />
-      <main className="max-w-6xl mx-auto px-4">
-        <Link to="/#tracks" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mb-8">
+      <main className="relative z-10 max-w-6xl mx-auto px-4 pt-24 pb-14">
+        <Link to="/#tracks" className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-secondary/30 px-4 py-2 text-sm text-muted-foreground transition-colors hover:border-primary/35 hover:text-primary">
           <ArrowLeft size={16} />
           Back to tracks
         </Link>
 
-        <section className="glass rounded-3xl border-primary/25 p-6 md:p-10">
+        <section className="relative overflow-hidden rounded-3xl border border-primary/25 bg-[linear-gradient(145deg,rgba(18,18,24,0.86),rgba(10,10,14,0.92))] p-6 shadow-[0_20px_50px_rgba(0,0,0,0.35)] md:p-10">
+          <div aria-hidden className="pointer-events-none absolute -top-20 -left-12 h-52 w-52 rounded-full bg-primary/10 blur-[90px]" />
           <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-8 items-center">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs uppercase tracking-[0.18em] text-primary mb-5">
@@ -116,8 +119,8 @@ const TrackDetails = () => {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-secondary/50 p-6">
-              <img src={track.image} alt={track.name} className="h-44 w-full object-contain rounded-xl bg-background/70 p-4" />
+            <div className="rounded-2xl border border-white/10 bg-secondary/50 p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.03)]">
+              <img src={track.image} alt={track.name} className="h-52 w-full object-contain rounded-xl bg-background/70 p-4" />
 
               <Link
                 to="/"
@@ -130,8 +133,8 @@ const TrackDetails = () => {
           </div>
         </section>
 
-        <section className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-8">
-          <article className="rounded-2xl border border-white/10 bg-secondary/45 p-5">
+        <section className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <article className="rounded-2xl border border-white/10 bg-secondary/45 p-5 shadow-[0_12px_30px_rgba(0,0,0,0.25)]">
             <h2 className="text-lg font-display font-semibold text-primary mb-3">Problem Lens</h2>
             <ul className="space-y-2 text-sm text-foreground/80">
               {playbook.focus.map((item) => (
@@ -140,7 +143,7 @@ const TrackDetails = () => {
             </ul>
           </article>
 
-          <article className="rounded-2xl border border-white/10 bg-secondary/45 p-5">
+          <article className="rounded-2xl border border-white/10 bg-secondary/45 p-5 shadow-[0_12px_30px_rgba(0,0,0,0.25)]">
             <h2 className="text-lg font-display font-semibold text-primary mb-3">Suggested Stack</h2>
             <ul className="space-y-2 text-sm text-foreground/80">
               {playbook.stack.map((item) => (
@@ -149,7 +152,7 @@ const TrackDetails = () => {
             </ul>
           </article>
 
-          <article className="rounded-2xl border border-white/10 bg-secondary/45 p-5">
+          <article className="rounded-2xl border border-white/10 bg-secondary/45 p-5 shadow-[0_12px_30px_rgba(0,0,0,0.25)]">
             <h2 className="text-lg font-display font-semibold text-primary mb-3">Expected Deliverables</h2>
             <ul className="space-y-2 text-sm text-foreground/80">
               {playbook.deliverables.map((item) => (

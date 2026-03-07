@@ -94,7 +94,8 @@ const HeroSection = () => {
         animate={{ y: [0, -5, 0] }}
         transition={{ duration: 7.4, repeat: Infinity, ease: "easeInOut" }}
       >
-        <img src={rospinotLogo} alt="Rospinot" className="h-32 w-32 rounded-md" />
+         <img src={rospinotLogo} alt="Rospinot" className="h-32 w-32 rounded-md" />
+        {/* <img src={rospinotLogo} alt="Rospinot" className="h-[220px] w-40 md:h-[320px] md:w-[320px] rounded-md object-contain" /> */}
         <img src={arvrmrLogo} alt="AR VR MR" className="h-16 w-16 md:h-24 md:w-24 rounded-md" />
       </motion.div>
 

@@ -14,6 +14,8 @@ const AboutSection = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [startPrizeAnimation, setStartPrizeAnimation] = useState(false);
   const [prizeAmount, setPrizeAmount] = useState(10000);
+  const [themesCount, setThemesCount] = useState(0);
+  const [durationHours, setDurationHours] = useState(0);
 
   useEffect(() => {
     if (!sectionRef.current) return;
@@ -61,6 +63,51 @@ const AboutSection = () => {
     }, 45);
 
     return () => window.clearInterval(firstPhase);
+  }, [startPrizeAnimation]);
+
+  useEffect(() => {
+    if (!startPrizeAnimation) return;
+
+    let themes = 0;
+    setThemesCount(themes);
+
+    const themesTimer = window.setInterval(() => {
+      if (themes < 10) {
+        themes += 1;
+        setThemesCount(themes);
+        return;
+      }
+
+      window.clearInterval(themesTimer);
+    }, 90);
+
+    let duration = 0;
+    setDurationHours(duration);
+
+    const durationFastTimer = window.setInterval(() => {
+      if (duration < 40) {
+        duration += 10;
+        setDurationHours(duration);
+        return;
+      }
+
+      window.clearInterval(durationFastTimer);
+
+      const durationSlowTimer = window.setInterval(() => {
+        if (duration < 72) {
+          duration += 1;
+          setDurationHours(duration);
+          return;
+        }
+
+        window.clearInterval(durationSlowTimer);
+      }, 28);
+    }, 100);
+
+    return () => {
+      window.clearInterval(themesTimer);
+      window.clearInterval(durationFastTimer);
+    };
   }, [startPrizeAnimation]);
 
   return (
@@ -124,7 +171,13 @@ const AboutSection = () => {
                     <p className="text-lg md:text-2xl text-white/65 font-medium">{stat.label}</p>
                   </div>
                   <p className="text-2xl md:text-4xl font-display font-bold text-primary whitespace-nowrap">
-                    {stat.label === "Total Prize Pool" ? formatIndianAmount(prizeAmount) : stat.value}
+                    {stat.label === "Total Prize Pool"
+                      ? formatIndianAmount(prizeAmount)
+                      : stat.label === "Total Themes"
+                        ? `${themesCount}+`
+                        : stat.label === "Duration"
+                          ? `${durationHours} hrs`
+                          : stat.value}
                   </p>
                 </div>
                 {stat.label === "Duration" && (

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { useLocation, useNavigate } from "react-router-dom";
 import nexusLogo from "@/assets/nexus-logo.png";
 import { cn } from "@/lib/utils";
 
@@ -16,12 +17,21 @@ const navItems = [
 ];
 
 const Navbar = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [scrollProgress, setScrollProgress] = useState(0);
+  const isHomeRoute = location.pathname === "/";
+  const isTrackRoute = location.pathname.startsWith("/tracks/");
 
 
   useEffect(() => {
+    if (!isHomeRoute) {
+      setActiveSection(isTrackRoute ? "tracks" : "home");
+      return;
+    }
+
     const updateActiveSection = () => {
       const currentScrollY = window.scrollY;
       if (currentScrollY < 140) {
@@ -48,7 +58,21 @@ const Navbar = () => {
     updateActiveSection();
     window.addEventListener("scroll", updateActiveSection, { passive: true });
     return () => window.removeEventListener("scroll", updateActiveSection);
-  }, []);
+  }, [isHomeRoute, isTrackRoute]);
+
+  useEffect(() => {
+    if (!isHomeRoute) return;
+    if (!location.hash) return;
+
+    const target = location.hash.replace("#", "");
+    const section = document.getElementById(target);
+    if (!section) return;
+
+    const yOffset = -96;
+    const y = section.getBoundingClientRect().top + window.scrollY + yOffset;
+    window.scrollTo({ top: y, behavior: "smooth" });
+    setActiveSection(target);
+  }, [isHomeRoute, location.hash]);
 
   useEffect(() => {
     const updateScrollProgress = () => {
@@ -73,6 +97,16 @@ const Navbar = () => {
   }, []);
 
   const scrollToSection = (target: string) => {
+    if (!isHomeRoute) {
+      if (target === "home") {
+        navigate("/");
+      } else {
+        navigate(`/#${target}`);
+      }
+      setMobileMenuOpen(false);
+      return;
+    }
+
     if (target === "home") {
       window.scrollTo({ top: 0, behavior: "smooth" });
       setActiveSection("home");

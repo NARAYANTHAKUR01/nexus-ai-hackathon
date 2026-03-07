@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/tracks/:path*",
+      "destination": "/"
+    },
+    {
+      "source": "/tract/:path*",
+      "destination": "/"
+    },
+    {
+      "source": "/:path*",
+      "destination": "/"
+    }
+  ]
+}
