@@ -26,7 +26,7 @@ const socials = [
 ];
 
 const contacts = [
-  { name: "Aditya Shrivastava", phone: "+91 7828716912", href: "tel:+917828716912" },
+  { name: "Mr. Aditya Shrivastava", phone: "+91 7828716912", href: "tel:+917828716912" },
   { name: "Mr. Nitesh Panday", phone: "+91 883 958 4024", href: "tel:+918839584024" },
 ] as const;
 
