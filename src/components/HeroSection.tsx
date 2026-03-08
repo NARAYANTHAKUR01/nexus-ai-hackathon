@@ -143,7 +143,7 @@ const HeroSection = () => {
         >
           <span className="flex items-center gap-2">
             <Calendar size={16} className="text-primary drop-shadow-[0_0_10px_hsl(263_90%_63%/0.4)]" />
-            17–19 April 2026
+            16–18 April 2026
           </span>
           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
           <span className="flex items-center gap-2">
