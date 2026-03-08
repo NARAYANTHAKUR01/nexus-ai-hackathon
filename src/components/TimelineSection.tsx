@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
+  import img1 from "../assets/img1.jpeg";
+  import img2 from "../assets/img2.jpeg";
+  import img3 from "../assets/img3.jpeg";
 
 const timelineItems = [
   {
     id: "01",
     title: "Registrations Open",
-    duration: "MARCH 15, 2026 | 12:00 AM",
+    duration: "MARCH 15, 2026 | 12:05 AM",
     description: "Registration starts. Build your team and submit your application.",
     top: "9%",
     align: "right",
@@ -13,7 +16,7 @@ const timelineItems = [
   {
     id: "02",
     title: "Registrations Closed",
-    duration: "APRIL 04, 2026 | 12:00 AM",
+    duration: "APRIL 04, 2026 | 11:59 PM",
     description: "Applications close at midnight. No entries after the deadline.",
     top: "29%",
     align: "left",
@@ -36,7 +39,7 @@ const timelineItems = [
   },
   {
     id: "05",
-    title: "On-spot registration at venue",
+    title: "Registration",
     duration: "APRIL 16, 2026 | 08:00 AM",
     description: "Final on-spot check-in at the venue before kickoff.",
     top: "94%",
@@ -49,9 +52,9 @@ const timelinePathD = "M 430 40 C 430 300, 570 390, 570 700 C 570 980, 430 1070,
 const timelinePreviewImages = [
   "https://www.juet.ac.in/images/home-facilities-3.png",
   "https://www.juet.ac.in/images/home-facilities-4.png",
-  "https://www.juet.ac.in/images/home-facilities-3.png",
-  "https://www.juet.ac.in/images/home-facilities-4.png",
-  "https://www.juet.ac.in/images/home-facilities-3.png",
+  img1,
+  img2,
+  img3,
 ];
 
 const getClosestIndex = (value: number, points: number[]) => {

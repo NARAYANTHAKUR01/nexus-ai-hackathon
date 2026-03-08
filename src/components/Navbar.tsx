@@ -14,6 +14,7 @@ const navItems = [
   { name: "Speakers", target: "speakers" },
   { name: "Team", target: "organizing-committee" },
   { name: "FAQ", target: "faq" },
+  { name: "Contact", target: "contact" },
 ];
 
 const Navbar = () => {

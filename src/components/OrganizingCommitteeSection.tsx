@@ -22,7 +22,7 @@ const chiefPatrons: Profile[] = [
   {
     name: "Shri Manoj Gaur",
     image: manojGaurImage,
-    role: "Chancellor, JIIT",
+    role: "Managing Director, Jaypee Group Chancellor, Jaypee Universities",
   },
 ];
 
@@ -36,7 +36,7 @@ const patrons: Profile[] = [
   {
     name: "Shri D.S. Ahuja",
     image: "https://www.juet.ac.in/jaypee/images/Images-1/COO.png",
-    role: "Chief Executive Officer",
+    role: "Chief Executive Officer, JUET",
     imageFit: "contain",
   },
   {
@@ -58,7 +58,7 @@ const coPatrons: Profile[] = [
     role: "Dean (Innovation & Research)",
   },
   {
-    name: "Col. Rajeev Kumar",
+    name: "Col. Rajeev Kumar (Retd.)",
     image: RajeshImage,
     role: "Registrar, JUET",
   },
@@ -86,10 +86,10 @@ const conveners: Profile[] = [
 ];
 
 const coConveners: Profile[] = [
-  {
-    name: "Dr. Kunj Bihari Meena",
-    image: "https://cms.juet.ac.in/uploads/media/image/e596ba3f-ecb5-4164-88da-c76e243f0a06.png",
-  },
+  // {
+  //   name: "Dr. Kunj Bihari Meena",
+  //   image: "https://cms.juet.ac.in/uploads/media/image/e596ba3f-ecb5-4164-88da-c76e243f0a06.png",
+  // },
   {
     name: "Dr. Neha Sharma",
     image: "https://cms.juet.ac.in/uploads/media/image/d91bdcd7-d07f-4424-ae62-23c75c569347.jpg",
@@ -110,7 +110,7 @@ const techTeam: Profile[] = [
     image: "https://cms.juet.ac.in/uploads/media/image/7b3f9515-3281-4fbd-926c-e44ac2aa068a.png",
   },
   {
-    name: "DR. Pankaj Gupta",
+    name: "Dr. Pankaj Gupta",
     image: "https://cms.juet.ac.in/uploads/media/image/38415c30-bc3a-47d7-9074-cca58ac5f2e0.png",
   },
   {
@@ -128,7 +128,6 @@ const organizers: Profile[] = [
   {
     name: "Mr. Aditya Shrivastava",
     image: AdityaImage,
-    imageFit: "contain",
   },
 ];
 

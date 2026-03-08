@@ -1,4 +1,4 @@
-import { Instagram, Linkedin, Github, PhoneCall, type LucideProps } from "lucide-react";
+import { Instagram, Linkedin, Github, type LucideProps } from "lucide-react";
 import nexusLogo from "@/assets/nexus-logo.png";
 
 const XLogo = ({ size = 22, className }: LucideProps) => (
@@ -24,11 +24,6 @@ const socials = [
   { icon: Github, label: "GitHub", href: "#" },
   { icon: XLogo, label: "Twitter", href: "#" },
 ];
-
-const contacts = [
-  { name: "Mr. Aditya Shrivastava", phone: "+91 7828716912", href: "tel:+917828716912" },
-  { name: "Mr. Nitesh Panday", phone: "+91 883 958 4024", href: "tel:+918839584024" },
-] as const;
 
 const Footer = () => {
   return (
@@ -82,40 +77,10 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="w-full mt-2 grid grid-cols-1 md:grid-cols-3 items-center gap-4 md:gap-6">
-          <a
-            href={contacts[0].href}
-            className="group order-1 flex items-center justify-center md:justify-start gap-3 rounded-2xl border border-white/15 bg-white/[0.03] px-4 py-3 text-left shadow-[0_0_0_1px_rgba(255,106,0,0.15),0_10px_30px_rgba(0,0,0,0.35)] transition-all duration-300 hover:border-primary/60 hover:bg-white/[0.06]"
-            aria-label={`Call ${contacts[0].name}`}
-          >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/20 text-primary ring-1 ring-primary/40 transition-transform duration-300 group-hover:scale-105">
-              <PhoneCall size={18} />
-            </span>
-            <span>
-              <span className="block text-[0.68rem] uppercase tracking-[0.17em] text-white/50">Contact</span>
-              <span className="block text-sm md:text-base font-semibold text-white/90 leading-tight">{contacts[0].name}</span>
-              <span className="block text-xs md:text-sm text-primary/90 tracking-wide">{contacts[0].phone}</span>
-            </span>
-          </a>
-
-          <p className="order-3 md:order-2 text-sm md:text-base font-body text-white/70 tracking-wide text-center">
-            Crafted with 🧡 by Team DIC
+        <div className="w-full mt-2">
+          <p className="text-sm md:text-base font-body text-white/70 tracking-wide text-center">
+            development.innovation@juetguna.in
           </p>
-
-          <a
-            href={contacts[1].href}
-            className="group order-2 md:order-3 flex items-center justify-center md:justify-end gap-3 rounded-2xl border border-white/15 bg-white/[0.03] px-4 py-3 text-left md:text-right shadow-[0_0_0_1px_rgba(255,106,0,0.15),0_10px_30px_rgba(0,0,0,0.35)] transition-all duration-300 hover:border-primary/60 hover:bg-white/[0.06]"
-            aria-label={`Call ${contacts[1].name}`}
-          >
-            <span className="md:order-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/20 text-primary ring-1 ring-primary/40 transition-transform duration-300 group-hover:scale-105">
-              <PhoneCall size={18} />
-            </span>
-            <span className="md:order-1">
-              <span className="block text-[0.68rem] uppercase tracking-[0.17em] text-white/50">Contact</span>
-              <span className="block text-sm md:text-base font-semibold text-white/90 leading-tight">{contacts[1].name}</span>
-              <span className="block text-xs md:text-sm text-primary/90 tracking-wide">{contacts[1].phone}</span>
-            </span>
-          </a>
         </div>
       </div>
     </footer>
