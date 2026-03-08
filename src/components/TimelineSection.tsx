@@ -41,7 +41,7 @@ const timelineItems = [
     id: "05",
     title: "Registration",
     duration: "APRIL 16, 2026 | 08:00 AM",
-    description: "Final on-spot check-in at the venue before kickoff.",
+    description: "Team Reporting, and Kit issue.",
     top: "94%",
     align: "right",
   },
