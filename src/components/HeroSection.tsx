@@ -86,17 +86,17 @@ const HeroSection = () => {
         animate={{ y: [0, -5, 0] }}
         transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
       >
-        <img src={juetLogo} alt="JUET" className="h-16 w-16 md:h-24 md:w-24 object-contain" />
-        <img src={dicLogo} alt="DIC" className="h-16 w-16 md:h-28 md:w-28 object-contain" />
+        <img src={juetLogo} alt="JUET" className="h-16 w-16 md:h-20 md:w-20 object-contain" />
+        <img src={dicLogo} alt="DIC" className="h-16 w-16 md:h-24 md:w-24 object-contain" />
       </motion.div>
       <motion.div
         className="absolute top-24 right-3 md:top-8 md:right-6 z-30 flex items-center gap-3 md:gap-4"
         animate={{ y: [0, -5, 0] }}
         transition={{ duration: 7.4, repeat: Infinity, ease: "easeInOut" }}
       >
-         <img src={rospinotLogo} alt="Rospinot" className="h-32 w-[220px] rounded-md" />
+         <img src={rospinotLogo} alt="Rospinot" className="h-24 w-[220px] rounded-md" />
         {/* <img src={rospinotLogo} alt="Rospinot" className="h-[220px] w-40 md:h-[320px] md:w-[320px] rounded-md object-contain" /> */}
-        <img src={arvrmrLogo} alt="AR VR MR" className="h-16 w-16 md:h-24 md:w-24 rounded-md" />
+        <img src={arvrmrLogo} alt="AR VR MR" className="h-16 w-16 md:h-18 md:w-18 rounded-md" />
       </motion.div>
 
       <div className="relative z-10 flex max-w-5xl flex-col items-center text-center">
@@ -106,8 +106,8 @@ const HeroSection = () => {
           transition={{ duration: 0.8 }}
           className="mb-9 flex items-center justify-center"
         >
-          <motion.div className="w-28 md:w-36 flex justify-center" animate={{ y: [0, -8, 0] }} transition={{ duration: 8.2, repeat: Infinity, ease: "easeInOut" }}>
-            <img src={nexusLogo} alt="Code Catalyst" className="h-20 w-auto md:h-32" />
+          <motion.div className="w-28 md:w-44 flex justify-center" animate={{ y: [0, -8, 0] }} transition={{ duration: 8.2, repeat: Infinity, ease: "easeInOut" }}>
+            <img src={nexusLogo} alt="Code Catalyst" className="h-20 w-auto md:h-40 " />
           </motion.div>
         </motion.div>
 
