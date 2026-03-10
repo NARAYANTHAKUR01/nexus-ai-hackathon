@@ -149,7 +149,7 @@ const Navbar = () => {
           className="flex items-center gap-2 mr-1 sm:mr-2"
           aria-label="Go to top"
         >
-          <img src={nexusLogo} alt="Code Catalyst" className="h-8 w-auto" />
+          <img src={nexusLogo} alt="Code Catalyst" className="h-9 w-auto" />
         </button>
 
         <div className="hidden md:flex items-center space-x-1 sm:space-x-2">
