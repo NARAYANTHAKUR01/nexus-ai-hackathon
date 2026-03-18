@@ -9,7 +9,7 @@ import rospinotLogo from "../assets/Ros.png";
 import arvrmrLogo from "../assets/Ar.png";
 const typeLines = [
   "National Hackathon on AI for Bharat",
-  "Build the Future with Code Catalyst",
+  "Build the Future with CodeSrijan",
 ];
 
 
@@ -107,7 +107,7 @@ const HeroSection = () => {
           className="mb-9 flex items-center justify-center"
         >
           <motion.div className="w-28 md:w-44 flex justify-center" animate={{ y: [0, -8, 0] }} transition={{ duration: 8.2, repeat: Infinity, ease: "easeInOut" }}>
-            <img src={nexusLogo} alt="Code Catalyst" className="h-20 w-auto md:h-40 " />
+            <img src={nexusLogo} alt="CodeSrijan" className="h-20 w-auto md:h-40 " />
           </motion.div>
         </motion.div>
 
@@ -119,7 +119,7 @@ const HeroSection = () => {
         >
           <h1 className="relative text-5xl md:text-8xl font-display font-extrabold tracking-[0.06em] mb-4">
             <span className="bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">
-              CODE CATALYST
+              CodeSrijan
             </span>
           </h1>
 

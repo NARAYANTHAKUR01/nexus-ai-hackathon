@@ -43,7 +43,7 @@ const SpeakersSection = () => {
             <span className="text-white">Speakers</span> <span className="text-primary">& Mentors</span>
           </h2>
           <p className="mt-4 text-center text-white/65 max-w-2xl mx-auto text-sm md:text-base">
-            Meet the voices guiding Code Catalyst - industry leaders, domain experts, and mentors helping teams ship impactful ideas.
+            Meet the voices guiding CodeSrijan - industry leaders, domain experts, and mentors helping teams ship impactful ideas.
           </p>
         </motion.div>
 

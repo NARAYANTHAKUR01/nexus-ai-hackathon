@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     q: "Is online participation available?",
-    a: "No. Code Catalyst is an offline hackathon, so participants must be physically present at the venue.",
+    a: "No. CodeSrijan is an offline hackathon, so participants must be physically present at the venue.",
   },
   {
     q: "What should I bring to the hackathon venue?",

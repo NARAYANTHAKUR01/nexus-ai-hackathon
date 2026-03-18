@@ -129,7 +129,7 @@ const AboutSection = () => {
           viewport={{ once: true }}
           className="text-3xl md:text-5xl font-display font-bold text-center mb-16"
         >
-          About <span className="text-gradient">Code Catalyst</span>
+          About <span className="text-gradient">CodeSrijan</span>
         </motion.h2>
 
         <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -140,7 +140,7 @@ const AboutSection = () => {
             transition={{ duration: 0.6 }}
           >
             <p className="text-lg text-white/75 leading-relaxed">
-              <span className="text-white font-semibold">Code Catalyst - National Hackathon on AI for Bharat</span>, a 72-hour hackathon conducted by the{" "}
+              <span className="text-white font-semibold">CodeSrijan - National Hackathon on AI for Bharat</span>, a 72-hour hackathon conducted by the{" "}
               <span className="text-primary font-semibold">Development & Innovation Center</span> at Jaypee University of Engineering & Technology, Guna.
               Bring your innovative ideas, collaborate with brilliant minds, and build solutions that can transform India.
             </p>

@@ -54,8 +54,8 @@ const Footer = () => {
 
           <div className="flex items-center justify-center">
             <div className="text-center">
-              <img src={nexusLogo} alt="Code Catalyst logo" className="mx-auto h-28 md:h-32 w-auto" />
-              <p className="text-2xl md:text-3xl font-display font-bold tracking-[0.1em] text-primary">CODE CATALYST</p>
+              <img src={nexusLogo} alt="CodeSrijan logo" className="mx-auto h-28 md:h-32 w-auto" />
+              <p className="text-2xl md:text-3xl font-display font-bold tracking-[0.1em] text-primary">CodeSrijan</p>
               <p className="mt-1 text-xs md:text-sm text-white/60 tracking-wide">National Hackathon on AI for Bharat</p>
             </div>
           </div>

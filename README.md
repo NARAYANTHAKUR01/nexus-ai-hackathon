@@ -1,6 +1,6 @@
-# Code Catalyst Hackathon Website
+# CodeSrijan Hackathon Website
 
-Frontend for the Code Catalyst hackathon landing experience, built with React, TypeScript, Vite, Tailwind CSS, and Framer Motion.
+Frontend for the CodeSrijan hackathon landing experience, built with React, TypeScript, Vite, Tailwind CSS, and Framer Motion.
 
 ## Local development
 
