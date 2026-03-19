@@ -8,7 +8,7 @@ const timelineItems = [
   {
     id: "01",
     title: "Registrations Open",
-    duration: "MARCH 15, 2026 | 12:05 AM",
+    duration: "MARCH 27, 2026 | 12:05 AM",
     description: "Registration starts. Build your team and submit your application.",
     top: "9%",
     align: "right",
@@ -16,7 +16,7 @@ const timelineItems = [
   {
     id: "02",
     title: "Registrations Closed",
-    duration: "APRIL 04, 2026 | 11:59 PM",
+    duration: "APRIL 08, 2026 | 11:59 PM",
     description: "Applications close at midnight. No entries after the deadline.",
     top: "29%",
     align: "left",
@@ -24,7 +24,7 @@ const timelineItems = [
   {
     id: "03",
     title: "Acceptance Mail Rollout",
-    duration: "APRIL 05, 2026",
+    duration: "APRIL 09, 2026",
     description: "The golden ticket arrives — keep an eye on your inbox.",
     top: "50%",
     align: "right",

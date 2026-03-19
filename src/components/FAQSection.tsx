@@ -13,7 +13,7 @@ const faqs = [
   },
   {
     q: "Is there any registration or participation fee?",
-    a: "Yes. The participation fee is INR 500 per team member.",
+    a: "Yes. The participation fee is INR 1000 per team member.",
   },
   {
     q: "Will travel or accommodation expenses be reimbursed?",

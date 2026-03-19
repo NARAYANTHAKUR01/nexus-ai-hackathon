@@ -7,11 +7,20 @@ import { Calendar, MapPin } from "lucide-react";
 import { GridScan } from "@/components/GridScan";
 import rospinotLogo from "../assets/Ros.png";
 import arvrmrLogo from "../assets/Ar.png";
+
 const typeLines = [
   "National Hackathon on AI for Bharat",
   "Build the Future with CodeSrijan",
 ];
 
+const partnerLogos = [
+  { src: juetLogo, alt: "JUET", className: "h-12 w-12 md:h-16 md:w-16 object-contain" },
+  { src: dicLogo, alt: "DIC", className: "h-12 w-12 md:h-14 md:w-14 object-contain" },
+  { src: rospinotLogo, alt: "Rospinot", className: "h-12 w-[130px] md:h-14 md:w-[160px] object-contain rounded-md" },
+  { src: arvrmrLogo, alt: "AR VR MR", className: "h-12 w-12 md:h-14 md:w-14 object-contain rounded-md" },
+  { src: nexusLogo, alt: "CodeSrijan", className: "h-12 w-auto md:h-14 object-contain" },
+];
+const marqueeLogos = [...partnerLogos, ...partnerLogos, ...partnerLogos, ...partnerLogos];
 
 const HeroSection = () => {
   const [lineIndex, setLineIndex] = useState(0);
@@ -86,17 +95,26 @@ const HeroSection = () => {
         animate={{ y: [0, -5, 0] }}
         transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
       >
-        <img src={juetLogo} alt="JUET" className="h-16 w-16 md:h-20 md:w-20 object-contain" />
-        <img src={dicLogo} alt="DIC" className="h-16 w-16 md:h-24 md:w-24 object-contain" />
+        <img src={juetLogo} alt="JUET" className="md:block h-16 w-16 md:h-32 md:w-32 object-contain" />
+        {/* <img src={dicLogo} alt="DIC" className="hidden md:block h-16 w-16 md:h-24 md:w-24 object-contain" /> */}
       </motion.div>
       <motion.div
-        className="absolute top-24 right-3 md:top-8 md:right-6 z-30 flex items-center gap-3 md:gap-4"
+        className="absolute top-24 right-3 z-30 md:hidden"
+        animate={{ y: [0, -5, 0] }}
+        transition={{ duration: 7.2, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <img src={dicLogo} alt="DIC" className="h-16 w-16 md:h-24 md:w-24 object-contain" />
+      </motion.div>
+     
+      <motion.div
+        className="absolute top-24 right-3 md:top-8 md:right-6 z-30 hidden md:flex items-center gap-3 md:gap-4"
         animate={{ y: [0, -5, 0] }}
         transition={{ duration: 7.4, repeat: Infinity, ease: "easeInOut" }}
       >
-         <img src={rospinotLogo} alt="Rospinot" className="h-24 w-[220px] rounded-md" />
-        {/* <img src={rospinotLogo} alt="Rospinot" className="h-[220px] w-40 md:h-[320px] md:w-[320px] rounded-md object-contain" /> */}
-        <img src={arvrmrLogo} alt="AR VR MR" className="h-16 w-16 md:h-18 md:w-18 rounded-md" />
+        <img src={dicLogo} alt="DIC" className="h-16 w-16 md:h-32 md:w-32 object-contain" />
+
+        <img src={rospinotLogo} alt="Rospinot" className="hidden h-24 w-[220px] rounded-md object-contain" />
+        <img src={arvrmrLogo} alt="AR VR MR" className="hidden h-16 w-16 md:h-18 md:w-18 rounded-md" />
       </motion.div>
 
       <div className="relative z-10 flex max-w-5xl flex-col items-center text-center">
@@ -104,9 +122,9 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="mb-9 flex items-center justify-center"
+          className="mb-5 flex items-center justify-center"
         >
-          <motion.div className="w-28 md:w-44 flex justify-center" animate={{ y: [0, -8, 0] }} transition={{ duration: 8.2, repeat: Infinity, ease: "easeInOut" }}>
+          <motion.div className="w-28 md:w-44 mt-14 flex justify-center" animate={{ y: [0, -8, 0] }} transition={{ duration: 8.2, repeat: Infinity, ease: "easeInOut" }}>
             <img src={nexusLogo} alt="CodeSrijan" className="h-20 w-auto md:h-40 " />
           </motion.div>
         </motion.div>
@@ -115,15 +133,15 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.15 }}
-          className="relative mb-8"
+          className="relative"
         >
-          <h1 className="relative text-5xl md:text-8xl font-display font-extrabold tracking-[0.06em] mb-4">
+          <h1 className="relative text-4xl md:text-6xl font-display font-extrabold tracking-[0.06em] mb-2">
             <span className="bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">
               CodeSrijan
             </span>
           </h1>
 
-          <p className="text-base md:text-xl font-body text-white/85 tracking-wide min-h-[2rem] md:min-h-[2.2rem] [text-shadow:0_0_24px_hsl(263_90%_63%/0.25)]">
+          <p className="text-base mb-3 md:text-xl font-body text-white/85 tracking-wide min-h-[2rem] md:min-h-[2.2rem] [text-shadow:0_0_24px_hsl(263_90%_63%/0.25)]">
             {typedText}
             <motion.span
               animate={{ opacity: [1, 0, 1] }}
@@ -139,7 +157,7 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.3 }}
-          className="mb-10 flex items-center gap-4 md:gap-6 text-sm md:text-base tracking-wider text-white/90 rounded-full border border-primary/25 bg-black/30 px-5 md:px-7 py-3 backdrop-blur-lg shadow-[0_0_35px_hsl(263_90%_63%/0.16)]"
+          className="mb-5 flex items-center gap-4 md:gap-6 text-sm md:text-base tracking-wider text-white/90 rounded-full border border-primary/25 bg-black/30 px-5 md:px-7 py-3 backdrop-blur-lg shadow-[0_0_35px_hsl(263_90%_63%/0.16)]"
         >
           <span className="flex items-center gap-2">
             <Calendar size={16} className="text-primary drop-shadow-[0_0_10px_hsl(263_90%_63%/0.4)]" />
@@ -181,7 +199,29 @@ const HeroSection = () => {
             Join Discord
           </motion.a>
         </motion.div>
+        
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.35 }}
+          className="mt-8 md:mt-10 w-full overflow-hidden rounded-full border border-primary/25 bg-black/30 py-3 backdrop-blur-lg"
+        >
+          <div
+            className="flex w-max items-center gap-8 animate-scroll-left"
+            style={{ animationDirection: "reverse", animationDuration: "28s" }}
+          >
+            {marqueeLogos.map((logo, index) => (
+              <img
+                key={`${logo.alt}-${index}`}
+                src={logo.src}
+                alt={logo.alt}
+                className={`${logo.className} shrink-0`}
+              />
+            ))}
+          </div>
+        </motion.div>
       </div>
+      
     </section>
   );
 };

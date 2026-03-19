@@ -4,6 +4,16 @@ import JitendraImage from "../assets/jitendra.png";
 import NiteshImage from "../assets/nitesh.jpeg";
 import RajeshImage from "../assets/Rajesh.png";
 import AdityaImage from "../assets/ADITYA.jpeg";
+import defaultImage from "../assets/default.png";
+import BaaqarImage from "../assets/Baaqar.jpg";
+import OmeshImage from "../assets/omeshsehrawat.jpg";
+import PushkarChaturvediImage from "../assets/pushkar chaturvedi.jpeg";
+import DivyaImage from "../assets/divya.jpeg";
+import VarunSehgalImage from "../assets/varun sehgal.png";
+import RishabhImage from "../assets/rishabh.jpg";
+import RanjanImage from "../assets/ranjan.png";
+import PushkarDubeyImage from "../assets/pushkar dubey.jpeg";
+import KavyaImage from "../assets/kavya.png";
 
 type Profile = {
   name: string;
@@ -131,6 +141,54 @@ const organizers: Profile[] = [
   },
 ];
 
+const studentTeam: Profile[] = [
+  {
+    name: "Baaqar",
+    image: BaaqarImage,
+    imageFit: "contain",
+  },
+  {
+    name: "Omesh",
+    image: OmeshImage,
+    imageFit: "contain",
+  },
+  {
+    name: "Pushakr Chaturvedi",
+    image: PushkarChaturvediImage,
+    imageFit: "contain",
+  },
+  {
+    name: "Divya",
+    image: DivyaImage,
+    imageFit: "contain",
+  },
+  {
+    name: "Varun Sehgal",
+    image: VarunSehgalImage,
+    imageFit: "contain",
+  },
+  {
+    name: "Rishabh Jain",
+    image: RishabhImage,
+    imageFit: "contain",
+  },
+  {
+    name: "Rnajan Mishra",
+    image: RanjanImage,
+    imageFit: "contain",
+  },
+  {
+    name: "Pushkar Dubey",
+    image: PushkarDubeyImage,
+    imageFit: "contain",
+  },
+  {
+    name: "Kavya Singhal",
+    image: KavyaImage,
+    imageFit: "contain",
+  },
+];
+
 const ProfileCard = ({ profile }: { profile: Profile }) => (
   <article className="group relative h-full w-full overflow-hidden rounded-2xl border border-primary/25 bg-gradient-to-br from-[#13101e] to-[#0c0a14] p-5 text-center shadow-[0_14px_34px_rgba(0,0,0,0.28)]">
     <span aria-hidden className="absolute left-3 top-3 h-16 w-16 rounded-tl-2xl border-l-2 border-t-2 border-primary/70" />
@@ -152,12 +210,39 @@ const ProfileCard = ({ profile }: { profile: Profile }) => (
       <img
         src={profile.image}
         alt={profile.name}
-        className={`h-full w-full ${profile.imageFit === "contain" ? "object-contain p-1" : "object-cover"} transition-transform duration-300 group-hover:scale-[1.03]`}
+        onError={(event) => {
+          event.currentTarget.src = defaultImage;
+        }}
+        className={`h-full w-full ${profile.imageFit === "contain" ? "contain" : "contain"} transition-transform duration-300 group-hover:scale-[1.03]`}
       />
     </div>
     <h4 className="relative z-10 mt-5 text-lg md:text-xl font-semibold text-white">{profile.name}</h4>
     {profile.role ? <p className="relative z-10 mt-1 text-sm text-primary/90">{profile.role}</p> : null}
   </article>
+);
+
+const SliderSectionBlock = ({
+  title,
+  profiles,
+}: {
+  title: string;
+  profiles: Profile[];
+}) => (
+  <div className="space-y-5">
+    <h3 className="text-xl md:text-2xl font-bold text-white uppercase tracking-wide text-center">{title}</h3>
+    <div className="overflow-hidden">
+      <div
+        className="flex w-max items-stretch gap-6 animate-scroll-left [will-change:transform] [transform:translate3d(0,0,0)]"
+        style={{ animationDuration: "34s" }}
+      >
+        {[...profiles, ...profiles].map((profile, index) => (
+          <div key={`${profile.name}-${index}`} className="w-[320px] shrink-0">
+            <ProfileCard profile={profile} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
 );
 
 const SectionBlock = ({
@@ -207,6 +292,7 @@ const OrganizingCommitteeSection = () => {
         <SectionBlock title="Co-Conveners" profiles={coConveners} />
         <SectionBlock title="Tech Team" profiles={techTeam} />
         <SectionBlock title="Organizers" profiles={organizers} />
+        <SliderSectionBlock title="Student Team" profiles={studentTeam} />
       </div>
     </section>
   );

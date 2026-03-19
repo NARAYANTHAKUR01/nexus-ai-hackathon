@@ -3,67 +3,9 @@ import { ArrowLeft, ArrowUpRight, Sparkles, Target, Trophy } from "lucide-react"
 import { tracks } from "@/data/tracks";
 import Navbar from "@/components/Navbar";
 
-const trackPlaybooks: Record<
-  string,
-  {
-    focus: string[];
-    stack: string[];
-    deliverables: string[];
-  }
-> = {
-  "ai-ml": {
-    focus: ["Domain-specific copilots", "Multilingual AI workflows", "Recommendation or ranking systems"],
-    stack: ["Python / Node.js", "Vector DB + RAG", "FastAPI / Express APIs"],
-    deliverables: ["Functional prototype", "Inference + prompt strategy", "Impact and scalability narrative"],
-  },
-  "robotics-automation": {
-    focus: ["Autonomous task pipelines", "Safety-first automation", "Sensor-assisted control loops"],
-    stack: ["ROS / microcontrollers", "Computer vision", "Telemetry dashboards"],
-    deliverables: ["Execution demo", "Control and fail-safe design", "Measured productivity gain"],
-  },
-  iot: {
-    focus: ["Edge-to-cloud telemetry", "Predictive alerts", "Reliable device orchestration"],
-    stack: ["MQTT / WebSockets", "Cloud data pipeline", "Realtime dashboard UI"],
-    deliverables: ["Connected hardware/software demo", "Live monitoring view", "Alerting logic with thresholds"],
-  },
-  "cybersecurity-blockchain": {
-    focus: ["Identity and trust", "Tamper-resistant records", "Fraud-resistant transaction flows"],
-    stack: ["Secure auth patterns", "Smart contracts", "Audit and logging pipelines"],
-    deliverables: ["Threat model", "Security-first architecture", "Verified transaction/use-case demo"],
-  },
-  "agri-health": {
-    focus: ["Early diagnosis intelligence", "Field/clinic decision support", "Accessible user experiences"],
-    stack: ["On-device inference", "Data annotation strategy", "Mobile-first interfaces"],
-    deliverables: ["Practical prototype", "Real-user journey mapping", "Impact metrics for communities"],
-  },
-  "smart-cities": {
-    focus: ["Urban efficiency systems", "Resource optimization", "Citizen-centric services"],
-    stack: ["GIS/data integrations", "Optimization models", "Public dashboard experiences"],
-    deliverables: ["City-scale solution blueprint", "Policy-aware assumptions", "Outcome simulation"],
-  },
-  "fintech-edtech": {
-    focus: ["Inclusive finance/learning", "Adaptive experiences", "Secure digital operations"],
-    stack: ["Personalization models", "Payments/auth APIs", "Analytics for progression"],
-    deliverables: ["MVP with user flows", "Trust & compliance mindset", "Proof of measurable adoption"],
-  },
-  "open-tech": {
-    focus: ["Bold problem selection", "Fast experimentation", "Clear user value"],
-    stack: ["Any modern stack", "Rapid prototyping tooling", "Scalable architecture basics"],
-    deliverables: ["End-to-end prototype", "Defined validation plan", "Strong product story"],
-  },
-};
-
 const TrackDetails = () => {
   const { trackId } = useParams();
   const track = tracks.find((item) => item.id === trackId);
-  const playbook =
-    track && trackPlaybooks[track.id]
-      ? trackPlaybooks[track.id]
-      : {
-          focus: ["Solve a real-world pain point", "Create clear user outcomes", "Build for feasibility and scale"],
-          stack: ["Reliable frontend + backend", "Data and API integrations", "Deployment-ready architecture"],
-          deliverables: ["Clickable/working demo", "Technical architecture", "Problem-solution validation"],
-        };
 
   if (!track) {
     return (
@@ -85,7 +27,10 @@ const TrackDetails = () => {
       <div aria-hidden className="pointer-events-none absolute top-40 -right-16 h-64 w-64 rounded-full bg-accent/10 blur-[130px]" />
       <Navbar />
       <main className="relative z-10 max-w-6xl mx-auto px-4 pt-24 pb-14">
-        <Link to="/#tracks" className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-secondary/30 px-4 py-2 text-sm text-muted-foreground transition-colors hover:border-primary/35 hover:text-primary">
+        <Link
+          to="/#tracks"
+          className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-secondary/30 px-4 py-2 text-sm text-muted-foreground transition-colors hover:border-primary/35 hover:text-primary"
+        >
           <ArrowLeft size={16} />
           Back to tracks
         </Link>
@@ -133,32 +78,10 @@ const TrackDetails = () => {
           </div>
         </section>
 
-        <section className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
-          <article className="rounded-2xl border border-white/10 bg-secondary/45 p-5 shadow-[0_12px_30px_rgba(0,0,0,0.25)]">
-            <h2 className="text-lg font-display font-semibold text-primary mb-3">Problem Lens</h2>
-            <ul className="space-y-2 text-sm text-foreground/80">
-              {playbook.focus.map((item) => (
-                <li key={item}>• {item}</li>
-              ))}
-            </ul>
-          </article>
-
-          <article className="rounded-2xl border border-white/10 bg-secondary/45 p-5 shadow-[0_12px_30px_rgba(0,0,0,0.25)]">
-            <h2 className="text-lg font-display font-semibold text-primary mb-3">Suggested Stack</h2>
-            <ul className="space-y-2 text-sm text-foreground/80">
-              {playbook.stack.map((item) => (
-                <li key={item}>• {item}</li>
-              ))}
-            </ul>
-          </article>
-
-          <article className="rounded-2xl border border-white/10 bg-secondary/45 p-5 shadow-[0_12px_30px_rgba(0,0,0,0.25)]">
-            <h2 className="text-lg font-display font-semibold text-primary mb-3">Expected Deliverables</h2>
-            <ul className="space-y-2 text-sm text-foreground/80">
-              {playbook.deliverables.map((item) => (
-                <li key={item}>• {item}</li>
-              ))}
-            </ul>
+        <section className="mt-8">
+          <article className="rounded-2xl border border-white/10 bg-secondary/45 p-6 shadow-[0_12px_30px_rgba(0,0,0,0.25)]">
+            <h2 className="text-xl font-display font-semibold text-primary mb-2">Problem Statement</h2>
+            <p className="text-base text-foreground/85">Coming Soon.</p>
           </article>
         </section>
       </main>
