@@ -101,12 +101,12 @@ const coConveners: Profile[] = [
   //   image: "https://cms.juet.ac.in/uploads/media/image/e596ba3f-ecb5-4164-88da-c76e243f0a06.png",
   // },
   {
-    name: "Dr. Neha Sharma",
-    image: "https://cms.juet.ac.in/uploads/media/image/d91bdcd7-d07f-4424-ae62-23c75c569347.jpg",
-  },
-  {
     name: "Dr. Sandeep Srivastava",
     image: "https://cms.juet.ac.in/uploads/media/image/6a555c2f-3e0f-4c4e-9ecf-6725dd460dc1.png",
+  },
+  {
+    name: "Dr. Neha Sharma",
+    image: "https://cms.juet.ac.in/uploads/media/image/d91bdcd7-d07f-4424-ae62-23c75c569347.jpg",
   },
 ];
 
