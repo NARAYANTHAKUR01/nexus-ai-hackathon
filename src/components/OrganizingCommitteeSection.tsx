@@ -292,7 +292,7 @@ const OrganizingCommitteeSection = () => {
         <SectionBlock title="Co-Conveners" profiles={coConveners} />
         <SectionBlock title="Tech Team" profiles={techTeam} />
         <SectionBlock title="Organizers" profiles={organizers} />
-        <SliderSectionBlock title="Student Team" profiles={studentTeam} />
+        {/* <SliderSectionBlock title="Core Team" profiles={studentTeam} /> */}
       </div>
     </section>
   );
