@@ -229,7 +229,7 @@ const HeroSection = () => {
           className="mt-8 md:mt-10 w-full overflow-hidden rounded-full border border-primary/25 bg-black/30 py-3 backdrop-blur-lg"
         >
           <div
-            className="flex w-max items-center gap-8 animate-scroll-left"
+            className="flex w-max items-center gap-8 animate-scroll-right [will-change:transform] [transform:translate3d(0,0,0)]"
             style={{ animationDirection: "reverse", animationDuration: "28s" }}
           >
             {marqueeLogos.map((logo, index) => (

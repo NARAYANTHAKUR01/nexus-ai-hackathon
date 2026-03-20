@@ -18,14 +18,14 @@ const contacts: ContactItem[] = [
         email:"jitendra.parmar@juet.ac.in"
 	},
     {
-		label: "Managment",
+		label: "Organizers",
 		name: "Mr. Nitesh Panday",
 		phone: "+91 883 958 4024",
 		href: "tel:+918839584024",
 		email: "niteshpandey46974@gmail.com",
 	},
 	{
-		label: "Managment",
+		label: "Organizers",
 		name: "Mr. Aditya Shrivastava",
 		phone: "+91 7828716912",
 		href: "tel:+917828716912",
