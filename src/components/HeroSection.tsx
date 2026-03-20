@@ -5,7 +5,6 @@ import dicLogo from "@/assets/dic-logo.png";
 import juetLogo from "@/assets/juet-logo.png";
 import { Calendar, MapPin } from "lucide-react";
 import { GridScan } from "@/components/GridScan";
-import rospinotLogo from "../assets/Ros.png";
 import arvrmrLogo from "../assets/Ar.png";
 import bitwiseLogo from "../assets/logos/bitwise.png";
 import botnetLogo from "../assets/logos/botnet.png";
@@ -29,7 +28,7 @@ const typeLines = [
 const partnerLogos = [
   { src: dicLogo, alt: "DIC" },
   { src: arvrmrLogo, alt: "AR VR MR" },
-  { src: rospinotLogo, alt: "Rospinot" },
+  { src: rospinotClubLogo, alt: "Rospinot Club" },
   { src: bitwiseLogo, alt: "Bitwise" },
   { src: botnetLogo, alt: "Botnet" },
   { src: civilLogo, alt: "Civil Logo" },
@@ -42,7 +41,6 @@ const partnerLogos = [
   { src: mmLogo, alt: "MM" },
   { src: mozillaLogo, alt: "Mozilla" },
   { src: publicationLogo, alt: "Publication" },
-  { src: rospinotClubLogo, alt: "Rospinot Club" },
 ];
 const marqueeLogos = [...partnerLogos, ...partnerLogos, ...partnerLogos];
 
@@ -137,7 +135,7 @@ const HeroSection = () => {
       >
         <img src={dicLogo} alt="DIC" className="h-16 w-16 md:h-32 md:w-32 object-contain" />
 
-        <img src={rospinotLogo} alt="Rospinot" className="hidden h-24 w-[220px] rounded-md object-contain" />
+        <img src={rospinotClubLogo} alt="Rospinot" className="hidden h-24 w-[220px] rounded-md object-contain" />
         <img src={arvrmrLogo} alt="AR VR MR" className="hidden h-16 w-16 md:h-18 md:w-18 rounded-md" />
       </motion.div>
 
