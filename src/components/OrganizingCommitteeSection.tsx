@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import manojGaurImage from "../assets/image.png";
 import JitendraImage from "../assets/jitendra.png";
 import NiteshImage from "../assets/nitesh.jpeg";
-import OmeshImage from "../assets/omesh.png";
+import OmeshImage from "../assets/core_team/omesh.png";
 import RajeshImage from "../assets/Rajesh.png";
 import AdityaImage from "../assets/ADITYA.png";
 import defaultImage from "../assets/default.png";
