@@ -154,22 +154,18 @@ const organizers: Profile[] = [
 
 const studentTeam: Profile[] = [
   {
-    name: "Baaqar",
+    name: "Baaqar Naqi",
     image: BaaqarImage,
     imageFit: "contain",
   },
+ 
   {
-    name: "Pushkar Dubey",
-    image: PushkarDubeyImage,
-    imageFit: "contain",
-  },
-  {
-    name: "Omesh",
+    name: "Omesh Sehrawat",
     image: OmeshImage,
     imageFit: "contain",
   },
   {
-    name: "Pushkar",
+    name: "Pushkar Chaturvedi",
     image: PushkarImage,
     imageFit: "contain",
   },
@@ -183,13 +179,18 @@ const studentTeam: Profile[] = [
     image: RishabhImage,
     imageFit: "contain",
   },
+   {
+    name: "Pushkar Dubey",
+    image: PushkarDubeyImage,
+    imageFit: "contain",
+  },
   {
-    name: "Divya",
+    name: "Divya Jain",
     image: DivyaImage,
     imageFit: "contain",
   },
   {
-    name: "Kavya Singhal",
+    name: "Kavya Agrawal",
     image: KavyaImage,
     imageFit: "cover",
   },
