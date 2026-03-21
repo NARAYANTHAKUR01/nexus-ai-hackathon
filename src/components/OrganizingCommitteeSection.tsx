@@ -199,11 +199,11 @@ const studentTeam: Profile[] = [
    {
     name: "Kavya Singhal",
     image: kavyaSingnal,
-    imageFit: "cover",
+    imageFit: "contain",
   },{
     name: "Siddhant Vashisth",
     image: SiddhantImage,
-    imageFit: "cover",
+    imageFit: "contain",
   },
 ];
 
