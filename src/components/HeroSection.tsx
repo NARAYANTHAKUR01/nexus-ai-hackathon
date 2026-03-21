@@ -211,7 +211,9 @@ const HeroSection = () => {
           </motion.a>
 
           <motion.a
-            href="#"
+            href="https://discord.gg/jvyFn4Pp8C"
+            target="_blank"
+            rel="noreferrer"
             whileHover={{ scale: 1.05 }}
             className="relative inline-flex items-center justify-center rounded-full border border-primary/30 bg-background/30 px-8 py-4 text-base font-semibold text-foreground backdrop-blur-xl min-w-[240px]"
           >

@@ -19,10 +19,10 @@ const XLogo = ({ size = 22, className }: LucideProps) => (
 );
 
 const socials = [
-  { icon: Instagram, label: "Instagram", href: "#" },
-  { icon: Linkedin, label: "LinkedIn", href: "#" },
-  { icon: Github, label: "GitHub", href: "#" },
-  { icon: XLogo, label: "Twitter", href: "#" },
+  { icon: Instagram, label: "Instagram", href: "https://www.instagram.com/codesrijan/" },
+  { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/development-and-innovation-center-juet-guna-a009453b7" },
+  { icon: Github, label: "GitHub", href: "https://github.com/CodeSrijan-DICJUET" },
+  { icon: XLogo, label: "X", href: "https://x.com/CodeSrijan_JUET" },
 ];
 
 const Footer = () => {
@@ -42,6 +42,8 @@ const Footer = () => {
                 <a
                   key={social.label}
                   href={social.href}
+                  target="_blank"
+                  rel="noreferrer"
                   className="flex items-center gap-2 text-foreground hover:text-primary transition-colors"
                   aria-label={social.label}
                 >
@@ -66,6 +68,8 @@ const Footer = () => {
                 <a
                   key={social.label}
                   href={social.href}
+                  target="_blank"
+                  rel="noreferrer"
                   className="flex items-center gap-2 text-foreground hover:text-primary transition-colors"
                   aria-label={social.label}
                 >
