@@ -4,8 +4,8 @@ import { Trophy, Lightbulb, Clock } from "lucide-react";
 
 const stats = [
   { icon: Trophy, label: "Total Prize Pool", value: "₹1,00,000+" },
-  { icon: Lightbulb, label: "Total Themes", value: "10+" },
   { icon: Clock, label: "Duration", value: "72 hrs" },
+  { icon: Lightbulb, label: "Total Themes", value: "10+" },
 ];
 
 const formatIndianAmount = (amount: number) => `₹${amount.toLocaleString("en-IN")}+`;
