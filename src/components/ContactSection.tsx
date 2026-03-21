@@ -19,7 +19,7 @@ const contacts: ContactItem[] = [
 	},
     {
 		label: "Organizers",
-		name: "Mr. Nitesh Panday",
+		name: "Mr. Nitesh Pandey",
 		phone: "+91 883 958 4024",
 		href: "tel:+918839584024",
 		email: "niteshpandey46974@gmail.com",

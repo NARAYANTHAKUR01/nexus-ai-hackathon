@@ -1,16 +1,14 @@
 import { motion } from "framer-motion";
-import { Linkedin } from "lucide-react";
-
+import nehaImage from "../assets/speaker/neha.png";
+import amitanshuImage from "../assets/speaker/amitanshu.png";
 const defaultProfileImage =
   "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAJQAlQMBIgACEQEDEQH/xAAbAAEBAAMBAQEAAAAAAAAAAAAABgIEBQMBB//EADoQAAICAQICBQcKBwEAAAAAAAABAgMEBREhURIxQWGRBhNCcXKSsSIkMlJTYqHB0eEUIzNDVHOBFf/EABUBAQEAAAAAAAAAAAAAAAAAAAAB/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8A/cAAAAAAAAAD5JqK3b2XNgfQc67WcOqXRU3Y19mt14nktfxW+Ndy79l+oHWBq4ufjZXCm1OX1XwZtAAAAAAAAAAAAAAAAAAAB8nJQi5Se0Yrdt9hKanqNmZY4xbjQn8mPPvZ1vKLIdeLGmPXbLj6kTYAAFR9Taaa4NdvIodF1KWR83yHvYvoy+su/vJ0yrslTZGyD2lB7oC4BhTYraoWR6pRTRmRQAAAAAAAAAAAAAAAE55SybzKo9ir38W/0OQdrymr2vpt7HFx8H+5xSoAAAAAK3RZOWmUN8mvBtG6amlV+a06iL+rv48fzNsigAAAAAAAAAAAAAAANHWMR5eFKMFvOHyo975Eo+suTj6ro6vk7sXaNj4yg+Cl3+sCdB63Y91EujdVOD70eRUDZ0/FeZlQq9Hrm+SM8XTcrJa6NTjB+nNbL9ylwMKrCp6EOMn9KT65EVsJbLZH0AAAAAAAAAAAAAAADc8MvLpxK+ndLbkl1v1E9m6zk37xqfma/u/S8QKO3Jop/rXVw7pSSNWWsYMXt57f1RZKNtttttvrbZ8AqnrOC+u2XuM+LV9PT4T2f+tkuAKr/wBnB+1fuMzhquDPqyIr2k0SXEAXEJxnHpQkpR5xe5kRFV1tMlKmcoP7r2Ozg66+EMxeqyK+KA7wMYTjZFShJSi1umnwZkAAAAAAAAAPDNyYYmPK6zjtwS5vke5PeUtvSyKqU+EY9J+tgcvJyLMm523S3k/wXJHkAVAAAAAAAAAAAdDSdRliWqE3vRJ8U/R70VS6iFKzRrXbp1Lk93FdF/8ACK3gAAAAAAACS1qfT1O7jwi1HwRWkZnPpZuQ+dkviB4AAqAAAAAAAAAAAFF5NT3xbYP0bN/FE6d3yYfHIXs/mRXdAAAAAAAAI3Pi4Zt8X1+cfxLI5WraV/FS89Q0rduKfVL9wJoGd1VlE+hdCUJcpIwKgAAAAAAAAAAB3fJmL+cT7Pkr4nJxMS7LsUKYt85di9ZVYGJDDx1VDi995SfayK2QAAAAAAAAABhbTXdHo2wjOPKS3ObfoWNPd1SnW32J7r8TqgCct0DIi/5dlc137o1p6RnQ/sOXsyRWACNeDlx68a33GfP4PJ/x7vcZZgCNWFlvqxrvcZ6w0rOn1Y8l7TSK0ATdWg5MtvOWVwXizoY+h41fG1ytfJ8F4HUAGMIRrio1xUYrqSWyMgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/9k=";
-
 const people = [
-  { id: "s1", name: "Coming Soon", role: "AI Researcher, IIT Delhi", img: defaultProfileImage, type: "Speaker" },
-  { id: "s2", name: "Coming Soon", role: "CTO, TechBharat", img: defaultProfileImage, type: "Speaker" },
-  { id: "s3", name: "Coming Soon", role: "ML Engineer, Google", img: defaultProfileImage, type: "Speaker" },
-  { id: "m1", name: "Coming Soon", role: "Blockchain Expert", img: defaultProfileImage, type: "Mentor" },
-  { id: "m2", name: "Coming Soon", role: "IoT Lead, Bosch", img: defaultProfileImage, type: "Mentor" },
-  { id: "m3", name: "Coming Soon", role: "Startup Mentor", img: defaultProfileImage, type: "Mentor" },
+  { id: "s1", name: "Miss Neha Jain", role: "Data Scientist\n@Google", img: nehaImage, type: "Speaker" },
+  { id: "m1", name: "Dr. Amitanshu Patnaik", role: "Senior Scientist\n@DRDO", img: amitanshuImage, type: "Mentor" },
+  { id: "s2", name: "Coming Soon", role: "Software Engineer\n@Microsoft", img: defaultProfileImage, type: "Speaker" },
+  { id: "s3", name: "Coming Soon", role: "Software Engineer\n@Amazon", img: defaultProfileImage, type: "Speaker" },
+
 ];
 
 const SpeakersSection = () => {
@@ -47,7 +45,7 @@ const SpeakersSection = () => {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-4 gap-6">
           {people.map((person, i) => (
             <motion.article
               key={person.id}
@@ -87,14 +85,14 @@ const SpeakersSection = () => {
                 </span>
 
                 <h3 className="mt-4 text-xl font-bold text-white tracking-tight">{person.name}</h3>
-                <p className="mt-2 text-sm text-[#9CA3AF] leading-relaxed min-h-[2.75rem]">{person.role}</p>
+                <p className="mt-2 min-h-[2.75rem] whitespace-pre-line text-sm leading-relaxed text-[#9CA3AF]">{person.role}</p>
 
-                <a
+                {/* <a
                   href="#"
                   className="mt-5 inline-flex items-center gap-2 text-primary text-sm font-semibold opacity-0 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0"
                 >
-                  <Linkedin size={14} /> LinkedIn
-                </a>
+                  LinkedIn
+                </a> */}
               </div>
             </motion.article>
           ))}
