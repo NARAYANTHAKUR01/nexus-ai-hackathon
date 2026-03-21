@@ -9,6 +9,8 @@ import defaultImage from "../assets/default.png";
 import BaaqarImage from "../assets/core_team/Baaqar.jpg";
 import DivyaImage from "../assets/core_team/Divya.jpeg";
 import KavyaImage from "../assets/core_team/Kavya.jpg";
+import SiddhantImage from "../assets/core_team/Siddhant.png";
+import kavyaSingnal from "../assets/core_team/kavyaSingnal.jpeg";
 import PushkarDubeyImage from "../assets/core_team/pushkar dubey.jpeg";
 import PushkarImage from "../assets/core_team/Pushkar.png";
 import RanjanImage from "../assets/core_team/Ranjan.png";
@@ -172,7 +174,7 @@ const studentTeam: Profile[] = [
   {
     name: "Ranjan Mishra",
     image: RanjanImage,
-    imageFit: "contain",
+    imageFit: "cover",
   },
   {
     name: "Rishabh Jain",
@@ -192,6 +194,15 @@ const studentTeam: Profile[] = [
   {
     name: "Kavya Agrawal",
     image: KavyaImage,
+    imageFit: "cover",
+  },
+   {
+    name: "Kavya Singhal",
+    image: kavyaSingnal,
+    imageFit: "cover",
+  },{
+    name: "Siddhant Vashisth",
+    image: SiddhantImage,
     imageFit: "cover",
   },
 ];

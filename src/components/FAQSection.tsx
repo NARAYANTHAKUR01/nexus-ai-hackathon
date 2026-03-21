@@ -20,6 +20,10 @@ const faqs = [
     a: "As this is a student-run event, we are currently unable to reimburse travel or accommodation costs.",
   },
   {
+    q: "Will food and stay be provided during the hackathon?",
+    a: "Yes. Free food and free stay will be provided to participants.",
+  },
+  {
     q: "Who is eligible to participate?",
     a: "Any student passionate about solving problems, building innovative projects, and learning through collaboration is welcome to apply. Application review and final selection are at the discretion of the organizing team.",
   },
