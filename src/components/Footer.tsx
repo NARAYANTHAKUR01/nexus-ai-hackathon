@@ -22,7 +22,7 @@ const socials = [
   { icon: Instagram, label: "Instagram", href: "https://www.instagram.com/codesrijan/" },
   { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/development-and-innovation-center-juet-guna-a009453b7" },
   { icon: Github, label: "GitHub", href: "https://github.com/CodeSrijan-DICJUET" },
-  { icon: XLogo, label: "X", href: "https://x.com/CodeSrijan_JUET" },
+  { icon: XLogo, label: "Twitter", href: "https://x.com/CodeSrijan_JUET" },
 ];
 
 const Footer = () => {

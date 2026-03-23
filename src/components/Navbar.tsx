@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import nexusLogo from "@/assets/nexus-logo.png";
 import { cn } from "@/lib/utils";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const navItems = [
   { name: "Home", target: "home" },
@@ -20,6 +21,7 @@ const navItems = [
 const Navbar = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const isMobile = useIsMobile();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -130,9 +132,9 @@ const Navbar = () => {
   return (
     <div className="fixed inset-x-0 top-0 z-50 px-4 pt-2">
       <motion.nav
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35 }}
+        initial={isMobile ? false : { opacity: 0, y: -20 }}
+        animate={isMobile ? undefined : { opacity: 1, y: 0 }}
+        transition={isMobile ? undefined : { duration: 0.35 }}
         className={cn(
           "relative mx-auto mt-2 w-full md:w-auto md:max-w-fit",
           "flex items-center justify-between md:justify-center gap-2 md:gap-4",
@@ -196,6 +198,26 @@ const Navbar = () => {
 
       <AnimatePresence>
         {mobileMenuOpen && (
+          isMobile ? (
+            <div className="absolute top-full mt-3 inset-x-4 md:hidden glass rounded-xl shadow-lg py-3 px-4">
+              <div className="flex flex-col space-y-1">
+                {navItems.map((item) => (
+                  <button
+                    key={`mobile-${item.target}`}
+                    onClick={() => scrollToSection(item.target)}
+                    className={cn(
+                      "relative flex items-center justify-between px-4 py-3 rounded-lg transition-colors text-left",
+                      activeSection === item.target
+                        ? "bg-primary/15 text-primary font-medium"
+                        : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                    )}
+                  >
+                    <span>{item.name}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : (
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -220,6 +242,7 @@ const Navbar = () => {
               ))}
             </div>
           </motion.div>
+          )
         )}
       </AnimatePresence>
     </div>

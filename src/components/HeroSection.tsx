@@ -207,7 +207,7 @@ const HeroSection = () => {
             <svg width="20" height="20" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M15 0L28.66 7.5V22.5L15 30L1.34 22.5V7.5L15 0Z" fill="currentColor" />
             </svg>
-            Apply with Devfolio
+            Register Now
           </motion.a>
 
           <motion.a

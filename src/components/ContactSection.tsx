@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { Mail, PhoneCall } from "lucide-react";
 
 type ContactItem = {
@@ -46,27 +45,18 @@ const ContactSection = () => {
 			/>
 
 			<div className="relative z-10 max-w-6xl mx-auto">
-				<motion.div
-					initial={{ opacity: 0, y: 16 }}
-					whileInView={{ opacity: 1, y: 0 }}
-					viewport={{ once: true }}
-					className="text-center"
-				>
+				<div className="text-center">
 					<h2 className="text-3xl md:text-5xl font-display font-bold text-white">
 						Contact <span className="text-primary">Team</span>
 					</h2>
 					<p className="mt-4 text-white/70 text-sm md:text-base">Reach out for registrations, travel, accommodation, and event queries.</p>
-				</motion.div>
+				</div>
 
 				<div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
-					{contacts.map((contact, index) => (
-						<motion.a
+					{contacts.map((contact) => (
+						<a
 							key={contact.name}
 							href={contact.href}
-							initial={{ opacity: 0, y: 18 }}
-							whileInView={{ opacity: 1, y: 0 }}
-							viewport={{ once: true }}
-							transition={{ delay: index * 0.08 }}
 							className="group rounded-2xl border border-primary/30 bg-gradient-to-b from-[hsl(260_16%_12%/0.95)] to-[hsl(260_20%_7%/0.95)] px-5 py-5 shadow-[0_16px_35px_rgba(0,0,0,0.34)] transition-all duration-300 hover:border-primary/60"
 							aria-label={`Call ${contact.name}`}
 						>
@@ -82,7 +72,7 @@ const ContactSection = () => {
 									{contact.email}
 								</span>
 							) : null}
-						</motion.a>
+						</a>
 					))}
 				</div>
 			</div>

@@ -1,6 +1,6 @@
-import { motion } from "framer-motion";
 import nehaImage from "../assets/speaker/neha.png";
 import amitanshuImage from "../assets/speaker/amitanshu.png";
+import { useIsMobile } from "@/hooks/use-mobile";
 const defaultProfileImage =
   "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAJQAlQMBIgACEQEDEQH/xAAbAAEBAAMBAQEAAAAAAAAAAAAABgIEBQMBB//EADoQAAICAQICBQcKBwEAAAAAAAABAgMEBREhURIxQWGRBhNCcXKSsSIkMlJTYqHB0eEUIzNDVHOBFf/EABUBAQEAAAAAAAAAAAAAAAAAAAAB/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8A/cAAAAAAAAAD5JqK3b2XNgfQc67WcOqXRU3Y19mt14nktfxW+Ndy79l+oHWBq4ufjZXCm1OX1XwZtAAAAAAAAAAAAAAAAAAAB8nJQi5Se0Yrdt9hKanqNmZY4xbjQn8mPPvZ1vKLIdeLGmPXbLj6kTYAAFR9Taaa4NdvIodF1KWR83yHvYvoy+su/vJ0yrslTZGyD2lB7oC4BhTYraoWR6pRTRmRQAAAAAAAAAAAAAAAE55SybzKo9ir38W/0OQdrymr2vpt7HFx8H+5xSoAAAAAK3RZOWmUN8mvBtG6amlV+a06iL+rv48fzNsigAAAAAAAAAAAAAAANHWMR5eFKMFvOHyo975Eo+suTj6ro6vk7sXaNj4yg+Cl3+sCdB63Y91EujdVOD70eRUDZ0/FeZlQq9Hrm+SM8XTcrJa6NTjB+nNbL9ylwMKrCp6EOMn9KT65EVsJbLZH0AAAAAAAAAAAAAAADc8MvLpxK+ndLbkl1v1E9m6zk37xqfma/u/S8QKO3Jop/rXVw7pSSNWWsYMXt57f1RZKNtttttvrbZ8AqnrOC+u2XuM+LV9PT4T2f+tkuAKr/wBnB+1fuMzhquDPqyIr2k0SXEAXEJxnHpQkpR5xe5kRFV1tMlKmcoP7r2Ozg66+EMxeqyK+KA7wMYTjZFShJSi1umnwZkAAAAAAAAAPDNyYYmPK6zjtwS5vke5PeUtvSyKqU+EY9J+tgcvJyLMm523S3k/wXJHkAVAAAAAAAAAAAdDSdRliWqE3vRJ8U/R70VS6iFKzRrXbp1Lk93FdF/8ACK3gAAAAAAACS1qfT1O7jwi1HwRWkZnPpZuQ+dkviB4AAqAAAAAAAAAAAFF5NT3xbYP0bN/FE6d3yYfHIXs/mRXdAAAAAAAAI3Pi4Zt8X1+cfxLI5WraV/FS89Q0rduKfVL9wJoGd1VlE+hdCUJcpIwKgAAAAAAAAAAB3fJmL+cT7Pkr4nJxMS7LsUKYt85di9ZVYGJDDx1VDi995SfayK2QAAAAAAAAABhbTXdHo2wjOPKS3ObfoWNPd1SnW32J7r8TqgCct0DIi/5dlc137o1p6RnQ/sOXsyRWACNeDlx68a33GfP4PJ/x7vcZZgCNWFlvqxrvcZ6w0rOn1Y8l7TSK0ATdWg5MtvOWVwXizoY+h41fG1ytfJ8F4HUAGMIRrio1xUYrqSWyMgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/9k=";
 const people = [
@@ -12,6 +12,8 @@ const people = [
 ];
 
 const SpeakersSection = () => {
+  const isMobile = useIsMobile();
+
   return (
     <section id="speakers" className="relative py-24 px-4 overflow-hidden bg-gradient-to-b from-[#100e1a] to-[#0a0612]">
       <div
@@ -31,31 +33,22 @@ const SpeakersSection = () => {
       />
 
       <div className="relative z-10 max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-12"
-        >
+        <div className="mb-12">
           <h2 className="text-3xl md:text-5xl text-center font-bold tracking-tight">
             <span className="text-white">Speakers</span> <span className="text-primary">& Mentors</span>
           </h2>
           <p className="mt-4 text-center text-white/65 max-w-2xl mx-auto text-sm md:text-base">
             Meet the voices guiding CodeSrijan - industry leaders, domain experts, and mentors helping teams ship impactful ideas.
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-6">
-          {people.map((person, i) => (
-            <motion.article
+          {people.map((person) => (
+            <article
               key={person.id}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.06 }}
               className="group relative overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-[#13101e] to-[#0c0a14] px-6 py-7 shadow-[0_14px_34px_rgba(0,0,0,0.28)] transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-[0_20px_44px_rgba(139,92,246,0.12)]"
             >
-              <div className="hex-glow-cluster" aria-hidden>
+              {!isMobile ? <div className="hex-glow-cluster" aria-hidden>
                 <span className="hex-cell hex-1" />
                 <span className="hex-cell hex-2 glow" />
                 <span className="hex-cell hex-3" />
@@ -65,11 +58,11 @@ const SpeakersSection = () => {
                 <span className="hex-cell hex-7" />
                 <span className="hex-cell hex-8" />
                 <span className="hex-cell hex-9 glow" />
-              </div>
-              <span className="neon-top-glow" />
-              <span className="neon-sparks" />
-              <span className="neon-bottom-glow" />
-              <span className="neon-sparks-bottom" />
+              </div> : null}
+              {!isMobile ? <span className="neon-top-glow" /> : null}
+              {!isMobile ? <span className="neon-sparks" /> : null}
+              {!isMobile ? <span className="neon-bottom-glow" /> : null}
+              {!isMobile ? <span className="neon-sparks-bottom" /> : null}
               <div className="relative z-10 flex flex-col items-center text-center">
                 <div className="relative h-24 w-24">
                   <div className="absolute inset-0 rounded-full border border-primary/60 shadow-[0_0_16px_rgba(139,92,246,0.28)] transition-all duration-300 group-hover:shadow-[0_0_24px_rgba(139,92,246,0.45)]" />
@@ -94,7 +87,7 @@ const SpeakersSection = () => {
                   LinkedIn
                 </a> */}
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
       </div>

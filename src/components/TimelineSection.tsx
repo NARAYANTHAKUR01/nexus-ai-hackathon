@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
+import { useIsMobile } from "@/hooks/use-mobile";
   import img1 from "../assets/img1.png";
   import img2 from "../assets/img2.jpeg";
   import img3 from "../assets/img3.png";
@@ -72,7 +73,7 @@ const getClosestIndex = (value: number, points: number[]) => {
   return closestIndex;
 };
 
-const TimelineSection = () => {
+const TimelineSectionDesktop = () => {
   const markerSize = 38;
   const markerRadius = markerSize / 2;
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -154,14 +155,9 @@ const TimelineSection = () => {
         }}
       />
 
-      <motion.h2
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="relative z-10 text-3xl md:text-5xl font-bold text-center text-primary mb-20"
-      >
+      <h2 className="relative z-10 text-3xl md:text-5xl font-bold text-center text-primary mb-20">
         Timeline
-      </motion.h2>
+      </h2>
 
       <div className="max-w-5xl mx-auto relative z-10 hidden md:block">
         <div className="relative h-[2820px]">
@@ -318,31 +314,53 @@ const TimelineSection = () => {
         </div>
       </div>
 
-      <div className="max-w-xl mx-auto relative z-10 md:hidden">
-        <div className="space-y-7">
-          {timelineItems.map((item, index) => (
-            <motion.div
-              key={`mobile-${item.id}`}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: index * 0.08 }}
-              className="rounded-2xl p-5 min-h-[190px] bg-secondary border border-white/10 shadow-[0_12px_30px_rgba(0,0,0,0.35)]"
-              style={{ fontFamily: "Roboto, Inter, sans-serif" }}
-            >
-              <div className="flex items-center gap-3">
-                <span className="text-4xl font-display text-[#FF6A00] leading-none">{item.id}</span>
-                <h3 className="text-xl font-semibold text-foreground">{item.title}</h3>
-              </div>
-              <div className="mt-3 mb-2 border-t border-dashed border-white/20" />
-              <p className="text-base font-semibold text-foreground">{item.duration}</p>
-              <p className="mt-2 text-foreground/70">{item.description}</p>
-            </motion.div>
-          ))}
-        </div>
-      </div>
     </section>
   );
+};
+
+const TimelineSectionMobile = () => (
+  <section
+    id="timeline"
+    className="relative pt-24 pb-40 px-4 overflow-hidden"
+    style={{ backgroundColor: "#0a0612", color: "#f5f5f5" }}
+  >
+    <div
+      aria-hidden
+      className="absolute inset-0 opacity-20"
+      style={{
+        backgroundImage: "radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px)",
+        backgroundSize: "8px 8px",
+      }}
+    />
+    <h2 className="relative z-10 text-3xl md:text-5xl font-bold text-center text-primary mb-20">
+      Timeline
+    </h2>
+    <div className="max-w-xl mx-auto relative z-10">
+      <div className="space-y-7">
+        {timelineItems.map((item) => (
+          <div
+            key={`mobile-${item.id}`}
+            className="rounded-2xl p-5 min-h-[190px] bg-secondary border border-white/10 shadow-[0_12px_30px_rgba(0,0,0,0.35)]"
+            style={{ fontFamily: "Roboto, Inter, sans-serif" }}
+          >
+            <div className="flex items-center gap-3">
+              <span className="text-4xl font-display text-[#FF6A00] leading-none">{item.id}</span>
+              <h3 className="text-xl font-semibold text-foreground">{item.title}</h3>
+            </div>
+            <div className="mt-3 mb-2 border-t border-dashed border-white/20" />
+            <p className="text-base font-semibold text-foreground">{item.duration}</p>
+            <p className="mt-2 text-foreground/70">{item.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
+const TimelineSection = () => {
+  const isMobile = useIsMobile();
+
+  return isMobile ? <TimelineSectionMobile /> : <TimelineSectionDesktop />;
 };
 
 export default TimelineSection;

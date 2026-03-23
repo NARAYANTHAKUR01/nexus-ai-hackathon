@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import {
   Accordion,
   AccordionContent,
@@ -13,7 +12,7 @@ const faqs = [
   },
   {
     q: "Is there any registration or participation fee?",
-    a: "Yes. The participation fee is INR 1000 per team member.",
+    a: "Yes. The participation fee is INR 500 per school student member and INR 1000 per college student member.",
   },
   {
     q: "Will travel or accommodation expenses be reimbursed?",
@@ -56,25 +55,14 @@ const FAQSection = () => {
         }}
       />
 
-      <motion.h2
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="relative z-10 text-3xl md:text-5xl font-display font-bold text-center mb-16"
-      >
+      <h2 className="relative z-10 text-3xl md:text-5xl font-display font-bold text-center mb-16">
         <span className="text-gradient">Frequently Asked Questions</span>
-      </motion.h2>
+      </h2>
 
       <div className="max-w-5xl mx-auto relative z-10">
         <Accordion type="single" collapsible className="space-y-4">
           {faqs.map((faq, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.05 }}
-            >
+            <div key={i}>
               <AccordionItem
                 value={`faq-${i}`}
                 className="rounded-3xl border border-primary/25 bg-gradient-to-b from-[hsl(260_15%_12%/0.92)] to-[hsl(260_20%_6%/0.94)] px-2 py-2 shadow-lg hover:border-primary/40 transition-colors"
@@ -88,7 +76,7 @@ const FAQSection = () => {
                   </div>
                 </AccordionContent>
               </AccordionItem>
-            </motion.div>
+            </div>
           ))}
         </Accordion>
       </div>

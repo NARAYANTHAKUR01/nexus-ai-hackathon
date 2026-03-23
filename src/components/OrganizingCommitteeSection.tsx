@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import manojGaurImage from "../assets/image.png";
 import JitendraImage from "../assets/jitendra.png";
 import NiteshImage from "../assets/nitesh.jpeg";
@@ -16,6 +15,7 @@ import PushkarDubeyImage from "../assets/core_team/pushkar dubey.jpeg";
 import PushkarImage from "../assets/core_team/Pushkar.png";
 import RanjanImage from "../assets/core_team/Ranjan.png";
 import RishabhImage from "../assets/core_team/Rishabh.png";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 type Profile = {
   name: string;
@@ -213,7 +213,7 @@ const studentTeam: Profile[] = [
   },
 ];
 
-const ProfileCard = ({ profile }: { profile: Profile }) => (
+const ProfileCard = ({ profile, isMobile }: { profile: Profile; isMobile: boolean }) => (
   <article className="group relative h-full w-full overflow-hidden rounded-2xl border border-primary/25 bg-gradient-to-br from-[#13101e] to-[#0c0a14] p-5 text-center shadow-[0_14px_34px_rgba(0,0,0,0.28)]">
     <span
       aria-hidden
@@ -224,7 +224,7 @@ const ProfileCard = ({ profile }: { profile: Profile }) => (
       className="absolute bottom-3 right-3 h-16 w-16 rounded-br-2xl border-b-2 border-r-2 border-primary/70"
     />
 
-    <div
+    {!isMobile ? <div
       aria-hidden
       className="hex-glow-cluster right-0 top-0 scale-[0.9] opacity-40"
     >
@@ -237,7 +237,7 @@ const ProfileCard = ({ profile }: { profile: Profile }) => (
       <span className="hex-cell hex-7" />
       <span className="hex-cell hex-8" />
       <span className="hex-cell hex-9 glow" />
-    </div>
+    </div> : null}
 
     <div className="relative z-10 mx-auto h-56 w-full overflow-hidden rounded-xl border border-primary/40 bg-black/20">
       <img
@@ -260,7 +260,7 @@ const ProfileCard = ({ profile }: { profile: Profile }) => (
   </article>
 );
 
-const CoreTeamCard = ({ profile }: { profile: Profile }) => (
+const CoreTeamCard = ({ profile, isMobile }: { profile: Profile; isMobile: boolean }) => (
   <article className="group relative h-full w-full overflow-hidden rounded-2xl border border-primary/25 bg-gradient-to-br from-[#13101e] to-[#0c0a14] p-5 text-center shadow-[0_14px_34px_rgba(0,0,0,0.28)]">
     <span
       aria-hidden
@@ -271,7 +271,7 @@ const CoreTeamCard = ({ profile }: { profile: Profile }) => (
       className="absolute bottom-3 right-3 h-16 w-16 rounded-br-2xl border-b-2 border-r-2 border-primary/70"
     />
 
-    <div
+    {!isMobile ? <div
       aria-hidden
       className="hex-glow-cluster right-0 top-0 scale-[0.9] opacity-40"
     >
@@ -284,7 +284,7 @@ const CoreTeamCard = ({ profile }: { profile: Profile }) => (
       <span className="hex-cell hex-7" />
       <span className="hex-cell hex-8" />
       <span className="hex-cell hex-9 glow" />
-    </div>
+    </div> : null}
 
     <div className="relative z-10 mx-auto h-56 w-full overflow-hidden rounded-xl border border-primary/40 bg-black/20">
       <img
@@ -310,9 +310,11 @@ const CoreTeamCard = ({ profile }: { profile: Profile }) => (
 const SliderSectionBlock = ({
   title,
   profiles,
+  isMobile,
 }: {
   title: string;
   profiles: Profile[];
+  isMobile: boolean;
 }) => (
   <div className="space-y-5">
     <h3 className="text-xl md:text-2xl font-bold text-white uppercase tracking-wide text-center">
@@ -325,7 +327,7 @@ const SliderSectionBlock = ({
       >
         {[...profiles, ...profiles].map((profile, index) => (
           <div key={`${profile.name}-${index}`} className="w-[320px] shrink-0">
-            <CoreTeamCard profile={profile} />
+            <CoreTeamCard profile={profile} isMobile={isMobile} />
           </div>
         ))}
       </div>
@@ -336,9 +338,11 @@ const SliderSectionBlock = ({
 const SectionBlock = ({
   title,
   profiles,
+  isMobile,
 }: {
   title: string;
   profiles: Profile[];
+  isMobile: boolean;
 }) => (
   <div className="space-y-5">
     <h3 className="text-xl md:text-2xl font-bold text-white uppercase tracking-wide text-center">
@@ -350,7 +354,7 @@ const SectionBlock = ({
           key={profile.name}
           className="w-full max-w-[320px] sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)]"
         >
-          <ProfileCard profile={profile} />
+          <ProfileCard profile={profile} isMobile={isMobile} />
         </div>
       ))}
     </div>
@@ -358,37 +362,34 @@ const SectionBlock = ({
 );
 
 const OrganizingCommitteeSection = () => {
+  const isMobile = useIsMobile();
+
   return (
     <section
       id="organizing-committee"
       className="relative py-24 px-4 bg-gradient-to-b from-[#100e1a] to-[#0a0612]"
     >
-      <div aria-hidden className="team-hex-grid-bg" />
-      <div aria-hidden className="team-hex-grid-glow" />
+      {!isMobile ? <div aria-hidden className="team-hex-grid-bg" /> : null}
+      {!isMobile ? <div aria-hidden className="team-hex-grid-glow" /> : null}
 
       <div className="relative z-10 max-w-6xl mx-auto space-y-12">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center"
-        >
+        <div className="text-center">
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white">
             Organizing <span className="text-primary">Team</span>
           </h2>
           <p className="mt-4 text-white/65 max-w-3xl mx-auto text-sm md:text-base">
             Leadership and organizing committee guiding the event.
           </p>
-        </motion.div>
+        </div>
 
-        <SectionBlock title="Chief Patrons" profiles={chiefPatrons} />
-        <SectionBlock title="Patron" profiles={patrons} />
-        <SectionBlock title="Co-Patron" profiles={coPatrons} />
-        <SectionBlock title="Convener" profiles={conveners} />
-        <SectionBlock title="Co-Conveners" profiles={coConveners} />
-        <SectionBlock title="Tech Team" profiles={techTeam} />
-        <SectionBlock title="Organizers" profiles={organizers} />
-        <SliderSectionBlock title="Core Team" profiles={studentTeam} />
+        <SectionBlock title="Chief Patrons" profiles={chiefPatrons} isMobile={isMobile} />
+        <SectionBlock title="Patron" profiles={patrons} isMobile={isMobile} />
+        <SectionBlock title="Co-Patron" profiles={coPatrons} isMobile={isMobile} />
+        <SectionBlock title="Convener" profiles={conveners} isMobile={isMobile} />
+        <SectionBlock title="Co-Conveners" profiles={coConveners} isMobile={isMobile} />
+        <SectionBlock title="Tech Team" profiles={techTeam} isMobile={isMobile} />
+        <SectionBlock title="Organizers" profiles={organizers} isMobile={isMobile} />
+        <SliderSectionBlock title="Core Team" profiles={studentTeam} isMobile={isMobile} />
       </div>
     </section>
   );

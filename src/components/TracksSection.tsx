@@ -3,8 +3,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { tracks, type TrackItem } from "@/data/tracks";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const TracksSection = () => {
+  const isMobile = useIsMobile();
   const [hoveredTrack, setHoveredTrack] = useState<TrackItem | null>(null);
   const [previewPosition, setPreviewPosition] = useState({ top: 0, left: 0 });
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -38,14 +40,9 @@ const TracksSection = () => {
 
   return (
     <section id="tracks" className="py-24 overflow-hidden bg-[#050505] text-white">
-      <motion.h2
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="text-3xl md:text-5xl font-display font-bold text-center mb-16"
-      >
+      <h2 className="text-3xl md:text-5xl font-display font-bold text-center mb-16">
         <span className="text-gradient">Tracks</span>
-      </motion.h2>
+      </h2>
 
       {/* Row 1 */}
       <div className="mb-6 overflow-hidden">
@@ -92,7 +89,7 @@ const TracksSection = () => {
       </div>
 
       <AnimatePresence>
-        {activeTrack && (
+        {activeTrack && !isMobile && (
           <motion.div
             key={activeTrack.id}
             initial={{ opacity: 0, scale: 0.95 }}
