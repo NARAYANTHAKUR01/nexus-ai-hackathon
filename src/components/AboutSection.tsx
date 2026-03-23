@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Building2, GraduationCap } from "lucide-react";
-import { useIsMobile } from "@/hooks/use-mobile";
 
 const participationCards = [
   {
@@ -12,12 +11,8 @@ const participationCards = [
     description:
       "Engage in an intense sprint of innovation. School students from across the nation compete to build scalable AI solutions for indigenous challenges.",
     icon: GraduationCap,
-    accent: "from-[#8c451f]/45 via-[#3c2418]/22 to-transparent",
-    panel: "from-[#251710] via-[#201511] to-[#151210]",
-    glow: "bg-[#ff7a2f]/12",
+    accent: "from-primary/20 via-primary/10 to-transparent",
     iconTint: "text-primary",
-    statTone: "text-[#ffb39a]",
-    buttonTone: "bg-[#ff996f] text-[#27160f]",
     buttonLabel: "Register Now",
   },
   {
@@ -28,12 +23,8 @@ const participationCards = [
     description:
       "A marathon of technical excellence. College participants can collaborate in teams to design ambitious AI systems with real-world impact.",
     icon: Building2,
-    accent: "from-[#5d4427]/30 via-[#23201b]/18 to-transparent",
-    panel: "from-[#161a1d] via-[#181d20] to-[#111417]",
-    glow: "bg-[#ffc07d]/10",
-    iconTint: "text-[#ffb36d]",
-    statTone: "text-[#ffd0ad]",
-    buttonTone: "bg-[#ff996f] text-[#27160f]",
+    accent: "from-sky-400/20 via-sky-300/10 to-transparent",
+    iconTint: "text-sky-300",
     buttonLabel: "Register Now",
   },
 ];
@@ -47,17 +38,11 @@ const formatRewardValue = (amount: number) => {
 };
 
 const AboutSection = () => {
-  const isMobile = useIsMobile();
   const sectionRef = useRef<HTMLElement | null>(null);
   const [hasStarted, setHasStarted] = useState(false);
   const [rewardValues, setRewardValues] = useState(() => participationCards.map(() => 0));
 
   useEffect(() => {
-    if (isMobile) {
-      setRewardValues(participationCards.map((card) => card.rewardTarget));
-      return;
-    }
-
     if (!sectionRef.current) return;
 
     const observer = new IntersectionObserver(
@@ -72,10 +57,9 @@ const AboutSection = () => {
 
     observer.observe(sectionRef.current);
     return () => observer.disconnect();
-  }, [isMobile]);
+  }, []);
 
   useEffect(() => {
-    if (isMobile) return;
     if (!hasStarted) return;
 
     const timers = participationCards.map((card, index) => {
@@ -104,7 +88,7 @@ const AboutSection = () => {
     return () => {
       timers.forEach((timer) => window.clearInterval(timer));
     };
-  }, [hasStarted, isMobile]);
+  }, [hasStarted]);
 
   return (
     <section ref={sectionRef} id="about" className="relative overflow-hidden bg-[#0a0a0a] px-4 py-24 text-white">
@@ -113,16 +97,16 @@ const AboutSection = () => {
 
       <div className="relative z-10 mx-auto max-w-6xl">
         <motion.div
-          initial={isMobile ? false : { opacity: 0, y: 20 }}
-          whileInView={isMobile ? undefined : { opacity: 1, y: 0 }}
-          viewport={isMobile ? undefined : { once: true }}
-          transition={isMobile ? undefined : { duration: 0.5 }}
-          className="mx-auto max-w-3xl text-center"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="mx-auto flex max-w-3xl flex-col items-center"
         >
-          <h2 className="text-4xl font-bold leading-tight md:text-6xl">
-            About <span className="text-primary">CodeSrijan</span>
+          <h2 className="text-4xl text-center font-bold leading-tight md:text-6xl">
+            About <span className="text-gradient">CodeSrijan</span>
           </h2>
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-white/65 md:text-lg">
+          <p className="mt-6 max-w-2xl text-base text-center leading-8 text-white/65 md:text-lg">
             CodeSrijan - National Hackathon on AI for Bharat. A premier competitive platform designed to architect the future of India through cutting-edge artificial intelligence, bringing together the brightest technical minds.
           </p>
         </motion.div>
@@ -134,37 +118,34 @@ const AboutSection = () => {
             return (
               <motion.article
                 key={card.title}
-                initial={isMobile ? false : { opacity: 0, y: 28 }}
-                whileInView={isMobile ? undefined : { opacity: 1, y: 0 }}
-                viewport={isMobile ? undefined : { once: true }}
-                transition={isMobile ? undefined : { duration: 0.55, delay: index * 0.12 }}
-                className={`group relative overflow-hidden rounded-[30px] border border-white/8 bg-gradient-to-br ${card.panel} p-8 shadow-[0_24px_80px_rgba(0,0,0,0.35)]`}
+                initial={{ opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.55, delay: index * 0.12 }}
+                className="group relative overflow-hidden rounded-[28px] border border-white/8 bg-[#171717] p-8 shadow-[0_24px_80px_rgba(0,0,0,0.35)]"
               >
                 <div className={`absolute inset-0 bg-gradient-to-br ${card.accent} opacity-80 transition-opacity duration-500 group-hover:opacity-100`} />
                 <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),transparent_30%,rgba(255,255,255,0.02))]" />
-                <div className={`absolute -right-10 top-10 h-40 w-40 rounded-full ${card.glow} blur-3xl`} />
-                <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-                <div className="absolute bottom-8 right-8 h-20 w-20 rounded-full border border-white/5" />
-                <div className="absolute bottom-10 right-10 h-16 w-16 rounded-full border border-white/[0.04]" />
+                <div className="absolute -right-10 top-10 h-40 w-40 rounded-full bg-white/[0.02] blur-3xl" />
 
                 <div className="relative z-10 flex min-h-[26rem] flex-col">
                   <div className="flex items-center gap-4">
-                    <div className={`flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-black/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] ${card.iconTint}`}>
+                    <div className={`flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-black/20 ${card.iconTint}`}>
                       <Icon className="h-5 w-5" />
                     </div>
-                    <h3 className="text-2xl font-semibold uppercase tracking-wide text-white/95">{card.title}</h3>
+                    <h3 className="text-2xl font-semibold uppercase tracking-wide text-white/92">{card.title}</h3>
                   </div>
 
                   <div className="mt-12 grid gap-8 sm:grid-cols-2">
-                    <div className="rounded-[22px] border border-white/8 bg-black/10 px-5 py-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]">
+                    <div>
                       <p className="text-[10px] uppercase tracking-[0.34em] text-white/35">Event Duration</p>
                       <div className="mt-3 flex items-end gap-2">
-                        <span className={`text-5xl font-semibold leading-none ${card.statTone}`}>{card.duration}</span>
-                        <span className="mb-1 text-xl font-semibold uppercase tracking-[0.2em] text-white/50">Hr</span>
+                        <span className="text-5xl font-semibold leading-none text-[#f7b2a0]">{card.duration}</span>
+                        <span className="mb-1 text-xl font-semibold uppercase tracking-[0.2em] text-white/55">Hr</span>
                       </div>
                     </div>
 
-                    <div className="rounded-[22px] border border-white/8 bg-black/10 px-5 py-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]">
+                    <div>
                       <p className="text-[10px] uppercase tracking-[0.34em] text-white/35">{card.statLabel}</p>
                       <div className="mt-3 text-[clamp(2.2rem,5vw,3.5rem)] font-semibold leading-none text-white">
                         {formatRewardValue(rewardValues[index])}
@@ -172,12 +153,12 @@ const AboutSection = () => {
                     </div>
                   </div>
 
-                  <p className="mt-10 max-w-md text-sm leading-8 text-white/72 md:text-[15px]">{card.description}</p>
+                  <p className="mt-10 max-w-md text-sm leading-7 text-white/58 md:text-[15px]">{card.description}</p>
 
                   <div className="mt-auto pt-10">
                     <a
                       href="#"
-                      className={`inline-flex items-center gap-3 rounded-2xl px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.22em] shadow-[0_12px_30px_rgba(0,0,0,0.18)] transition-transform duration-200 hover:-translate-y-0.5 ${card.buttonTone}`}
+                      className="inline-flex items-center gap-3 rounded-xl bg-[#ff9b7a] px-6 py-3 text-sm font-semibold uppercase tracking-[0.22em] text-[#21130e] transition-transform duration-200 hover:-translate-y-0.5"
                     >
                       {card.buttonLabel}
                       <ArrowRight className="h-4 w-4" />
