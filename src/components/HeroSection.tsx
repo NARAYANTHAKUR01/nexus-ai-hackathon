@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import nexusLogo from "@/assets/nexus-logo.png";
 import dicLogo from "@/assets/dic-logo.png";
+import devfolioColoredLogo from "@/assets/Devfolio_Logo-Colored.png";
 import juetLogo from "@/assets/juet-logo.png";
 import { Calendar, MapPin } from "lucide-react";
 import { GridScan } from "@/components/GridScan";
@@ -47,6 +48,18 @@ const marqueeLogos = [...partnerLogos, ...partnerLogos, ...partnerLogos];
 const HeroSection = () => {
   const [lineIndex, setLineIndex] = useState(0);
   const [typedText, setTypedText] = useState("");
+
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = "https://apply.devfolio.co/v2/sdk.js";
+    script.async = true;
+    script.defer = true;
+    document.body.appendChild(script);
+
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
 
   useEffect(() => {
     const currentLine = typeLines[lineIndex];
@@ -198,17 +211,25 @@ const HeroSection = () => {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center"
         >
-          <motion.a
-            href="#"
-            whileHover={{ scale: 1.05 }}
-            className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-primary/70 bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-[0_0_55px_hsl(263_90%_63%/0.45)]"
-          >
-            <span className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-white/35 to-transparent -translate-x-[130%] transition-transform duration-500 group-hover:translate-x-[130%]" />
-            <svg width="20" height="20" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M15 0L28.66 7.5V22.5L15 30L1.34 22.5V7.5L15 0Z" fill="currentColor" />
-            </svg>
-            Register Now
-          </motion.a>
+          <motion.div whileHover={{ scale: 1.03 }} className="flex flex-col items-center gap-3 rounded-2xl bg-white/95 p-3 shadow-[0_0_55px_hsl(263_90%_63%/0.35)]">
+            {/* <img
+              src={devfolioColoredLogo}
+              alt="Devfolio"
+              className="h-10 w-auto object-contain"
+            />
+            <div
+              className="apply-button"
+              data-hackathon-slug="codesriijan"
+              data-button-theme="light"
+              style={{ height: "44px", width: "312px", borderRadius: "10px", backgroundColor: "#ffffff" }}
+            /> */}
+            <div 
+	className="apply-button" 
+	data-hackathon-slug="codesrijan" 
+	data-button-theme="light"
+	style={{ height: "44px", width: "312px" }}
+></div>
+          </motion.div>
 
           <motion.a
             href="https://discord.gg/jvyFn4Pp8C"
