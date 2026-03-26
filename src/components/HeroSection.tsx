@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import nexusLogo from "@/assets/nexus-logo.png";
 import dicLogo from "@/assets/dic-logo.png";
-import devfolioColoredLogo from "@/assets/Devfolio_Logo-Colored.png";
 import juetLogo from "@/assets/juet-logo.png";
 import { Calendar, MapPin } from "lucide-react";
 import { GridScan } from "@/components/GridScan";
@@ -257,15 +256,10 @@ const HeroSection = () => {
             whileHover={{ scale: 1.03 }}
             className="flex flex-col items-center gap-3 rounded-2xl bg-white/95 p-3 shadow-[0_0_55px_hsl(263_90%_63%/0.35)]"
           >
-            <img
-              src={devfolioColoredLogo}
-              alt="DEVFOLIO LOGO"
-              className="h-8 w-auto object-contain"
-            />
             <div
               className="apply-button"
               data-hackathon-slug="codesriijan"
-              data-button-theme="dark"
+              data-button-theme="light"
               style={{ height: "44px", width: "312px" }}
             ></div>
           </motion.div>
