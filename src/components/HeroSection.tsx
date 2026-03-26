@@ -26,7 +26,6 @@ const typeLines = [
 ];
 
 const partnerLogos = [
-  { src: dicLogo, alt: "DIC" },
   { src: arvrmrLogo, alt: "AR VR MR" },
   { src: rospinotClubLogo, alt: "Rospinot Club" },
   { src: bitwiseLogo, alt: "Bitwise" },
@@ -259,7 +258,7 @@ const HeroSection = () => {
             <div
               className="apply-button"
               data-hackathon-slug="codesriijan"
-              data-button-theme="light"
+              data-button-theme="dark-inverted"
               style={{ height: "44px", width: "312px" }}
             ></div>
           </motion.div>

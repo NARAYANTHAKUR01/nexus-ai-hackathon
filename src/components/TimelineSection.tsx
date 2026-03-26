@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
 import { useIsMobile } from "@/hooks/use-mobile";
-  import img1 from "../assets/img1.png";
-  import img2 from "../assets/img2.jpeg";
-  import img3 from "../assets/img3.png";
+import img1 from "../assets/img1.png";
+import timelineimage1 from "../assets/timeline4.jpeg";
+import img2 from "../assets/img2.jpeg";
+import img3 from "../assets/img3.png";
+import timelineimage2 from "../assets/timelineimage2.jpeg";
 
 const timelineItems = [
   {
@@ -51,8 +53,8 @@ const timelineItems = [
 const markerStops = [0.08, 0.295, 0.51, 0.735, 0.96];
 const timelinePathD = "M 430 40 C 430 300, 570 390, 570 700 C 570 980, 430 1070, 430 1370 C 430 1650, 570 1760, 570 2070 C 570 2320, 430 2450, 430 2680";
 const timelinePreviewImages = [
-  "https://www.juet.ac.in/images/home-facilities-3.png",
-  "https://www.juet.ac.in/images/home-facilities-4.png",
+  timelineimage1,
+  timelineimage2,
   img1,
   img2,
   img3,
