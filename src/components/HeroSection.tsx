@@ -54,18 +54,6 @@ const HeroSection = () => {
   const [typedText, setTypedText] = useState("");
 
   useEffect(() => {
-    const script = document.createElement("script");
-    script.src = "https://apply.devfolio.co/v2/sdk.js";
-    script.async = true;
-    script.defer = true;
-    document.body.appendChild(script);
-
-    return () => {
-      document.body.removeChild(script);
-    };
-  }, []);
-
-  useEffect(() => {
     const currentLine = typeLines[lineIndex];
     let index = 0;
 
@@ -260,7 +248,7 @@ const HeroSection = () => {
             <div
               className="apply-button"
               data-hackathon-slug="codesriijan"
-              data-button-theme="light"
+              data-button-theme="dark"
               style={{ height: "44px", width: "312px" }}
             ></div>
           </motion.div>
