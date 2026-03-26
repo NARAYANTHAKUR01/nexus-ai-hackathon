@@ -8,7 +8,7 @@ import defaultImage from "../assets/default.png";
 import BaaqarImage from "../assets/core_team/Baaqar.jpg";
 import DivyaImage from "../assets/core_team/Divya.jpeg";
 import KavyaImage from "../assets/core_team/Kavya.jpg";
-import VarunImage from "../assets/core_team/Varun.png";
+import VarunImage from "../assets/core_team/Varun.jpeg";
 import SiddhantImage from "../assets/core_team/Siddhant.png";
 import kavyaSingnal from "../assets/core_team/kavyaSingnal.jpeg";
 import PushkarDubeyImage from "../assets/core_team/pushkar dubey.jpeg";
