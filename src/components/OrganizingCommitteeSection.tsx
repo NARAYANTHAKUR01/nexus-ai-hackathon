@@ -383,9 +383,9 @@ const OrganizingCommitteeSection = () => {
         </div>
 
         <SectionBlock title="Chief Patrons" profiles={chiefPatrons} isMobile={isMobile} />
-        <SectionBlock title="Patron" profiles={patrons} isMobile={isMobile} />
-        <SectionBlock title="Co-Patron" profiles={coPatrons} isMobile={isMobile} />
-        <SectionBlock title="Convener" profiles={conveners} isMobile={isMobile} />
+        <SectionBlock title="Patrons" profiles={patrons} isMobile={isMobile} />
+        <SectionBlock title="Co-Patrons" profiles={coPatrons} isMobile={isMobile} />
+        <SectionBlock title="Conveners" profiles={conveners} isMobile={isMobile} />
         <SectionBlock title="Co-Conveners" profiles={coConveners} isMobile={isMobile} />
         <SectionBlock title="Tech Team" profiles={techTeam} isMobile={isMobile} />
         <SectionBlock title="Organizers" profiles={organizers} isMobile={isMobile} />

@@ -6,6 +6,7 @@ const participationCards = [
   {
     title: "For School Students",
     duration: 48,
+    eventDates: "16-17 April",
     statLabel: "Total Reward Pool",
     rewardTarget: 10000,
     description:
@@ -18,6 +19,7 @@ const participationCards = [
   {
     title: "For College Students",
     duration: 72,
+    eventDates: "16-18 April",
     statLabel: "Prize Distribution",
     rewardTarget: 100000,
     description:
@@ -29,18 +31,12 @@ const participationCards = [
   },
 ];
 
-const formatRewardValue = (amount: number) => {
-  if (amount >= 1000) {
-    return `${Math.floor(amount / 1000)}k+`;
-  }
-
-  return `${amount}+`;
-};
-
 const AboutSection = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [hasStarted, setHasStarted] = useState(false);
-  const [rewardValues, setRewardValues] = useState(() => participationCards.map(() => 0));
+  const [rewardValues, setRewardValues] = useState(() =>
+    participationCards.map(() => 0),
+  );
 
   useEffect(() => {
     if (!sectionRef.current) return;
@@ -52,7 +48,7 @@ const AboutSection = () => {
           observer.disconnect();
         }
       },
-      { threshold: 0.3 }
+      { threshold: 0.3 },
     );
 
     observer.observe(sectionRef.current);
@@ -91,11 +87,15 @@ const AboutSection = () => {
   }, [hasStarted]);
 
   return (
-    <section ref={sectionRef} id="about" className="relative overflow-hidden bg-[#0a0a0a] px-4 py-24 text-white">
+    <section
+      ref={sectionRef}
+      id="about"
+      className="relative overflow-hidden bg-[#0a0a0a] px-4 py-24 text-white"
+    >
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,105,36,0.12),transparent_28%),radial-gradient(circle_at_top_right,rgba(96,165,250,0.08),transparent_24%)]" />
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:72px_72px] opacity-20" />
 
-      <div className="relative z-10 mx-auto max-w-6xl">
+      <div className="relative z-10 mx-auto max-w-7xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -107,11 +107,14 @@ const AboutSection = () => {
             About <span className="text-gradient">CodeSrijan</span>
           </h2>
           <p className="mt-6 max-w-2xl text-base text-center leading-8 text-white/65 md:text-lg">
-            CodeSrijan - National Hackathon on AI for Bharat. A premier competitive platform designed to architect the future of India through cutting-edge artificial intelligence, bringing together the brightest technical minds.
+            CodeSrijan - National Hackathon on AI for Bharat. A premier
+            competitive platform designed to architect the future of India
+            through cutting-edge artificial intelligence, bringing together the
+            brightest technical minds.
           </p>
         </motion.div>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-2">
+        <div className="mt-14 grid gap-8 lg:grid-cols-2">
           {participationCards.map((card, index) => {
             const Icon = card.icon;
 
@@ -122,43 +125,77 @@ const AboutSection = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.55, delay: index * 0.12 }}
-                className="group relative overflow-hidden rounded-[28px] border border-white/8 bg-[#171717] p-8 shadow-[0_24px_80px_rgba(0,0,0,0.35)]"
+                className="group relative overflow-hidden rounded-[28px] border border-[#ff6b2c]/15 bg-[#121212] p-7 shadow-[0_24px_80px_rgba(0,0,0,0.35)]"
               >
-                <div className={`absolute inset-0 bg-gradient-to-br ${card.accent} opacity-80 transition-opacity duration-500 group-hover:opacity-100`} />
-                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),transparent_30%,rgba(255,255,255,0.02))]" />
-                <div className="absolute -right-10 top-10 h-40 w-40 rounded-full bg-white/[0.02] blur-3xl" />
+                <div
+                  className={`absolute inset-0 bg-gradient-to-br ${card.accent} opacity-80 transition-opacity duration-500 group-hover:opacity-100`}
+                />
+                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.03),transparent_28%,rgba(255,255,255,0.01))]" />
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,107,44,0.12),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(255,107,44,0.08),transparent_36%)]" />
+                <div className="absolute -right-10 top-10 h-40 w-40 rounded-full bg-[#ff6b2c]/[0.03] blur-3xl" />
 
-                <div className="relative z-10 flex min-h-[26rem] flex-col">
+                <div className="relative z-10 flex min-h-[27rem] flex-col">
                   <div className="flex items-center gap-4">
-                    <div className={`flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-black/20 ${card.iconTint}`}>
+                    <div
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-black/20 ${card.iconTint}`}
+                    >
                       <Icon className="h-5 w-5" />
                     </div>
-                    <h3 className="text-2xl font-semibold uppercase tracking-wide text-white/92">{card.title}</h3>
+                    <h3 className="max-w-full text-[1.9rem] font-extrabold uppercase leading-none tracking-tight text-white/92 sm:text-[2rem]">
+                      {card.title}
+                    </h3>
                   </div>
 
-                  <div className="mt-12 grid gap-8 sm:grid-cols-2">
+                  <div className="mt-10 grid gap-6 sm:grid-cols-2">
                     <div>
-                      <p className="text-[10px] uppercase tracking-[0.34em] text-white/35">Event Duration</p>
+                      <p className="text-[10px] uppercase tracking-[0.34em] text-white/35">
+                        Event Window
+                      </p>
                       <div className="mt-3 flex items-end gap-2">
-                        <span className="text-5xl font-semibold leading-none text-[#f7b2a0]">{card.duration}</span>
-                        <span className="mb-1 text-xl font-semibold uppercase tracking-[0.2em] text-white/55">Hr</span>
+                        <span className="text-4xl font-semibold leading-none text-[#ff6b2c]">
+                          {card.eventDates.split(" ")[0]}
+                        </span>
+                        <span className="mb-1 text-lg font-semibold uppercase tracking-[0.08em] text-white/70">
+                          {card.eventDates.split(" ").slice(1).join(" ")}
+                        </span>
                       </div>
                     </div>
 
                     <div>
-                      <p className="text-[10px] uppercase tracking-[0.34em] text-white/35">{card.statLabel}</p>
-                      <div className="mt-3 text-[clamp(2.2rem,5vw,3.5rem)] font-semibold leading-none text-white">
-                        {formatRewardValue(rewardValues[index])}
+                      <p className="text-[10px] uppercase tracking-[0.34em] text-white/35">
+                        Operation Time
+                      </p>
+                      <div className="mt-3 flex items-end gap-2">
+                        <span className="text-4xl font-semibold leading-none text-white">
+                          {card.duration}
+                        </span>
+                        <span className="mb-1 text-lg font-semibold uppercase tracking-[0.2em] text-white/55">
+                          Hr
+                        </span>
                       </div>
                     </div>
                   </div>
 
-                  <p className="mt-10 max-w-md text-sm leading-7 text-white/58 md:text-[15px]">{card.description}</p>
+                  <div className="mt-8">
+                    <p className="text-[10px] uppercase tracking-[0.34em] text-white/35">
+                      {card.statLabel}
+                    </p>
+                    <div className="mt-3 text-[clamp(2.1rem,5vw,3.4rem)] font-extrabold leading-none tracking-tight text-[#ff5b2a] [text-shadow:0_0_20px_rgba(255,91,42,0.18)]">
+                      {"\u20B9"}
+                      {rewardValues[index].toLocaleString("en-IN")}+
+                    </div>
+                  </div>
 
-                  <div className="mt-auto pt-10">
+                  <div className="mt-8 h-px w-full bg-white/8" />
+
+                  <p className="mt-6 max-w-md text-sm leading-7 text-white/58 md:text-[15px]">
+                    {card.description}
+                  </p>
+
+                  <div className="mt-auto pt-8">
                     <a
                       href="https://unstop.com/o/24iVkqg?utm_medium=Share&utm_source=online_coding_challenge&utm_campaign=Logged_out_user"
-                      className="inline-flex items-center gap-3 rounded-xl bg-[#ff9b7a] px-6 py-3 text-sm font-semibold uppercase tracking-[0.22em] text-[#21130e] transition-transform duration-200 hover:-translate-y-0.5"
+                      className="inline-flex items-center gap-3 border border-white/10 bg-[#ff5b2a] px-6 py-3 text-sm font-semibold uppercase tracking-[0.22em] text-white transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#ff6b2c]"
                     >
                       {card.buttonLabel}
                       <ArrowRight className="h-4 w-4" />
