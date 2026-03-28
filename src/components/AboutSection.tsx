@@ -157,7 +157,7 @@ const AboutSection = () => {
 
                   <div className="mt-auto pt-10">
                     <a
-                      href="#"
+                      href="https://unstop.com/o/24iVkqg?utm_medium=Share&utm_source=online_coding_challenge&utm_campaign=Logged_out_user"
                       className="inline-flex items-center gap-3 rounded-xl bg-[#ff9b7a] px-6 py-3 text-sm font-semibold uppercase tracking-[0.22em] text-[#21130e] transition-transform duration-200 hover:-translate-y-0.5"
                     >
                       {card.buttonLabel}
