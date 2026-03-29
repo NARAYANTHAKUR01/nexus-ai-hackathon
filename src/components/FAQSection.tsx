@@ -8,11 +8,11 @@ import {
 const faqs = [
   {
     q: "What is the allowed team size?",
-    a: "Each team must have 4 members. You may optionally add 1 mentor, and the mentor should be a faculty member from the same institute/university.",
+    a: "Each team can have a maximum of 4 members. You may optionally include 1 mentor, who must be a faculty member from the same institute/university.",
   },
   {
     q: "Is there any registration or participation fee?",
-    a: "Yes. The participation fee is INR 500 per school student member and INR 1000 per college student member.",
+    a: "There is no registration or participation fee - it is completely free.",
   },
   {
     q: "Will travel or accommodation expenses be reimbursed?",
@@ -20,7 +20,7 @@ const faqs = [
   },
   {
     q: "Will food and stay be provided during the hackathon?",
-    a: "Yes. Free food and free stay will be provided to participants.",
+    a: "Accommodation will be provided. Meals and kits are available as optional paid add-ons.",
   },
   {
     q: "Who is eligible to participate?",
