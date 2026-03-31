@@ -256,7 +256,7 @@ const HeroSection = () => {
           >
             <div
               className="apply-button"
-              data-hackathon-slug="wmn2023"
+              data-hackathon-slug="codesriijan"
               data-button-theme="dark"
               style={{"height": "44px", "width": "312px"}}
             />
@@ -267,12 +267,12 @@ const HeroSection = () => {
             target="_blank"
             rel="noreferrer"
             whileHover={{ scale: 1.05 }}
-            className="relative inline-flex items-center justify-center rounded-full border border-primary/30 bg-background/30 px-8 py-4 text-base font-semibold text-foreground backdrop-blur-xl min-w-[240px]"
+            className="relative inline-flex h-[44px] w-[212px] items-center justify-center gap-3 rounded-md bg-background/30 px-6 text-base font-semibold text-foreground  shadow-[0_0_55px_hsl(263_90%_63%/0.35)]"
           >
             <img
               src={Discord}
               alt="Discord"
-              className="mr-2 h-10 w-10 object-contain"
+              className="h-5 w-5 object-contain"
             />
             Join Discord
           </motion.a>
