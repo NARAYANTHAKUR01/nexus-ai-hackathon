@@ -252,7 +252,7 @@ const HeroSection = () => {
         >
           <motion.div
             whileHover={{ scale: 1.03 }}
-            className="flex flex-col items-center gap-3 rounded-2xl  shadow-[0_0_55px_hsl(263_90%_63%/0.35)]"
+            className="flex flex-col items-center gap-3 rounded-2xl  shadow-white/20 transition-transform"
           >
             <div
               className="apply-button"
@@ -267,7 +267,7 @@ const HeroSection = () => {
             target="_blank"
             rel="noreferrer"
             whileHover={{ scale: 1.05 }}
-            className="relative inline-flex h-[44px] w-[212px] items-center justify-center gap-3 rounded-md bg-background/30 px-6 text-base font-semibold text-foreground  shadow-[0_0_55px_hsl(263_90%_63%/0.35)]"
+            className="relative inline-flex h-[44px] w-[212px] items-center justify-center gap-3 rounded-md bg-background/30 px-6 text-base font-semibold text-foreground  shadow-white/20 backdrop-blur-lg transition-colors hover:bg-background/50"
           >
             <img
               src={Discord}
