@@ -19,7 +19,7 @@ import mmLogo from "../assets/logos/mm.png";
 import mozillaLogo from "../assets/logos/MOZILLA.png";
 import publicationLogo from "../assets/logos/publication.png";
 import rospinotClubLogo from "../assets/logos/rospinot_logo (1).png";
-
+import Discord from "../assets/discord.png";
 const typeLines = [
   "National Hackathon on AI for Bharat",
   "Build the Future with CodeSrijan",
@@ -137,7 +137,6 @@ const HeroSection = () => {
           alt="JUET"
           className="md:block h-16 w-16 md:h-32 md:w-32 object-contain"
         />
-        {/* <img src={dicLogo} alt="DIC" className="hidden md:block h-16 w-16 md:h-24 md:w-24 object-contain" /> */}
       </motion.div>
       <motion.div
         className="absolute top-24 right-3 z-30 md:hidden"
@@ -257,10 +256,10 @@ const HeroSection = () => {
           >
             <div
               className="apply-button"
-              data-hackathon-slug="codesriijan"
-              data-button-theme="dark-inverted"
-              style={{ height: "44px", width: "312px" }}
-            ></div>
+              data-hackathon-slug="wmn2023"
+              data-button-theme="dark"
+              style={{"height": "44px", "width": "312px"}}
+            />
           </motion.div>
 
           <motion.a
@@ -270,15 +269,11 @@ const HeroSection = () => {
             whileHover={{ scale: 1.05 }}
             className="relative inline-flex items-center justify-center rounded-full border border-primary/30 bg-background/30 px-8 py-4 text-base font-semibold text-foreground backdrop-blur-xl min-w-[240px]"
           >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              className="absolute left-8"
-            >
-              <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286z" />
-            </svg>
+            <img
+              src={Discord}
+              alt="Discord"
+              className="mr-2 h-10 w-10 object-contain"
+            />
             Join Discord
           </motion.a>
         </motion.div>
