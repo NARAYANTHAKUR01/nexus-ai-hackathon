@@ -272,7 +272,7 @@ const HeroSection = () => {
             <img
               src={Discord}
               alt="Discord"
-              className="h-5 w-5 object-contain"
+              className="h-8 w-8 object-contain"
             />
             Join Discord
           </motion.a>
