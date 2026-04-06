@@ -6,7 +6,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 
 const people = [
   { id: "s1", name: "Ms. Neha Jain", role: "Data Scientist\n@Google", img: nehaImage, type: "Speaker" },
-  { id: "m1", name: "Dr. Amitanshu Patnaik", role: "Senior Scientist\n@DRDO", img: amitanshuImage, type: "Mentor" },
+  { id: "m1", name: "Dr. Amitanshu Pattanaik", role: "Senior Scientist\n@DRDO", img: amitanshuImage, type: "Mentor" },
   { id: "s2", name: "Mr. Vivek Rusia", role: "Global IT Program Leader in Germany", img: vivekRusiaImage, type: "Speaker" },
   { id: "s4", name: "Mr. Lentin Joseph", role: "Author of 11 Robotics & ROS books\nCEO of RUNTIME Robotics and Founder of Robocademy", img: lentinJosephImage, type: "Speaker" },
 ];
