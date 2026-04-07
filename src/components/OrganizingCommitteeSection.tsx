@@ -41,7 +41,7 @@ const chiefPatrons: Profile[] = [
 const patrons: Profile[] = [
   {
     name: "Prof. S.C. Saxena",
-    image: "https://www.jiit.ac.in/sites/default/files/SCS-NEW.jpg",
+    image: "https://tse3.mm.bing.net/th/id/OIP.S3vEl0zEqZhqoWBwdi-w7AHaHW?rs=1&pid=ImgDetMain&o=7&rm=3",
     role: "Pro-Chancellor, JIIT",
     imageFit: "contain",
   },
