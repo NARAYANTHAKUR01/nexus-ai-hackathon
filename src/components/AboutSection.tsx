@@ -5,8 +5,8 @@ import { ArrowRight, Building2, GraduationCap } from "lucide-react";
 const participationCards = [
   {
     title: "For School Students",
-    duration: 48,
-    eventDates: "16-17 April",
+    duration: 8,
+    eventDates: "17 April",
     statLabel: "Total Reward Pool",
     rewardTarget: 10000,
     description:
@@ -149,7 +149,7 @@ const AboutSection = () => {
                   <div className="mt-10 grid gap-6 sm:grid-cols-2">
                     <div>
                       <p className="text-[10px] uppercase tracking-[0.34em] text-white/35">
-                        Event Window
+                        Event Date
                       </p>
                       <div className="mt-3 flex items-end gap-2">
                         <span className="text-4xl font-semibold leading-none text-[#ff6b2c]">
