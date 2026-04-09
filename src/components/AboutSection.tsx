@@ -15,6 +15,7 @@ const participationCards = [
     accent: "from-primary/20 via-primary/10 to-transparent",
     iconTint: "text-primary",
     buttonLabel: "Register Now",
+    link:"https://forms.gle/MCoXGPpSt8A2EWGo9"
   },
   {
     title: "For College Students",
@@ -28,6 +29,7 @@ const participationCards = [
     accent: "from-sky-400/20 via-sky-300/10 to-transparent",
     iconTint: "text-sky-300",
     buttonLabel: "Register Now",
+    link:"https://unstop.com/o/24iVkqg?utm_medium=Share&utm_source=online_coding_challenge&utm_campaign=Logged_out_user"
   },
 ];
 
@@ -194,7 +196,7 @@ const AboutSection = () => {
 
                   <div className="mt-auto pt-8">
                     <a
-                      href="https://unstop.com/o/24iVkqg?utm_medium=Share&utm_source=online_coding_challenge&utm_campaign=Logged_out_user"
+                      href={card.link}
                       className="inline-flex items-center gap-3 border border-white/10 bg-[#ff5b2a] px-6 py-3 text-sm font-semibold uppercase tracking-[0.22em] text-white transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#ff6b2c]"
                     >
                       {card.buttonLabel}

@@ -19,7 +19,7 @@ const timelineItems = [
   {
     id: "02",
     title: "Registrations Closed",
-    duration: "APRIL 08, 2026 | 11:59 PM",
+    duration: "APRIL 12, 2026 | 11:59 PM",
     description: "Applications close at midnight. No entries after the deadline.",
     top: "29%",
     align: "left",
