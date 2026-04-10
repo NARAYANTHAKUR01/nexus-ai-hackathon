@@ -27,7 +27,7 @@ const timelineItems = [
   {
     id: "03",
     title: "Acceptance Mail Rollout",
-    duration: "APRIL 09, 2026",
+    duration: "APRIL 13, 2026",
     description: "The golden ticket arrives — keep an eye on your inbox.",
     top: "50%",
     align: "right",
