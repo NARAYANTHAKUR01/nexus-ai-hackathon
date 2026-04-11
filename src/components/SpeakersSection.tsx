@@ -1,6 +1,6 @@
 import nehaImage from "../assets/speaker/neha.png";
 import amitanshuImage from "../assets/speaker/amitanshu.png";
-import vivekRusiaImage from "../assets/speaker/vivek-rusia.jpeg";
+import vivekRusiaImage from "../assets/speaker/Vivek_russia.jpeg";
 import lentinJosephImage from "../assets/speaker/Lentin-Joseph.jpeg";
 import { useIsMobile } from "@/hooks/use-mobile";
 

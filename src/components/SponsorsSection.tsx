@@ -3,7 +3,7 @@ import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import octopusImage from "@/assets/octopus.png";
 import devfolioLogo from "@/assets/Devfolio_Logo-White@2x.png";
 import { useIsMobile } from "@/hooks/use-mobile";
-
+import nfl_logo from "@/assets/logos/nfl.png"
 type SponsorItem =
   | { type: "text"; label: string }
   | { type: "image"; src: string; alt: string; className?: string };
@@ -21,13 +21,19 @@ const sponsorTiers = [
     tier: "Gold Sponsors",
     color: "text-accent",
     sponsors: [
+       { 
+      type: "image", 
+      src: nfl_logo,   
+      alt: "NFL LOGO", 
+      className: "" 
+    },
       {
         type: "image",
         src: devfolioLogo,
         alt: "DEVFOLIO LOGO",
         className: "h-12 w-auto",
       },
-      { type: "text", label: "Coming Soon" },
+     
       { type: "text", label: "Coming Soon" },
     ] as SponsorItem[],
   },
